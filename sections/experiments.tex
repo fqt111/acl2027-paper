@@ -10,7 +10,7 @@ For a method $m$, let $L_m$ be total generated tokens and $A_m$ the mean fractio
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
-\input{tables/benchmark}
+\resizebox{\textwidth}{!}{\input{tables/benchmark}}
 \caption{Original eight-sample benchmark. Each method entry gives accuracy change in percentage points and generated-token compression in percent against the baseline in the same row. Bold pairs meet both operating targets. \missingbaselines{} Lin directions for all checkpoints except R1-Distill 7B are checkpoint-specific reconstructions.}
 \label{tab:benchmark}
 \end{table*}
@@ -24,6 +24,8 @@ The value edit meets both targets in 14/20 settings: five of five for R1-Distill
 
 \paragraph{Where shorter traces cost accuracy.}
 On AIME25, DS7 saves 12.86\% of tokens but falls from 103/240 to 87/240 correct; Q8 saves 15.62\% but falls from 164/240 to 149/240. These deficits include 31 and 33 formerly correct samples becoming incorrect, partly offset by 15 and 18 changes in the opposite direction. Fewer responses hit the length cap under the intervention (DS7: 17 to 12; Q8: 27 to 10). That observation rules out an increase in truncation frequency as the explanation for the aggregate losses. It leaves the role of useful verification open.
+
+The independent eight-seed repeat (Appendix~\ref{app:repeat}) separates two patterns. In DS7 the accuracy deficit shrank to two answers out of 240, while compression rose to 20.46\%. In Q8 the deficit recurred: the baseline answered 163 correctly and the edit answered 151, saving 19.78\% of tokens. Combining the two rounds gives accuracy changes of $-3.75$ and $-5.625$ points, respectively, on the same 30 questions.
 
 \section{Development Ablations}
 \label{sec:ablation}

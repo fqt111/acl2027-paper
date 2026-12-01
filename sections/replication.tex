@@ -1,14 +1,28 @@
-\section{Selected AIME25 Replication}
+\clearpage
+\section{Selected AIME25 Replication}\label{app:repeat}
 The main table retains the original eight samples per question. We repeated both AIME25 settings with eight fresh seeds and fresh paired baselines. The same 30 problems, checkpoint weights, tokenizers, direction banks, grading and full output budget were used. The repeat ran on a second H800 node, with each question's methods paired on the same GPU. Only AIME25 questions were in the repeat's queue. It measures variation under this repeated protocol, including a change in batching context. The two settings were selected after seeing the original accuracy losses.
-\begin{table*}[t]\centering\small
-\begin{tabular}{llrr rrr rr}\toprule
-&&\multicolumn{2}{c}{Correct / 240}&\multicolumn{3}{c}{Fresh eight seeds}&\multicolumn{2}{c}{Pooled 16 seeds}\\
-Model & Method & Original & Fresh & Mean tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$\\\midrule
-DS7 & B & 103 & 94 & 14,414 & +0.00 & 0.00 & +0.00 & 0.00\\
-DS7 & G & 87 & 92 & 11,466 & -0.83 & 20.46 & -3.75 & 16.73\\
-DS7 & Lin & 93 & 84 & 13,706 & -4.17 & 4.91 & -4.17 & 7.37\\
-Qwen3-8B & B & 164 & 163 & 17,795 & +0.00 & 0.00 & +0.00 & 0.00\\
-Qwen3-8B & G & 149 & 151 & 14,275 & -5.00 & 19.78 & -5.62 & 17.71\\
-Qwen3-8B & Lin & 158 & 156 & 17,358 & -2.92 & 2.46 & -2.71 & 1.82\\
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrr}\toprule
+Model & Arm & Correct & Tokens & $\Delta A$ & $C$\\\midrule
+DS7 & B & 94 & 14,414 & +0.00 & 0.00\\
+DS7 & G & 92 & 11,466 & -0.83 & 20.46\\
+DS7 & Lin & 84 & 13,706 & -4.17 & 4.91\\
+Qwen3-8B & B & 163 & 17,795 & +0.00 & 0.00\\
+Qwen3-8B & G & 151 & 14,275 & -5.00 & 19.78\\
+Qwen3-8B & Lin & 156 & 17,358 & -2.92 & 2.46\\
 \bottomrule\end{tabular}
-\caption{Independent AIME25 repeat. Each accuracy difference and token compression is relative to the baseline for the indicated seeds. Pooling doubles the samples per question and retains the same 30 questions.}\end{table*}
+\caption{Independent AIME25 repeat. Correct counts are out of 240; Tokens is mean generated length. Accuracy differences and compression use the fresh baseline.}\end{table}
+
+\newpage
+\paragraph{Pooling both rounds.} With 480 responses per method per checkpoint, G saves 16.73\% on DS7 and 17.71\% on Q8, with accuracy changes of $-3.75$ and $-5.625$ points. Lin saves 7.37\% and 1.82\%, respectively, at changes of $-4.17$ and $-2.71$ points. These are estimates over more draws on the same questions.
+
+\paragraph{Paired answer changes.}
+A small net accuracy difference can hide changes in both directions. Table~\ref{tab:repeat-flips} counts instances in which only one member of a fresh baseline--intervention pair was correct. It also aggregates the eight pairs for each problem to show how many problems improved, tied or declined. In DS7 the two types of flips almost balance in this round. In Q8, twice as many flips lose an originally correct answer as recover an incorrect one.
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Model & Gains & Losses & Per question & Capped\\\midrule
+DS7 & 25 & 27 & 6 / 19 / 5 & 25 / 7\\
+Qwen3-8B & 12 & 24 & 3 / 18 / 9 & 27 / 11\\
+\bottomrule\end{tabular}
+\caption{Paired changes in the fresh eight seeds on AIME25. Per question gives improved / tied / declined counts. Capped gives counts for B / G at 32,768 tokens.}\label{tab:repeat-flips}
+\end{table}
