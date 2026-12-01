@@ -26,7 +26,7 @@ On DS7 MATH500, NoWait saves 32.04\% of tokens but loses 149 correct responses r
 \IfFileExists{sections/completed_baselines.tex}{\input{sections/completed_baselines}}{}
 
 \paragraph{Different costs of shortening the same task.}
-On AIME25 the two models save similar fractions of total tokens but differ in the accuracy cost. DS7 goes from 94/240 correct to 92/240 and from 14,414.0 to 11,465.6 tokens per response (20.46\% compression, $-0.83$ points). Q8 goes from 163/240 to 151/240 and from 17,795.1 to 14,275.3 tokens (19.78\%, $-5.00$ points). In Q8 the intervention loses twice as many formerly correct answers as it recovers. Fewer outputs reach the length cap in both models, so an increase in truncation frequency cannot explain the Q8 deficit.
+On AIME25 the two models save similar fractions of total tokens but differ in the accuracy cost. DS7 goes from 94/240 correct to 92/240 and from 14,414.0 to 11,465.6 tokens per response (20.46\% compression, $-0.83$ points). Q8 goes from 163/240 to 151/240 and from 17,795.1 to 14,275.3 tokens (19.78\%, $-5.00$ points). In Q8 the intervention loses twice as many formerly correct answers as it recovers. Of the 24 cases that changed from correct to incorrect, 13 edited responses were longer than their matched baselines. The mean token saving therefore coexists with both shorter and longer failures. Fewer outputs reach the length cap in both models, so an increase in truncation frequency cannot explain the Q8 deficit.
 
 \section{Development Ablations}
 \label{sec:ablation}

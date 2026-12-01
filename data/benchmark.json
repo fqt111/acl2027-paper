@@ -41,6 +41,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 3511274
+      },
+      "NoWait": {
+        "correct": 53,
+        "n": 240,
+        "total_tokens": 1953829
       }
     },
     "ds15.aime25": {
@@ -64,6 +69,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 3449643
+      },
+      "NoWait": {
+        "correct": 51,
+        "n": 240,
+        "total_tokens": 1781940
       }
     },
     "ds15.amc": {
@@ -87,6 +97,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 2706321
+      },
+      "NoWait": {
+        "correct": 207,
+        "n": 320,
+        "total_tokens": 1414620
       }
     },
     "ds15.gpqa": {
@@ -189,6 +204,16 @@
         "passed": false,
         "reconstructed": false,
         "total_tokens": 3289428
+      },
+      "NoWait": {
+        "correct": 78,
+        "n": 240,
+        "total_tokens": 1777035
+      },
+      "SEAL": {
+        "correct": 90,
+        "n": 240,
+        "total_tokens": 2590612
       }
     },
     "ds7.amc": {
@@ -523,8 +548,13 @@
   },
   "source_sha256": "8c6baffd91f4e991057aff03f2b7ae0b32ee31267db5259d68e5e9f914f573d1",
   "verified_comparison_cells": {
+    "ds15.aime24.NoWait": "be7de134be9863d0ef1ce7ac4a5550e58d697346cfdaf436d81fc590bf4c2ef6",
+    "ds15.aime25.NoWait": "813fad1102a9f6766468f456434de2946d0fb159391f62ba47da86f7097d1bdd",
+    "ds15.amc.NoWait": "55df4af0568f19b0b37b77b5f88546ee2070f74d1968a087f72146583fc061fd",
     "ds7.aime24.NoWait": "db3fc43122346305d2c0059edbfe4542c30ce5aab791f762615768b9d7d5d3cd",
     "ds7.aime24.SEAL": "0a67668228a337fef7991f200c32e6c9d9935be6085c09d916602fac58b2e677",
+    "ds7.aime25.NoWait": "bc16aa21a43d357a523271e062abdf1b4200c2aecd548bb01b0f866da040c3cc",
+    "ds7.aime25.SEAL": "a05dd128e72d5b048e8787b40be1bcdd664aa97ac232a496226ac397aba97719",
     "ds7.amc.NoWait": "dd5b405dba836413cbbbba431ee05c971b8c3758918d28ac4d96841b14b2921f",
     "ds7.amc.SEAL": "7b5367376af282e2954771c833514af23ca968392c9d882566c7edb28d149d26",
     "ds7.gpqa.NoWait": "80467e0e5d91f198426583ef7f61c1a79738ae6cf6dce4ffce844942a96c6093",

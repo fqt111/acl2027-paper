@@ -23,7 +23,6 @@ A model's choice to reconsider and the amount it writes afterward can be separat
 \section*{Limitations}
 The four checkpoints use Qwen-family architectures and share related tokenization conventions. Calibration uses eleven questions and English lexical cues. MATH500 and AIME24 contributed development observations, and all 64 MATH500 insertion-study questions also appear in the reported benchmark. The small insertion study and fixed-continuation comparisons support a shared behavioral response; they do not identify a full causal pathway from cue probability to answer length. Generation length measures output cost. Offline profiling, cache edits, batching and scheduler recomputation also affect end-to-end latency. Two AIME25 rows use a replacement set of eight seeds chosen for re-evaluation after we inspected the earlier runs. The comparison retains the same thirty problems.
 \bibliography{custom}
-\clearpage
 \appendix
 \input{sections/appendix}
 \end{document}
