@@ -178,6 +178,11 @@
         "correct": 3173,
         "n": 4000,
         "total_tokens": 11328206
+      },
+      "SEAL": {
+        "correct": 3280,
+        "n": 4000,
+        "total_tokens": 16963073
       }
     },
     "ds7.aime24": {
@@ -652,6 +657,7 @@
     "ds15.gpqa.NoWait": "aa78c7051a2270e1a2c681c51e8247a72abee9b9b5ab3b4d5fece607ac2765e6",
     "ds15.gpqa.SEAL": "3c5698776239c03e91763c3342641dd0734cfbdf566e3729fc3bc03861af5573",
     "ds15.math500.NoWait": "a543c934666d4ad1e1badaa3f519a05078a688f3fbb91a598d45ab4155ea342c",
+    "ds15.math500.SEAL": "30fde0eb82d5093cab3af4bb9950b8d9fc7006fd3f52514efec2e1dd0045132e",
     "ds7.aime24.NoWait": "db3fc43122346305d2c0059edbfe4542c30ce5aab791f762615768b9d7d5d3cd",
     "ds7.aime24.SEAL": "0a67668228a337fef7991f200c32e6c9d9935be6085c09d916602fac58b2e677",
     "ds7.aime25.NoWait": "bc16aa21a43d357a523271e062abdf1b4200c2aecd548bb01b0f866da040c3cc",
