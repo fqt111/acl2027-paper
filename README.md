@@ -2,6 +2,12 @@
 
 Anonymous ACL-style research draft. Build with **latexmk -pdf main.tex**. The official ACL style files are kept in the repository. The current manuscript, the experiment decisions and the derived benchmark counts are versioned together.
 
+## Compiling in Overleaf
+
+Use the repository root as the project and select **main.tex** as the main document and **pdfLaTeX** as the compiler. The bibliography uses BibTeX with the included **custom.bib** and **acl_natbib.bst**. The chapter sources in **sections/**, the LaTeX table in **tables/**, the vector figure in **figures/**, and **acl.sty** are all tracked. A fresh clone can compile directly; Python is only needed to regenerate the table or figure after changing its data.
+
+## Files
+
 - [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
 - [Experiment priorities and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
 - [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the vector figure (NumPy and Matplotlib).
