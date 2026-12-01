@@ -20,6 +20,9 @@ Across 25,536 paired outputs per method, B averages 6,888.0 tokens and 79.17\% a
 
 The value edit meets both targets in 15/20 settings: five of five for R1-Distill 1.5B and QwQ-32B, three of five for DS7, and two of five for Q8. Of the five misses, four fall short on accuracy alone and one on compression alone (DS7 MATH500, 14.49\%). Lin meets both in 0/20 settings. The eight settings on MATH500 and AIME24 include the tasks used during vocabulary development. On the twelve settings from the other three tasks, the value edit meets both targets in nine, saving 25.51\% of pooled tokens with a 0.48-point accuracy decrease.
 
+\paragraph{Different controls produce different trade-offs.}
+On DS7 MATH500, NoWait saves 32.04\% of tokens but loses 149 correct responses relative to B (3,588 versus 3,737). SEAL saves 22.21\% and loses 50; our edit saves 14.49\% and loses 30. Here SEAL meets both targets, while our edit misses the compression target. The ordering changes on AMC23: our edit saves 24.17\% and gains five correct responses, whereas SEAL saves 19.88\% and loses two. On GPQA-Diamond, SEAL improves on our edit in both measures (30.45\% versus 25.84\% compression; 783 versus 759 correct out of 1,584). The three examples show why we retain task-level correct counts alongside output length.
+
 \IfFileExists{sections/completed_baselines.tex}{\input{sections/completed_baselines}}{}
 
 \paragraph{Different costs of shortening the same task.}

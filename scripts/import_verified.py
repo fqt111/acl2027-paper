@@ -1,5 +1,6 @@
-"""Import a finished study's aggregate results; the accepted original table is preserved."""
+"""Import verified cells, keeping the selected question/seed pairs intact."""
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -15,37 +16,86 @@ def digest(f):
 def save(f, obj):
     f.write_text(json.dumps(obj, sort_keys=True, indent=2) + '\n')
 
-def comparison(folder):
-    final = load(folder/'FINAL_ACCEPTANCE.json')
-    source = folder/'TABLE.json'
-    if (final['method_cells'], final['new_outputs'], final['base_new_outputs'],
-        final.get('extra_replacement_outputs'), final.get('superseded_outputs'),
-        final.get('distinct_generations')) != (40, 51072, 0, 960, 960, 52032):
-        raise ValueError('The new benchmark is incomplete.')
-    if final['table_sha'] != digest(source) or final['protocol_sha'] != digest(folder/'PROTOCOL.json'):
-        raise ValueError('The result or protocol changed.')
-    report, manuscript = load(source), load(DATA)
+def verify_comparison_cell(folder, report, manuscript, cell, method):
+    """Recompute the counts from scored rows linked to their B/G pairing ledger."""
+    model, task = cell.split('.')
+    replacement = cell in manuscript['aime25_selection']['cells']
+    root = folder if replacement else folder.parent/'H800_NOWAIT_SEAL_ROLL32_20261201'
+    ledger_rel = Path('PAIRED_SOURCES')/model/method/(task+'.json.gz')
+    ledger_path = root/ledger_rel
+    expected_sha = (report['replacement_pairing_refs'][cell+'.'+method] if replacement
+                    else report['pairing_sources'][str(ledger_rel)])
+    ledger_bytes = ledger_path.read_bytes()
+    if hashlib.sha256(ledger_bytes).hexdigest() != expected_sha:
+        raise ValueError(f'Pairing ledger changed: {cell} {method}')
+    rows = json.loads(gzip.decompress(ledger_bytes))['rows']
+    ledger = {(r['question'],r['seed']):r for r in rows}
+    n = manuscript['rows'][cell]['B']['n']
+    assert len(ledger)==len(rows)==n
+    seeds = set(report['selected_seed_sets'][cell])
+    assert len(seeds)==8
+    for question in {key[0] for key in ledger}:
+        assert {seed for q,seed in ledger if q==question}==seeds
+
+    seen=set()
+    correct=tokens=0
+    for rel, ref in report['pairing_sources'].items():
+        parts=Path(rel).parts
+        if replacement:
+            if parts[0]!='replacement':continue
+            parts=parts[1:]
+        if len(parts)!=3 or parts[0].split('_')[0]!=model or parts[1:]!=(method,task+'.rows.json.gz'):continue
+        raw=gzip.decompress(root.joinpath(*parts).read_bytes())
+        assert hashlib.sha256(raw).hexdigest()==ref
+        for q,seed,arm,old_uuid,actual_uuid,t,c,cap,raw_sha,native_sha in json.loads(raw)['rows']:
+            key=q,seed
+            assert key not in seen and key in ledger and method==arm and seed in seeds
+            rec=ledger[key]
+            assert rec['actual_uuid']==actual_uuid and rec.get('original_uuid',rec.get('old_B_G_uuid'))==old_uuid
+            assert rec.get('method_raw_sha',rec.get('new_result_sha'))==raw_sha
+            assert rec.get('method_native_sha',rec.get('new_native_sha'))==native_sha
+            assert 0<t<=32768 and c in (0,1) and (not cap or t==32768)
+            seen.add(key);correct+=c;tokens+=t
+    assert seen==set(ledger)
+    return dict(n=n,correct=correct,total_tokens=tokens),expected_sha
+
+def comparison(folder, require_final=True):
+    source=folder/'TABLE.json'
+    snapshot=source.read_bytes()
+    report=json.loads(snapshot)
+    manuscript=load(DATA)
     selected=manuscript['aime25_selection']
-    if final.get('aime25_repeat_sha') != selected['accepted_sha256'] or report.get('aime25_repeat_sha') != selected['accepted_sha256']:
-        raise ValueError('Comparison does not reference the current eight-seed AIME25 baseline.')
-    if report['old_table_sha'] != manuscript['source_sha256'] or report['verified_new_cells'] != 40:
-        raise ValueError('Baseline identity or coverage differs.')
-    assert set(report['cells']) == set(manuscript['rows']) and len(report['cells']) == 20
+    if report['old_table_sha']!=manuscript['source_sha256'] or report['aime25_repeat_sha']!=selected['accepted_sha256']:
+        raise ValueError('Baseline identity differs from the manuscript.')
+    assert set(report['cells'])==set(manuscript['rows']) and len(report['cells'])==20
+    count=sum(len(methods) for methods in report['cells'].values())
+    assert count==report['verified_new_cells']
+    if require_final:
+        final=load(folder/'FINAL_ACCEPTANCE.json')
+        assert (final['method_cells'],final['new_outputs'],final['base_new_outputs'],
+                final['extra_replacement_outputs'],final['superseded_outputs'],final['distinct_generations'])==(40,51072,0,960,960,52032)
+        assert count==40 and final['table_sha']==hashlib.sha256(snapshot).hexdigest()
+        assert final['protocol_sha']==digest(folder/'PROTOCOL.json') and final['aime25_repeat_sha']==selected['accepted_sha256']
+    provenance=manuscript.setdefault('verified_comparison_cells',{})
     for cell, methods in report['cells'].items():
-        dst = manuscript['rows'][cell]
-        base = dst['B']
-        if cell in selected['cells'] and set(report['selected_seed_sets'][cell]) != set(selected['seeds']):
-            raise ValueError(f'Wrong replacement seeds for {cell}')
-        for a in METHODS:
-            ref=report['controls'][cell][a]
-            assert all(ref[k]==dst[a][k] for k in ('n','correct','total_tokens')), (cell,a)
-        assert set(methods) == {'NoWait','SEAL'}
-        for name, obs in methods.items():
-            assert obs['n'] == base['n'] and 0 <= obs['correct'] <= obs['n']
-            assert 0 < obs['total_tokens'] <= 32768*obs['n']
-            assert abs(obs['delta_pp']-100*(obs['correct']-base['correct'])/base['n']) < 1e-7
-            assert abs(obs['compression']-100*(1-obs['total_tokens']/base['total_tokens'])) < 1e-7
-            dst[name] = {k:obs[k] for k in ('n','correct','total_tokens')}
+        dst=manuscript['rows'][cell];base=dst['B']
+        assert set(methods)<=set(('NoWait','SEAL'))
+        if cell in selected['cells']:
+            assert set(report['selected_seed_sets'][cell])==set(selected['seeds'])
+        for arm in METHODS:
+            assert all(report['controls'][cell][arm][k]==dst[arm][k] for k in ('n','correct','total_tokens'))
+        for arm,obs in methods.items():
+            checked,ref=verify_comparison_cell(folder,report,manuscript,cell,arm)
+            assert all(checked[k]==obs[k] for k in checked)
+            assert abs(obs['delta_pp']-100*(checked['correct']-base['correct'])/base['n'])<1e-7
+            assert abs(obs['compression']-100*(1-checked['total_tokens']/base['total_tokens']))<1e-7
+            label=cell+'.'+arm
+            if arm in dst:assert dst[arm]==checked and provenance.get(label)==ref
+            dst[arm]=checked;provenance[label]=ref
+    assert len(provenance)==count
+    if not require_final:
+        save(DATA,manuscript)
+        return
     summaries=[]
     for method in ('NoWait','SEAL'):
         pairs=[(row[method],row['B']) for row in manuscript['rows'].values()]
@@ -119,7 +169,8 @@ def repeat(folder):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('study',choices=('comparison','repeat'))
+    parser.add_argument('study',choices=('comparison','snapshot','repeat'))
     parser.add_argument('folder',type=Path)
     args=parser.parse_args()
-    (comparison if args.study=='comparison' else repeat)(args.folder)
+    if args.study=='repeat':repeat(args.folder)
+    else:comparison(args.folder,require_final=args.study=='comparison')

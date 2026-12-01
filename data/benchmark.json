@@ -156,6 +156,16 @@
         "passed": false,
         "reconstructed": false,
         "total_tokens": 2795005
+      },
+      "NoWait": {
+        "correct": 100,
+        "n": 240,
+        "total_tokens": 1884176
+      },
+      "SEAL": {
+        "correct": 118,
+        "n": 240,
+        "total_tokens": 2625585
       }
     },
     "ds7.aime25": {
@@ -202,6 +212,16 @@
         "passed": false,
         "reconstructed": false,
         "total_tokens": 1772515
+      },
+      "NoWait": {
+        "correct": 263,
+        "n": 320,
+        "total_tokens": 1206210
+      },
+      "SEAL": {
+        "correct": 280,
+        "n": 320,
+        "total_tokens": 1668953
       }
     },
     "ds7.gpqa": {
@@ -225,6 +245,16 @@
         "passed": false,
         "reconstructed": false,
         "total_tokens": 12404833
+      },
+      "NoWait": {
+        "correct": 723,
+        "n": 1584,
+        "total_tokens": 6660592
+      },
+      "SEAL": {
+        "correct": 783,
+        "n": 1584,
+        "total_tokens": 9688026
       }
     },
     "ds7.math500": {
@@ -248,6 +278,16 @@
         "passed": false,
         "reconstructed": false,
         "total_tokens": 14695116
+      },
+      "NoWait": {
+        "correct": 3588,
+        "n": 4000,
+        "total_tokens": 10782967
+      },
+      "SEAL": {
+        "correct": 3687,
+        "n": 4000,
+        "total_tokens": 12341691
       }
     },
     "q8.aime24": {
@@ -481,5 +521,15 @@
       }
     }
   },
-  "source_sha256": "8c6baffd91f4e991057aff03f2b7ae0b32ee31267db5259d68e5e9f914f573d1"
+  "source_sha256": "8c6baffd91f4e991057aff03f2b7ae0b32ee31267db5259d68e5e9f914f573d1",
+  "verified_comparison_cells": {
+    "ds7.aime24.NoWait": "db3fc43122346305d2c0059edbfe4542c30ce5aab791f762615768b9d7d5d3cd",
+    "ds7.aime24.SEAL": "0a67668228a337fef7991f200c32e6c9d9935be6085c09d916602fac58b2e677",
+    "ds7.amc.NoWait": "dd5b405dba836413cbbbba431ee05c971b8c3758918d28ac4d96841b14b2921f",
+    "ds7.amc.SEAL": "7b5367376af282e2954771c833514af23ca968392c9d882566c7edb28d149d26",
+    "ds7.gpqa.NoWait": "80467e0e5d91f198426583ef7f61c1a79738ae6cf6dce4ffce844942a96c6093",
+    "ds7.gpqa.SEAL": "2712e78f30ad41b0d04864b982e2ba76377d0fa565568a8878797369cb2a6d4e",
+    "ds7.math500.NoWait": "f7e15dbeb9d4652d033cab7d423dfd74227e83e8812509652ad96fda2af177eb",
+    "ds7.math500.SEAL": "bc5d18da790984601562effb8f986d75ac85c960a283ab63fd4eeb13cd914f11"
+  }
 }

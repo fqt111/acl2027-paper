@@ -9,7 +9,8 @@ Use the repository root as the project and select **main.tex** as the main docum
 ## Files
 
 - [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
-- [Experiment priorities and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
+- [Proposed additional baselines, datasets and ablations for author review (Chinese)](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
+- [Earlier evidence and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
 - [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the vector figure (NumPy and Matplotlib).
 - [Evidence provenance](EVIDENCE.md). Only aggregate study values and their provenance are included here.
 
