@@ -14,6 +14,7 @@ for ix,(m,name) in enumerate(models):
     if ix:s.append(r'\midrule')
     for j,(t,task) in enumerate(tasks):
         row=data[m+'.'+t];b=row['B']
+        if t=='aime25' and m in ('ds7','q8'):task+=r'$^{*}$'
         cols=[name if j==0 else '',task,f"{100*b['correct']/b['n']:.2f}",f"{b['total_tokens']/b['n']:,.0f}"]
         for method in ('G','Lin','NoWait','SEAL'):
             if method not in row:

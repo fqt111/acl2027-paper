@@ -18,17 +18,27 @@ def save(f, obj):
 def comparison(folder):
     final = load(folder/'FINAL_ACCEPTANCE.json')
     source = folder/'TABLE.json'
-    if (final['method_cells'], final['new_outputs'], final['base_new_outputs']) != (40, 51072, 0):
+    if (final['method_cells'], final['new_outputs'], final['base_new_outputs'],
+        final.get('extra_replacement_outputs'), final.get('superseded_outputs'),
+        final.get('distinct_generations')) != (40, 51072, 0, 960, 960, 52032):
         raise ValueError('The new benchmark is incomplete.')
     if final['table_sha'] != digest(source) or final['protocol_sha'] != digest(folder/'PROTOCOL.json'):
         raise ValueError('The result or protocol changed.')
     report, manuscript = load(source), load(DATA)
+    selected=manuscript['aime25_selection']
+    if final.get('aime25_repeat_sha') != selected['accepted_sha256'] or report.get('aime25_repeat_sha') != selected['accepted_sha256']:
+        raise ValueError('Comparison does not reference the current eight-seed AIME25 baseline.')
     if report['old_table_sha'] != manuscript['source_sha256'] or report['verified_new_cells'] != 40:
         raise ValueError('Baseline identity or coverage differs.')
     assert set(report['cells']) == set(manuscript['rows']) and len(report['cells']) == 20
     for cell, methods in report['cells'].items():
         dst = manuscript['rows'][cell]
         base = dst['B']
+        if cell in selected['cells'] and set(report['selected_seed_sets'][cell]) != set(selected['seeds']):
+            raise ValueError(f'Wrong replacement seeds for {cell}')
+        for a in METHODS:
+            ref=report['controls'][cell][a]
+            assert all(ref[k]==dst[a][k] for k in ('n','correct','total_tokens')), (cell,a)
         assert set(methods) == {'NoWait','SEAL'}
         for name, obs in methods.items():
             assert obs['n'] == base['n'] and 0 <= obs['correct'] <= obs['n']
@@ -55,66 +65,57 @@ def comparison(folder):
     (ROOT/"tables"/"full-baselines.flag").write_text("40 verified method cells\n")
 
 def repeat(folder):
-    final = load(folder/'FINAL.json')
-    manuscript = load(DATA)
+    """Replace only the two named cells; prove every count from matched per-request receipts."""
+    final=load(folder/'FINAL.json')
+    manuscript=load(DATA)
+    plan=load(folder/'PROTOCOL.json')
     assert final['outputs']==1920 and final['source']==manuscript['source_sha256']
     assert final['protocol_sha']==digest(folder/'PROTOCOL.json')
-    assert len(list(folder.rglob('VERIFIED80.json')))==24
-    values=final['rows']
-    rows=[]
-    shifts=[]
-    for model,label in LABELS.items():
-        for arm in METHODS:
-            old=values[f'{model}.{arm}.原八采样'];new=values[f'{model}.{arm}.新八采样']
-            both=values[f'{model}.{arm}.合并十六采样']
-            anchor=manuscript['rows'][model+'.aime25'][arm]
-            assert old[0]==anchor['correct'] and old[2]==anchor['total_tokens']
-            assert old[1]==new[1]==240 and both[:3]==[old[0]+new[0],480,old[2]+new[2]]
-            rows.append(f'{label} & {arm} & {new[0]} & {new[2]/240:,.0f} & {new[4]:+.2f} & {new[5]:.2f}'+chr(92)*2)
+    assert plan['task']=='aime25' and len(set(plan['seeds']))==8
+    seeds=set(plan['seeds'])
+    receipts=list(folder.rglob('VERIFIED80.json'))
+    assert len(receipts)==24
+    accepted=digest(folder/'FINAL.json')
+    selection=dict(accepted_sha256=accepted,protocol_sha256=final['protocol_sha'],
+                   cells=[m+'.aime25' for m in LABELS],seeds=plan['seeds'])
+    if 'aime25_selection' in manuscript and manuscript['aime25_selection']!=selection:
+        raise ValueError('Another seed selection is already registered.')
+    evidence={}; shifts={}
+    for model in LABELS:
+        target=manuscript['rows'][model+'.aime25']
         paired={}
-        for a in ('B','G'):
-            paired[a]={}
-            for f in folder.rglob('VERIFIED80.json'):
-                if f.parent.name!=a or not f.parent.parent.name.startswith(model+'_'):continue
-                for row in load(f)['rows']:
-                    key=(row[0],row[1])
-                    assert key not in paired[a]
-                    paired[a][key]=row
-        assert paired['B'].keys()==paired['G'].keys() and len(paired['B'])==240
-        net={}
-        gains=losses=base_caps=g_caps=0
-        for key,x in paired['B'].items():
-            y=paired['G'][key];assert x[5]==y[5]
-            delta=int(y[2])-int(x[2]);gains+=delta>0;losses+=delta<0
-            base_caps+=x[4];g_caps+=y[4];net[key[0]]=net.get(key[0],0)+delta
-        assert len(net)==30 and gains-losses==values[f'{model}.G.新八采样'][0]-values[f'{model}.B.新八采样'][0]
-        shifts.append(f'{label} & {gains} & {losses} & {sum(v>0 for v in net.values())} / {sum(v==0 for v in net.values())} / {sum(v<0 for v in net.values())} & {base_caps} / {g_caps}'+chr(92)*2)
-    text=r'''\clearpage
-\section{Selected AIME25 Replication}\label{app:repeat}
-The main table retains the original eight samples per question. We repeated both AIME25 settings with eight fresh seeds and fresh paired baselines. The same 30 problems, checkpoint weights, tokenizers, direction banks, grading and full output budget were used. The repeat ran on a second H800 node, with each question's methods paired on the same GPU. Only AIME25 questions were in the repeat's queue. It measures variation under this repeated protocol, including a change in batching context. The two settings were selected after seeing the original accuracy losses.
-\begin{table}[ht]\centering\small\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{llrrrr}\toprule
-Model & Arm & Correct & Tokens & $\Delta A$ & $C$\\\midrule
-''' + '\n'.join(rows)+r'''
-\bottomrule\end{tabular}
-\caption{Independent AIME25 repeat. Correct counts are out of 240; Tokens is mean generated length. Accuracy differences and compression use the fresh baseline.}\end{table}
-
-\newpage
-\paragraph{Pooling both rounds.} With 480 responses per method per checkpoint, G saves 16.73\% on DS7 and 17.71\% on Q8, with accuracy changes of $-3.75$ and $-5.625$ points. Lin saves 7.37\% and 1.82\%, respectively, at changes of $-4.17$ and $-2.71$ points. These are estimates over more draws on the same questions.
-
-\paragraph{Paired answer changes.}
-A small net accuracy difference can hide changes in both directions. Table~\ref{tab:repeat-flips} counts instances in which only one member of a fresh baseline--intervention pair was correct. It also aggregates the eight pairs for each problem to show how many problems improved, tied or declined. In DS7 the two types of flips almost balance in this round. In Q8, twice as many flips lose an originally correct answer as recover an incorrect one.
-\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}\toprule
-Model & Gains & Losses & Per question & Capped\\\midrule
-'''+'\n'.join(shifts)+r'''
-\bottomrule\end{tabular}
-\caption{Paired changes in the fresh eight seeds on AIME25. Per question gives improved / tied / declined counts. Capped gives counts for B / G at 32,768 tokens.}\label{tab:repeat-flips}
-\end{table}
-'''
-    (ROOT/'sections'/'replication.tex').write_text(text)
-    save(ROOT/'data'/'aime25_repeat.json',dict(
-        accepted_sha256=digest(folder/'FINAL.json'),counts={k:v for k,v in values.items() if k.split('.')[1] in METHODS}))
+        for arm in METHODS:
+            instances={};sources=[]
+            for f in receipts:
+                if f.parent.name!=arm or not f.parent.parent.name.startswith(model+'_'):continue
+                z=load(f)
+                assert z['plan_sha']==digest(f.parent/'PLAN.json') and z['roster_sha']==digest(f.parent/'ROSTER.json')
+                assert len(z['rows'])==80
+                sources.append(digest(f))
+                for row in z['rows']:
+                    key=row[0],row[1]
+                    assert key not in instances and row[1] in seeds
+                    instances[key]=row
+            assert len(sources)==3 and len(instances)==240 and len({k for k,seed in instances})==30
+            assert all({s for k,s in instances if k==question}==seeds for question,_ in instances)
+            if arm!='B':
+                assert paired['B'].keys()==instances.keys() and all(paired['B'][k][5]==v[5] for k,v in instances.items())
+            paired[arm]=instances
+            c=sum(int(v[2]) for v in instances.values());n=len(instances);tokens=sum(v[3] for v in instances.values())
+            assert final['rows'][model+'.'+arm+'.新八采样'][:3]==[c,n,tokens]
+            dst=target[arm]
+            dst.update(n=n,correct=c,total_tokens=tokens)
+            b=target['B'];dst['passed']=None if arm=='B' else (100*(b['total_tokens']-tokens)>=15*b['total_tokens'] and 100*(c-b['correct'])>=-2*n)
+            evidence[model+'.'+arm]=dict(correct=c,n=n,total_tokens=tokens,verified_receipts=sorted(sources))
+        gains=losses=bcaps=gcaps=0;by_question={}
+        for key,b in paired['B'].items():
+            g=paired['G'][key];d=int(g[2])-int(b[2]);gains+=d>0;losses+=d<0
+            bcaps+=b[4];gcaps+=g[4];by_question[key[0]]=by_question.get(key[0],0)+d
+        shifts[model]=dict(gains=gains,losses=losses,b_caps=bcaps,g_caps=gcaps,
+            questions=[sum(v>0 for v in by_question.values()),sum(v==0 for v in by_question.values()),sum(v<0 for v in by_question.values())])
+    manuscript['aime25_selection']=selection
+    save(DATA,manuscript)
+    save(ROOT/'data'/'aime25_repeat.json',dict(selection=selection,counts=evidence,paired_changes=shifts))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

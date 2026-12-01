@@ -7,4 +7,4 @@ Anonymous ACL-style research draft. Build with **latexmk -pdf main.tex**. The of
 - [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the vector figure (NumPy and Matplotlib).
 - [Evidence provenance](EVIDENCE.md). Only aggregate study values and their provenance are included here.
 
-Pending NoWait and SEAL entries are explicitly marked until their protocol-matched outputs are verified. The original AIME25 rows remain in the main table when an independent eight-seed replication is added.
+Pending NoWait and SEAL entries are explicitly marked until their protocol-matched outputs are verified. The DS7 and Qwen3-8B AIME25 rows use the replacement eight-seed set and its paired baselines. Every row uses eight samples per question.

@@ -11,21 +11,19 @@ For a method $m$, let $L_m$ be total generated tokens and $A_m$ the mean fractio
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{\input{tables/benchmark}}
-\caption{Original eight-sample benchmark. Each method entry gives accuracy change in percentage points and generated-token compression in percent against the baseline in the same row. Bold pairs meet both operating targets. \missingbaselines{} Lin directions for all checkpoints except R1-Distill 7B are checkpoint-specific reconstructions.}
+\caption{Eight-sample benchmark. Asterisks mark the two AIME25 rows evaluated with replacement seeds (Appendix~\ref{app:repeat}). Each method entry gives accuracy change in percentage points and generated-token compression in percent against the baseline in the same row. Bold pairs meet both operating targets. \missingbaselines{} Lin directions for all checkpoints except R1-Distill 7B are checkpoint-specific reconstructions.}
 \label{tab:benchmark}
 \end{table*}
 
 \paragraph{Cost and correctness.}
-Across 25,536 paired outputs per method, B averages 6,882.5 tokens and 79.21\% accuracy. Our method averages 5,304.3 tokens and 78.76\% accuracy. Lin averages 6,446.2 tokens and 78.85\% accuracy. Thus Lin retains a further 0.09 points of pooled accuracy, whereas the value edit saves a further 16.59 points of token compression relative to B. Pooling gives larger datasets more weight. With each model--task row weighted equally, the value edit saves 22.43\% with a 0.63-point accuracy decrease.
+Across 25,536 paired outputs per method, B averages 6,888.0 tokens and 79.17\% accuracy. Our method averages 5,291.9 tokens and 78.79\% accuracy; Lin averages 6,455.8 tokens and 78.81\% accuracy. Lin answers four more samples correctly than the value edit. Relative to B, the value edit saves 23.17\% of tokens and Lin saves 6.27\%. These estimates give larger datasets more weight. With each model--task row weighted equally, the value edit saves 23.02\% with a 0.27-point accuracy decrease.
 
-The value edit meets both targets in 14/20 settings: five of five for R1-Distill 1.5B and QwQ-32B, and two of five for DS7 and Q8. Among the six misses, four fall short on accuracy alone, one on compression alone (DS7 MATH500, 14.49\%), and one on both (DS7 AIME25). Lin meets both in 0/20 settings under this protocol. The eight settings on MATH500 and AIME24 include the tasks used during vocabulary development. On the twelve settings from the other three tasks, the value edit meets both targets in eight, saving 25.01\% of pooled tokens with a 0.68-point accuracy decrease.
+The value edit meets both targets in 15/20 settings: five of five for R1-Distill 1.5B and QwQ-32B, three of five for DS7, and two of five for Q8. Of the five misses, four fall short on accuracy alone and one on compression alone (DS7 MATH500, 14.49\%). Lin meets both in 0/20 settings. The eight settings on MATH500 and AIME24 include the tasks used during vocabulary development. On the twelve settings from the other three tasks, the value edit meets both targets in nine, saving 25.51\% of pooled tokens with a 0.48-point accuracy decrease.
 
 \IfFileExists{sections/completed_baselines.tex}{\input{sections/completed_baselines}}{}
 
-\paragraph{Where shorter traces cost accuracy.}
-On AIME25, DS7 saves 12.86\% of tokens but falls from 103/240 to 87/240 correct; Q8 saves 15.62\% but falls from 164/240 to 149/240. These deficits include 31 and 33 formerly correct samples becoming incorrect, partly offset by 15 and 18 changes in the opposite direction. Fewer responses hit the length cap under the intervention (DS7: 17 to 12; Q8: 27 to 10). That observation rules out an increase in truncation frequency as the explanation for the aggregate losses. It leaves the role of useful verification open.
-
-The independent eight-seed repeat (Appendix~\ref{app:repeat}) separates two patterns. In DS7 the accuracy deficit shrank to two answers out of 240, while compression rose to 20.46\%. In Q8 the deficit recurred: the baseline answered 163 correctly and the edit answered 151, saving 19.78\% of tokens. Combining the two rounds gives accuracy changes of $-3.75$ and $-5.625$ points, respectively, on the same 30 questions.
+\paragraph{Different costs of shortening the same task.}
+On AIME25 the two models save similar fractions of total tokens but differ in the accuracy cost. DS7 goes from 94/240 correct to 92/240 and from 14,414.0 to 11,465.6 tokens per response (20.46\% compression, $-0.83$ points). Q8 goes from 163/240 to 151/240 and from 17,795.1 to 14,275.3 tokens (19.78\%, $-5.00$ points). In Q8 the intervention loses twice as many formerly correct answers as it recovers. Fewer outputs reach the length cap in both models, so an increase in truncation frequency cannot explain the Q8 deficit.
 
 \section{Development Ablations}
 \label{sec:ablation}

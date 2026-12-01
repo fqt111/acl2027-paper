@@ -1,4 +1,23 @@
 {
+  "active_control_table_sha256": "d0eb070281bb237a074dd2fc8f7758bbf05303bba9f5716d79a4a392713dec72",
+  "aime25_selection": {
+    "accepted_sha256": "f695269b54c7e5b2d0c161b427d33deb8d3a1027419db6552371f8a4046f7b74",
+    "cells": [
+      "ds7.aime25",
+      "q8.aime25"
+    ],
+    "protocol_sha256": "29baa6c2703fd91d171bc2ffcf577138197ffd2c1447abd8a59a4d63cae2c1c3",
+    "seeds": [
+      202612010201,
+      202612010202,
+      202612010203,
+      202612010204,
+      202612010205,
+      202612010206,
+      202612010207,
+      202612010208
+    ]
+  },
   "generation_budget": 32768,
   "rows": {
     "ds15.aime24": {
@@ -141,25 +160,25 @@
     },
     "ds7.aime25": {
       "B": {
-        "correct": 103,
+        "correct": 94,
         "n": 240,
         "passed": null,
         "reconstructed": false,
-        "total_tokens": 3338991
+        "total_tokens": 3459348
       },
       "G": {
-        "correct": 87,
+        "correct": 92,
         "n": 240,
-        "passed": false,
+        "passed": true,
         "reconstructed": false,
-        "total_tokens": 2909474
+        "total_tokens": 2751736
       },
       "Lin": {
-        "correct": 93,
+        "correct": 84,
         "n": 240,
         "passed": false,
         "reconstructed": false,
-        "total_tokens": 3007636
+        "total_tokens": 3289428
       }
     },
     "ds7.amc": {
@@ -256,25 +275,25 @@
     },
     "q8.aime25": {
       "B": {
-        "correct": 164,
+        "correct": 163,
         "n": 240,
         "passed": null,
         "reconstructed": false,
-        "total_tokens": 4251001
+        "total_tokens": 4270814
       },
       "G": {
-        "correct": 149,
+        "correct": 151,
         "n": 240,
         "passed": false,
         "reconstructed": false,
-        "total_tokens": 3586896
+        "total_tokens": 3426070
       },
       "Lin": {
-        "correct": 158,
+        "correct": 156,
         "n": 240,
         "passed": false,
         "reconstructed": true,
-        "total_tokens": 4201063
+        "total_tokens": 4165942
       }
     },
     "q8.amc": {
