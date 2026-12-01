@@ -1,0 +1,61 @@
+{
+  "checkpoint": "DeepSeek-R1-Distill-Qwen-7B",
+  "cue_native_id": 13824,
+  "cue_native_surface": " Wait",
+  "snippets": [
+    {
+      "reference_ordinal": 0,
+      "cue_position_zero_based": 340,
+      "teacher_input_sha256": "69be1ae10b62da371ebcdc3c78053261648a31cedfc1e0485d6f7bf6c31466fd",
+      "token_ids": [
+        387,
+        220,
+        17,
+        13,
+        13824,
+        11,
+        3331,
+        389
+      ],
+      "before": "… be 2",
+      "predecessor": ".",
+      "cue": "Wait",
+      "continuation": ", hold on …"
+    },
+    {
+      "reference_ordinal": 2,
+      "cue_position_zero_based": 893,
+      "teacher_input_sha256": "4928320bf7cf2eb80d1903e03f463527166c4198bacfbf971d24f1ddd54e21e0",
+      "token_ids": [
+        19703,
+        315,
+        30326,
+        30,
+        13824,
+        11,
+        537,
+        6896
+      ],
+      "before": "… roots of unity",
+      "predecessor": "?",
+      "cue": "Wait",
+      "continuation": ", not exactly …"
+    }
+  ],
+  "attention_example": {
+    "description": "Illustrative equal attention shares on one head; two coordinates shown on the same linear scale.",
+    "other_values_mean": [
+      2,
+      4
+    ],
+    "previous_value": [
+      10,
+      0
+    ],
+    "edited_value": [
+      8,
+      6
+    ],
+    "previous_attention_share": 0.5
+  }
+}
