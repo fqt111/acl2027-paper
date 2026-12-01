@@ -1,0 +1,14 @@
+\section{Selected AIME25 Replication}
+The main table retains the original eight samples per question. We repeated both AIME25 settings with eight fresh seeds and fresh paired baselines. The same 30 problems, checkpoint weights, tokenizers, direction banks, grading and full output budget were used. The repeat ran on a second H800 node, with each question's methods paired on the same GPU. Only AIME25 questions were in the repeat's queue. It measures variation under this repeated protocol, including a change in batching context. The two settings were selected after seeing the original accuracy losses.
+\begin{table*}[t]\centering\small
+\begin{tabular}{llrr rrr rr}\toprule
+&&\multicolumn{2}{c}{Correct / 240}&\multicolumn{3}{c}{Fresh eight seeds}&\multicolumn{2}{c}{Pooled 16 seeds}\\
+Model & Method & Original & Fresh & Mean tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$\\\midrule
+DS7 & B & 103 & 94 & 14,414 & +0.00 & 0.00 & +0.00 & 0.00\\
+DS7 & G & 87 & 92 & 11,466 & -0.83 & 20.46 & -3.75 & 16.73\\
+DS7 & Lin & 93 & 84 & 13,706 & -4.17 & 4.91 & -4.17 & 7.37\\
+Qwen3-8B & B & 164 & 163 & 17,795 & +0.00 & 0.00 & +0.00 & 0.00\\
+Qwen3-8B & G & 149 & 151 & 14,275 & -5.00 & 19.78 & -5.62 & 17.71\\
+Qwen3-8B & Lin & 158 & 156 & 17,358 & -2.92 & 2.46 & -2.71 & 1.82\\
+\bottomrule\end{tabular}
+\caption{Independent AIME25 repeat. Each accuracy difference and token compression is relative to the baseline for the indicated seeds. Pooling doubles the samples per question and retains the same 30 questions.}\end{table*}
