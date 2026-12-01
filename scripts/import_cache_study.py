@@ -120,6 +120,21 @@ def publish(kind, folder):
         for k, r in data.items():
             t = k.split('.')[1]; b = r['baseline']; tails = r['tails']
             lines.append(f"| {TASKS[t][0]} | {r['n']} | {b['correct']} → {r['correct']} | {b['mean']:.1f} → {r['mean']:.1f} | {r['compression']:.2f}% | {r['delta_pp']:+.2f} | {tails['B']['strict']} → {tails['RB']['strict']} |")
+        old = load(PAPER / 'data/rebalance8_original.json')['cells']
+        lines.extend(['', '| 全部五任务 | 每臂数 | 正确数 B → RB | 压缩率 | 准确率变化 pp | 严格周期 B → RB | 触顶 B → RB |',
+                      '|---|---:|---:|---:|---:|---:|---:|'])
+        for name, pairs in [
+            ('原设置', [(old[t + '.B'], old[t + '.RB']) for t in TASKS]),
+            ('联合修复', [(dict(n=r['n'], tokens=r['baseline']['total_tokens'], correct=r['baseline']['correct'],
+                             strict=r['tails']['B']['strict'], cap=r['baseline']['caps']),
+                        dict(n=r['n'], tokens=r['total_tokens'], correct=r['correct'],
+                             strict=r['tails']['RB']['strict'], cap=r['caps'])) for r in data.values()])]:
+            totals = [{field: sum(pair[i][field] for pair in pairs) for field in ('n', 'tokens', 'correct', 'strict', 'cap')}
+                      for i in (0, 1)]
+            b, v = totals
+            assert b['n'] == v['n'] == 6384
+            delta, comp = estimates(v['correct'], v['tokens'], b['correct'], b['tokens'], b['n'])
+            lines.append(f"| {name} | 6,384 | {b['correct']} → {v['correct']} | {comp:.2f}% | {delta:+.2f} | {b['strict']} → {v['strict']} | {b['cap']} → {v['cap']} |")
         note.write_text(note.read_text().split(split)[0].rstrip() + '\n' + split + '\n'.join(lines) + '\n')
 
 

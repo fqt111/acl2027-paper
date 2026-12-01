@@ -1,0 +1,90 @@
+{
+  "cells": {
+    "aime24.B": {
+      "broad": 2,
+      "cap": 14,
+      "correct": 179,
+      "n": 240,
+      "strict": 1,
+      "tokens": 3646082
+    },
+    "aime24.RB": {
+      "broad": 96,
+      "cap": 98,
+      "correct": 122,
+      "n": 240,
+      "strict": 74,
+      "tokens": 4698087
+    },
+    "aime25.B": {
+      "broad": 0,
+      "cap": 27,
+      "correct": 163,
+      "n": 240,
+      "strict": 0,
+      "tokens": 4270814
+    },
+    "aime25.RB": {
+      "broad": 125,
+      "cap": 135,
+      "correct": 97,
+      "n": 240,
+      "strict": 96,
+      "tokens": 5546292
+    },
+    "amc.B": {
+      "broad": 1,
+      "cap": 3,
+      "correct": 306,
+      "n": 320,
+      "strict": 1,
+      "tokens": 2821445
+    },
+    "amc.RB": {
+      "broad": 76,
+      "cap": 81,
+      "correct": 230,
+      "n": 320,
+      "strict": 60,
+      "tokens": 4105606
+    },
+    "gpqa.B": {
+      "broad": 4,
+      "cap": 7,
+      "correct": 963,
+      "n": 1584,
+      "strict": 3,
+      "tokens": 15413936
+    },
+    "gpqa.RB": {
+      "broad": 703,
+      "cap": 709,
+      "correct": 602,
+      "n": 1584,
+      "strict": 483,
+      "tokens": 29180818
+    },
+    "math500.B": {
+      "broad": 9,
+      "cap": 22,
+      "correct": 3845,
+      "n": 4000,
+      "strict": 7,
+      "tokens": 21872739
+    },
+    "math500.RB": {
+      "broad": 438,
+      "cap": 448,
+      "correct": 3481,
+      "n": 4000,
+      "strict": 351,
+      "tokens": 28245653
+    }
+  },
+  "definitions": {
+    "broad": "At least 512 tokens; >=50% of the 497 final-window overlapping 16-grams repeat earlier in that window.",
+    "eos": "Remove one final checkpoint EOS if present; denominators include short and capped cases.",
+    "strict": "At least 128 tokens; final 128 IDs exactly periodic at p=1..32."
+  },
+  "sha256": "31a219a13cb489d4e148317dcc933801c261aa26b9b4c44e0b41bc607913ff12"
+}
