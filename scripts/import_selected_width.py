@@ -69,6 +69,17 @@ def publish(folder):
     payload=dict(width=k,mask=winner['mask'],source=H(folder/'FINAL_ACCEPTED.json'),rule=winner['rule'],
                  stats=stats,cells={c:{i:v for i,v in r.items() if i!='source_sha256'} for c,r in rows.items()},
                  widths=winner['cells'],selection_cells=protocol['cells'])
+    # Some runs have a separately certified pilot-only execution binding.
+    binding_file=PAPER/'data/selected-pilot-binding.json'
+    if binding_file.is_file():
+        binding=read(binding_file)
+        if binding['selection_sha256']==accepted['selection_sha']:
+            addendum=folder/'PILOT_ROUNDING_ADDENDUM.json'
+            assert H(addendum)==binding['receipt_sha256']
+            proof=read(addendum)
+            assert proof['selection_sha']==accepted['selection_sha'] and proof['rows']==binding['lanes']
+            assert proof['original_production_samples_repeated']==0
+            payload['pilot_execution_binding']=binding['receipt_sha256']
     (PAPER/'data/selected-width.json').write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n')
     (PAPER/'tables/selected-config.tex').write_text(r'\renewcommand{\reportWidth}{'+str(k)+'}\n')
     (PAPER/'sections/selected-abstract.tex').write_text(f"The cache-matched edit uses {length(full['comp'])} than baseline with {display_change(full['delta'])}, pooling eight samples per question across four checkpoints and five benchmarks. It saves at least 15\\% of generated tokens at an accuracy cost of at most two points in {full['joint']} of 20 settings.\n")

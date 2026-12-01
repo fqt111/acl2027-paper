@@ -1,0 +1,58 @@
+{
+  "lanes": [
+    {
+      "actual_runner": "b3655cd68249c48843efe4748304388a6fb2c3483afd3fbfdd10626bb26fa510",
+      "captured_receipt_sha": "391ed842134892aec5b6170d56baeb283d8900e88d58e793a43df1f0012d0858",
+      "diagnostic_pilot_requests": 64,
+      "distinct_operands": 2,
+      "exact_pilot_exceptions": 4,
+      "exact_rounded_matches": 64,
+      "lane": "D_ds15_3_orig_part2",
+      "max_flagged_norm_change": 0.0006208280330635141,
+      "native_operator_receipt_sha": "ba9977ac86b56c75f32c234ec128a89ab6197222db1102d952745bfb107f5d63",
+      "new_pilot_preemptions": 1,
+      "new_pilot_refills": 32,
+      "new_pilot_requests": 64,
+      "old_unrounded_errors": [
+        0.0020257309109087164,
+        0.0021043221970572117
+      ],
+      "original_natural_starts": 0,
+      "original_physical_gpu": 4,
+      "original_runner": "3293abc0360a4c36baa0cf74a6a610dffb8b55431be1b979a28e770379048184",
+      "prior_unrounded_failures_preserved": true,
+      "qualified_operator": "0429 norm-preserving tangent",
+      "recorded_root_acceptance_sha": "a83e21f7acb9d4917fe7090f8a538bc1296ca28e3968a4b2eeee23c3fcb4002b",
+      "technical_commit": "2b36c946e21b88df911e288c4fe86aff4dfcfe449387cd0d3e6f6823964e3759"
+    },
+    {
+      "actual_runner": "b3655cd68249c48843efe4748304388a6fb2c3483afd3fbfdd10626bb26fa510",
+      "captured_receipt_sha": "5b6b92e696768ace41d4af05d772e3af28dea7d9ce52b1f154ce88add1af8d56",
+      "diagnostic_pilot_requests": 64,
+      "distinct_operands": 1,
+      "exact_pilot_exceptions": 2,
+      "exact_rounded_matches": 64,
+      "lane": "D_ds15_3_orig_part3",
+      "max_flagged_norm_change": 0.00010363946465352658,
+      "native_operator_receipt_sha": "7de4de8b30f2a1bbaa147c7cfcad6482f4221473411c12f5589140eb7ff902ce",
+      "new_pilot_preemptions": 1,
+      "new_pilot_refills": 32,
+      "new_pilot_requests": 64,
+      "old_unrounded_errors": [
+        0.0020249835323701173
+      ],
+      "original_natural_starts": 0,
+      "original_physical_gpu": 0,
+      "original_runner": "3293abc0360a4c36baa0cf74a6a610dffb8b55431be1b979a28e770379048184",
+      "prior_unrounded_failures_preserved": true,
+      "qualified_operator": "0429 norm-preserving tangent",
+      "recorded_root_acceptance_sha": "4d140af6568a81382016b928dcf3b24a9e71bc6d9d9e54abac76243d4219b9a5",
+      "technical_commit": "65716eae8363074402a9697b6f30ccc9614cc745531a82ea707eb273f2978a89"
+    }
+  ],
+  "natural_samples_repeated": 0,
+  "receipt_sha256": "916ff56d2861017d88d303807588fce7428a621356f630966559ec453f42198f",
+  "relative_unrounded_threshold": 0.002,
+  "scope": "selected-width D4 technical evidence",
+  "selection_sha256": "232b74dc5b9853e704e8f3932028e74c33d171e3a0dc3235720bf90d1e9c28d3"
+}
