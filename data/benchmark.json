@@ -46,6 +46,11 @@
         "correct": 53,
         "n": 240,
         "total_tokens": 1953829
+      },
+      "SEAL": {
+        "correct": 57,
+        "n": 240,
+        "total_tokens": 3326636
       }
     },
     "ds15.aime25": {
@@ -74,6 +79,11 @@
         "correct": 51,
         "n": 240,
         "total_tokens": 1781940
+      },
+      "SEAL": {
+        "correct": 52,
+        "n": 240,
+        "total_tokens": 3153266
       }
     },
     "ds15.amc": {
@@ -102,6 +112,11 @@
         "correct": 207,
         "n": 320,
         "total_tokens": 1414620
+      },
+      "SEAL": {
+        "correct": 212,
+        "n": 320,
+        "total_tokens": 2410215
       }
     },
     "ds15.gpqa": {
@@ -125,6 +140,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 14514123
+      },
+      "NoWait": {
+        "correct": 465,
+        "n": 1584,
+        "total_tokens": 6428883
+      },
+      "SEAL": {
+        "correct": 501,
+        "n": 1584,
+        "total_tokens": 12794629
       }
     },
     "ds15.math500": {
@@ -148,6 +173,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 18621092
+      },
+      "NoWait": {
+        "correct": 3173,
+        "n": 4000,
+        "total_tokens": 11328206
       }
     },
     "ds7.aime24": {
@@ -336,6 +366,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 3436317
+      },
+      "NoWait": {
+        "correct": 168,
+        "n": 240,
+        "total_tokens": 2921505
+      },
+      "SEAL": {
+        "correct": 178,
+        "n": 240,
+        "total_tokens": 3307996
       }
     },
     "q8.aime25": {
@@ -359,6 +399,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 4165942
+      },
+      "NoWait": {
+        "correct": 135,
+        "n": 240,
+        "total_tokens": 3128542
+      },
+      "SEAL": {
+        "correct": 160,
+        "n": 240,
+        "total_tokens": 3925146
       }
     },
     "q8.amc": {
@@ -382,6 +432,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 2781634
+      },
+      "NoWait": {
+        "correct": 296,
+        "n": 320,
+        "total_tokens": 1936198
+      },
+      "SEAL": {
+        "correct": 308,
+        "n": 320,
+        "total_tokens": 2401673
       }
     },
     "q8.gpqa": {
@@ -405,6 +465,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 15307132
+      },
+      "NoWait": {
+        "correct": 922,
+        "n": 1584,
+        "total_tokens": 12019452
+      },
+      "SEAL": {
+        "correct": 950,
+        "n": 1584,
+        "total_tokens": 13340985
       }
     },
     "q8.math500": {
@@ -451,6 +521,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 3088142
+      },
+      "SEAL": {
+        "correct": 192,
+        "n": 240,
+        "total_tokens": 2812514
       }
     },
     "qwq32.aime25": {
@@ -474,6 +549,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 3679010
+      },
+      "SEAL": {
+        "correct": 154,
+        "n": 240,
+        "total_tokens": 3406503
       }
     },
     "qwq32.amc": {
@@ -497,6 +577,11 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 2379585
+      },
+      "SEAL": {
+        "correct": 312,
+        "n": 320,
+        "total_tokens": 2098976
       }
     },
     "qwq32.gpqa": {
@@ -549,8 +634,14 @@
   "source_sha256": "8c6baffd91f4e991057aff03f2b7ae0b32ee31267db5259d68e5e9f914f573d1",
   "verified_comparison_cells": {
     "ds15.aime24.NoWait": "be7de134be9863d0ef1ce7ac4a5550e58d697346cfdaf436d81fc590bf4c2ef6",
+    "ds15.aime24.SEAL": "4f6c1544ca8f80946c40d165b2ec3ccc42322fbe308ecda6b6c3d0070a9e73ea",
     "ds15.aime25.NoWait": "813fad1102a9f6766468f456434de2946d0fb159391f62ba47da86f7097d1bdd",
+    "ds15.aime25.SEAL": "c6449186a3578acaf2928abe7175da28e67d1015e35c41390da506038aee34c1",
     "ds15.amc.NoWait": "55df4af0568f19b0b37b77b5f88546ee2070f74d1968a087f72146583fc061fd",
+    "ds15.amc.SEAL": "df5d67fce76ca70923b50ca55c121191f4047b99ab3e49b218d0655137135c4b",
+    "ds15.gpqa.NoWait": "aa78c7051a2270e1a2c681c51e8247a72abee9b9b5ab3b4d5fece607ac2765e6",
+    "ds15.gpqa.SEAL": "3c5698776239c03e91763c3342641dd0734cfbdf566e3729fc3bc03861af5573",
+    "ds15.math500.NoWait": "a543c934666d4ad1e1badaa3f519a05078a688f3fbb91a598d45ab4155ea342c",
     "ds7.aime24.NoWait": "db3fc43122346305d2c0059edbfe4542c30ce5aab791f762615768b9d7d5d3cd",
     "ds7.aime24.SEAL": "0a67668228a337fef7991f200c32e6c9d9935be6085c09d916602fac58b2e677",
     "ds7.aime25.NoWait": "bc16aa21a43d357a523271e062abdf1b4200c2aecd548bb01b0f866da040c3cc",
@@ -560,6 +651,17 @@
     "ds7.gpqa.NoWait": "80467e0e5d91f198426583ef7f61c1a79738ae6cf6dce4ffce844942a96c6093",
     "ds7.gpqa.SEAL": "2712e78f30ad41b0d04864b982e2ba76377d0fa565568a8878797369cb2a6d4e",
     "ds7.math500.NoWait": "f7e15dbeb9d4652d033cab7d423dfd74227e83e8812509652ad96fda2af177eb",
-    "ds7.math500.SEAL": "bc5d18da790984601562effb8f986d75ac85c960a283ab63fd4eeb13cd914f11"
+    "ds7.math500.SEAL": "bc5d18da790984601562effb8f986d75ac85c960a283ab63fd4eeb13cd914f11",
+    "q8.aime24.NoWait": "5720d89aeb9d5fd51380534908037536a0f867a020b5120ba342d803a437acf7",
+    "q8.aime24.SEAL": "8aa2cfd853b1ddea42702d6188799c532939d339a703866a5e19c61d1c22fee0",
+    "q8.aime25.NoWait": "06da69775a34ecb3a8b1111122a22a708e3577d52f22c8a917902c2a1195a7ba",
+    "q8.aime25.SEAL": "ddb5777d82d4301431dfb14912dd057f68594456634a3ad7fefc97026db2be04",
+    "q8.amc.NoWait": "a3d8e3da222d489ef471279e50ba012e0f00626e3d13f89db811a6a1dc684906",
+    "q8.amc.SEAL": "31c9b3d3b8e48a1cab49bb7ff6823bd93df1a461dc6912feea56f3b7c4312f34",
+    "q8.gpqa.NoWait": "cad81d4e43bdc0dd420fbddde0370b3f9fc2ec9c9bd9fae687a705e2cc50708b",
+    "q8.gpqa.SEAL": "7e5da488d2064347e6bd5478eb3ad8623329f728ef740d0b5536f376cc6b6a05",
+    "qwq32.aime24.SEAL": "1a86e0d6428d1cc7cfde7d598ea88509447b5594489c294c54148832625726f8",
+    "qwq32.aime25.SEAL": "0c88862c81d8d745257f778eb77ecd6d0dc9e51a211ff4ef80e193c37b710967",
+    "qwq32.amc.SEAL": "59f23e1bc8e1f3881acf7848eed9d021191dd4804fc8ab0242862c63eed00931"
   }
 }

@@ -3,11 +3,11 @@
 &&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{Ours}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
 Model & Task & Acc. & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\
 \midrule
-R1-Distill 1.5B & AIME24 & 26.67 & 17,172 & \textbf{+4.17} & \textbf{30.50} & +0.83 & 14.80 & -4.58 & 52.59 & \multicolumn{2}{c}{---}\\
- & AIME25 & 23.33 & 15,652 & \textbf{+1.67} & \textbf{30.04} & -2.08 & 8.17 & -2.08 & 52.56 & \multicolumn{2}{c}{---}\\
- & AMC23 & 72.81 & 9,875 & \textbf{+4.06} & \textbf{35.51} & -2.19 & 14.35 & -8.12 & 55.23 & \multicolumn{2}{c}{---}\\
- & MATH500 & 84.15 & 5,377 & \textbf{+0.45} & \textbf{25.26} & -0.60 & 13.42 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & GPQA-D & 31.06 & 10,157 & \textbf{+1.58} & \textbf{31.92} & +1.01 & 9.79 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+R1-Distill 1.5B & AIME24 & 26.67 & 17,172 & \textbf{+4.17} & \textbf{30.50} & +0.83 & 14.80 & -4.58 & 52.59 & -2.92 & 19.28\\
+ & AIME25 & 23.33 & 15,652 & \textbf{+1.67} & \textbf{30.04} & -2.08 & 8.17 & -2.08 & 52.56 & \textbf{-1.67} & \textbf{16.06}\\
+ & AMC23 & 72.81 & 9,875 & \textbf{+4.06} & \textbf{35.51} & -2.19 & 14.35 & -8.12 & 55.23 & -6.56 & 23.72\\
+ & MATH500 & 84.15 & 5,377 & \textbf{+0.45} & \textbf{25.26} & -0.60 & 13.42 & -4.83 & 47.33 & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 31.06 & 10,157 & \textbf{+1.58} & \textbf{31.92} & +1.01 & 9.79 & \textbf{-1.70} & \textbf{60.04} & \textbf{+0.57} & \textbf{20.47}\\
 \midrule
 R1-Distill 7B & AIME24 & 55.00 & 12,842 & -2.92 & 16.11 & -2.50 & 9.32 & -13.33 & 38.87 & -5.83 & 14.81\\
  & AIME25$^{*}$ & 39.17 & 14,414 & \textbf{-0.83} & \textbf{20.46} & -4.17 & 4.91 & -6.67 & 48.63 & \textbf{-1.67} & \textbf{25.11}\\
@@ -15,15 +15,15 @@ R1-Distill 7B & AIME24 & 55.00 & 12,842 & -2.92 & 16.11 & -2.50 & 9.32 & -13.33 
  & MATH500 & 93.42 & 3,966 & -0.75 & 14.49 & -0.45 & 7.38 & -3.73 & 32.04 & \textbf{-1.25} & \textbf{22.21}\\
  & GPQA-D & 47.10 & 8,794 & \textbf{+0.82} & \textbf{25.84} & +0.00 & 10.95 & \textbf{-1.45} & \textbf{52.18} & \textbf{+2.34} & \textbf{30.45}\\
 \midrule
-Qwen3-8B & AIME24 & 74.58 & 15,192 & \textbf{+1.25} & \textbf{20.83} & +2.08 & 5.75 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & AIME25$^{*}$ & 67.92 & 17,795 & -5.00 & 19.78 & -2.92 & 2.46 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & AMC23 & 95.62 & 8,817 & -2.19 & 25.45 & -0.62 & 1.41 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+Qwen3-8B & AIME24 & 74.58 & 15,192 & \textbf{+1.25} & \textbf{20.83} & +2.08 & 5.75 & -4.58 & 19.87 & -0.42 & 9.27\\
+ & AIME25$^{*}$ & 67.92 & 17,795 & -5.00 & 19.78 & -2.92 & 2.46 & -11.67 & 26.75 & -1.25 & 8.09\\
+ & AMC23 & 95.62 & 8,817 & -2.19 & 25.45 & -0.62 & 1.41 & -3.12 & 31.38 & +0.62 & 14.88\\
  & MATH500 & 96.12 & 5,468 & \textbf{-0.45} & \textbf{23.62} & -0.47 & 1.85 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & GPQA-D & 60.80 & 9,731 & -3.35 & 25.31 & -0.95 & 0.69 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 60.80 & 9,731 & -3.35 & 25.31 & -0.95 & 0.69 & -2.59 & 22.02 & -0.82 & 13.45\\
 \midrule
-QwQ-32B & AIME24 & 78.75 & 13,579 & \textbf{-0.83} & \textbf{16.69} & +2.08 & 5.24 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & AIME25 & 68.75 & 15,594 & \textbf{-0.83} & \textbf{15.37} & +0.00 & 1.70 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
- & AMC23 & 98.44 & 7,626 & \textbf{-1.88} & \textbf{19.85} & -1.25 & 2.49 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+QwQ-32B & AIME24 & 78.75 & 13,579 & \textbf{-0.83} & \textbf{16.69} & +2.08 & 5.24 & \multicolumn{2}{c}{---} & +1.25 & 13.70\\
+ & AIME25 & 68.75 & 15,594 & \textbf{-0.83} & \textbf{15.37} & +0.00 & 1.70 & \multicolumn{2}{c}{---} & -4.58 & 8.98\\
+ & AMC23 & 98.44 & 7,626 & \textbf{-1.88} & \textbf{19.85} & -1.25 & 2.49 & \multicolumn{2}{c}{---} & -0.94 & 13.99\\
  & MATH500 & 97.10 & 4,303 & \textbf{-0.75} & \textbf{17.65} & -0.78 & 1.48 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
  & GPQA-D & 63.51 & 8,939 & \textbf{-1.20} & \textbf{21.53} & +1.20 & 2.30 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
 \bottomrule

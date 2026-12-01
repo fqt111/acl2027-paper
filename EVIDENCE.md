@@ -15,3 +15,10 @@ Artifact names below refer to the research project. The paper repository contain
 | Rolling NoWait and SEAL baseline protocol, source and tokenizer checks | H800_NOWAIT_SEAL_ROLL32_20261201 / PROTOCOL.json, AUTHOR_SEAL.json, BIAS_CONTRACT_139.json and BIAS_CONTRACT_85.json |
 | Active 20-row controls and aggregate audit after the two AIME25 replacements | H800_FULL20_AIME25_REPLACED_20261201 / TABLE_SOURCE.json and FINAL_ACCEPTANCE.json |
 | Seed-matched NoWait and SEAL replacement and final five-method main table | H800_NOWAIT_SEAL_AIME25_REPLACEMENT_20261201 / TABLE.json, selected_seed_sets and paired source receipts |
+| Recurrent confirmation / current-value bridge and 29-question common-suffix comparison | H139_REFLECTION_CUES_PRELIMINARY_PAPER_20261118 and H139_FIXED_B_PROBABILITY_CROSSCHECK_20261118 |
+| Prior natural current vs predecessor comparison, same supported vocabulary and directions | H139_RECURRENT_INSERTION_LOCATION_AND_PRETOKEN_20261118 / NATURAL_SCIENCE3072 |
+| Offline bank reconstruction, genuine matched-prefix checking and Q8 ReBalance repetition | H800_PROFILE_REBALANCE_AUDIT_20261201 / PROFILE_TO_BANK.json, FIXED_PATH_RESULTS.json, RB_RESIDUAL_ORDER.json and Q8_REPETITION.json |
+
+## Framework figure and procedure
+
+The paper uses an original vector diagram and an algorithm that separate an offline direction from an online write. Lin et al. use Figure 1 to connect direction discovery to speed control; ReBalance uses Figure 3 to distinguish data collection, vector extraction and online coefficients; SEAL uses Figure 4 to distinguish extraction from inference. Here the organizing comparison is specifically the address of the differentiation site versus that of the write. The diagram source is scripts/method_figure.py, and the PDF is included for Overleaf. [Lin](https://arxiv.org/html/2507.03704) · [ReBalance](https://arxiv.org/html/2603.12372) · [SEAL](https://arxiv.org/html/2504.07986)

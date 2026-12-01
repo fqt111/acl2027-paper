@@ -11,7 +11,15 @@ We use eleven common questions from the MATH training split and each checkpoint'
 \end{equation}
 where $c$ is the checkpoint's thinking-close ID. The last summand predicts the close boundary. The average covers the whole reference thinking span, including positions before an individual cue. We use the margin to construct a direction; our empirical readout in Section~\ref{sec:prelim} instead measures the total sampling probability of all twelve cues.
 
-At selected layers, we treat the value-projection outputs as independent differentiable leaves in a frozen, teacher-forced forward pass. For each occurrence $j$ of cue $r$, we take $\partial J_i/\partial v_{ij\ell}$ in this detached graph at layer $\ell$. We average repeated occurrences of the same cue within a question, sum these means across supporting questions with equal weight, and normalize the resulting layer-wide vector to obtain $G_{r\ell}$. Computing the derivative at the \emph{cue} and deploying the vector at its \emph{predecessor} are distinct choices. No learned parameters are updated at inference.
+At each selected layer $\ell$, let $v_{i,j,\ell}$ denote the concatenated KV-head values immediately after the value projection at input position $j$. We detach the selected layers' value outputs as independent differentiable leaves; model weights remain frozen. For cue $r$, let $P_{ir}$ be its occurrence positions in the reference and $I_r$ the questions containing it. We compute
+\begin{align}
+ g_{i,j,\ell}&=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell},\nonumber\\
+ \bar g_{i,r,\ell}&=\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}}g_{i,j,\ell},
+ \label{eq:occurrence}\\
+ G_{r,\ell}&=\operatorname{unit}\!\left(\sum_{i\in I_r}\bar g_{i,r,\ell}\right).
+ \label{eq:bank}
+\end{align}
+Here $\operatorname{unit}(x)=x/\|x\|_2$ for nonzero $x$. Averaging occurrences first prevents a question with many repeated cues from dominating the bank simply by contributing more instances. Causality gives zero contribution to $g_{i,j,\ell}$ from prediction rows before $j$, while Eq.~\ref{eq:objective} retains the full-trace denominator. The gradient is estimated at the \emph{cue}. Its use at the \emph{preceding} cache address is a transfer hypothesis, not a gradient estimated at that address.
 
 \paragraph{Which cues trigger an edit?}
 A direction needs repeated evidence: we require two occurrences of the exact ID in each of at least two reference questions. Separately, we counted cue frequency in 16,960 baseline responses on MATH500 and AIME24, giving equal weight to the eight checkpoint--task combinations. The top six IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But}, and space+\emph{Hmm}, in descending order. All six have supported directions at all four checkpoints. We compared vocabulary widths during development (Section~\ref{sec:ablation}) and then fixed this common set across tasks and models. The broader twelve-token set remains in Eq.~\ref{eq:objective}.
@@ -24,3 +32,18 @@ For a supported event $x_p=r$, slice $G_{r\ell}$ into its KV heads. For one head
  \qquad \rho=1. \label{eq:update}
 \end{align}
 The projection changes direction while preserving the original norm in exact arithmetic. We update only this value entry at each selected layer; its key and the emitted token IDs are retained. Each subsequent cue is a new event. The deployed token-ID trigger remains active through the generated response, including after a thinking-close token. Profiling is restricted to pre-close reference positions. Layer ranges and scheduling details appear in Appendix~\ref{app:implementation}.
+
+\begin{procedure}[t]
+\caption{Cue-triggered editing of a preceding value}
+\label{alg:g}
+\small
+\textbf{Offline, once per checkpoint}\\
+1. Keep the common reference questions with a natural close. Freeze the model and the teacher trajectories.\\
+2. Differentiate Eq.~\ref{eq:objective} at the cue-position value leaves. Build the bank by Eqs.~\ref{eq:occurrence}--\ref{eq:bank}.\\[2pt]
+\textbf{During autoregressive decoding}\\
+3. Let $x_p$ be the already sampled next input. For a token outside the six-cue set, go to step 5. Otherwise look up $G_{x_p,\ell}$ at each selected layer.\\
+4. Before that layer reads the cache for $p$, locate position $p-1$ for this request and apply Eqs.~\ref{eq:tangent}--\ref{eq:update} per KV head.\\
+5. Process $x_p$, sample $x_{p+1}$ normally, and repeat until the ordinary stopping condition.
+\end{procedure}
+
+Algorithm~\ref{alg:g} separates the event from the memory address. On preemption, the implementation rebuilds the physical cache in causal order for retained tokens and counts each intervention once in the logical trajectory.

@@ -4,6 +4,10 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,inconsolata,graphicx,booktabs,amsmath,amssymb}
+\usepackage{float}
+\floatstyle{ruled}
+\newfloat{procedure}{tbp}{lop}
+\floatname{procedure}{Algorithm}
 \newcommand{\closetok}{\texttt{</think>}}
 \IfFileExists{tables/full-baselines.flag}{\newcommand{\missingbaselines}{}}{\newcommand{\missingbaselines}{Dashes mark pending protocol-matched results.}}
 \title{Steering Reasoning After a Model Signals Reflection}

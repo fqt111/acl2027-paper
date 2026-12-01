@@ -1,7 +1,7 @@
 \section{From Confirmation to a Reflection Cue}
 \label{sec:prelim}
 \paragraph{Why try a confirmation?}
-If some late reasoning is driven by doubt about work the model has already done, a minimal probe is to express confidence without supplying a solution. We used the sentence \emph{I am confident about my answer.} It gives the same information at every location, allowing us to test where the continuation is most responsive. A turn such as \emph{Wait} marks a point at which the text appears poised to revisit an earlier step. Ordinary tokens and line breaks provide comparison positions.
+If some late reasoning is driven by doubt about work the model has already done, a minimal probe is to express confidence without supplying a solution. We used the sentence \emph{I am confident about my answer.} It gives the same information at every location, allowing us to test where the continuation is most responsive. A turn such as \emph{Wait} can introduce a check; \emph{Alternatively} can open another solution. Both can also occur where a sentence or paragraph begins. The twelve candidate cue IDs occupy just 0.93\% and 1.19\% of thinking tokens in the DS7 and Q8 MATH500 baselines, respectively. To distinguish a cue response from a generic interruption at a boundary, we compare confirmation before a cue, before an ordinary token and after a newline.
 
 \paragraph{Natural generation.}
 On 64 questions drawn from the MATH500 evaluation set and used for method development, DeepSeek-R1-Distill-Qwen-7B (DS7) and Qwen3-8B (Q8) each produced two samples per condition. We compared three insertion policies with uninterrupted generation. Each policy allowed at most five confirmations, honored natural termination and charged inserted tokens to total cost. Cue, ordinary-token and newline positions received 4.38, 4.68 and 4.13 confirmations on average in DS7, and 4.74, 4.97 and 4.79 in Q8. Ordinary and newline opportunities were thinned using fixed, baseline-derived rates. The three policies share a cap but can realize different numbers of insertions.
@@ -17,6 +17,32 @@ Cue-position confirmation shortened DS7 outputs by 23.90\% at a 0.78-point accur
 \paragraph{Hold the continuation fixed.}
 We retained the 53 problems with five eligible, matchable entrances and supported value directions. In each reference trace we matched cue, ordinary-token and newline positions, applied exactly five interventions, and teacher-forced the same reasoning suffix after the fifth matched group up to the original thinking boundary. At each readout position we summed the probabilities of twelve predefined cue tokens under the original temperature and top-$p$ filter. We first averaged positions within each trace and then gave each of the 53 questions equal weight. Scoring the same suffix prevents a shorter generated trace from mechanically changing the readout.
 
-Cue-position confirmation reduced subsequent cue mass by 10.70\% in DS7 and 9.53\% in Q8 relative to the unmodified suffix. The reductions were 6.14\% and 6.02\% at ordinary tokens, and 3.27\% and 5.98\% after newlines. A factual sentence at the cue positions gave smaller reductions (2.64\% and 5.19\%). Thus cue positions gave the largest confirmation response on this measure in both models, even though Q8 also compressed well at ordinary tokens.
+Cue-position confirmation reduced subsequent cue mass by 10.70\% in DS7 and 9.53\% in Q8 relative to the unmodified suffix. The reductions were 6.14\% and 6.02\% at ordinary tokens, and 3.27\% and 5.98\% after newlines. A factual sentence at the cue positions gave smaller reductions (2.64\% and 5.19\%). Within a problem, cue-position confirmation gave a lower probability than both alternatives on 36/53 DS7 and 41/53 Q8 traces. This consistency supplies a reason to select cue events even though ordinary positions can also shorten a response.
 
-Can a change to memory produce a response in the same direction? At the same five cue events, we kept the text intact and edited the preceding value using the development cue bank and the update in Section~\ref{sec:method}. Cue mass decreased by 2.34\% and 2.76\%, respectively. The larger effect of the sentence matters: the two operations move a common readout by different amounts. We next examine whether repeated, text-preserving value updates change full generations and final answers.
+\paragraph{What can a value carry?}
+A confirmation inserted before \emph{Wait} adds visible context and changes the representation subsequently computed for \emph{Wait}. To isolate a text-preserving route, consider the output of an attention head at a later position $t$:
+\begin{equation}
+ o_t=\sum_{j\le t}a_{tj}v_j.
+ \label{eq:read}
+\end{equation}
+At fixed attention weights, changing one value by $\delta v_j$ changes this read by $a_{tj}\delta v_j$. A sentence can act through additional routes; Eq.~\ref{eq:read} identifies one intervention we can test while holding the visible token history fixed.
+
+In a separate 64-question fixed-trace study, we compared recurrent confirmation with recurrent updates to the \emph{cue's own} value. In both conditions we read the same native reference positions up to the first thinking close. Table~\ref{tab:cue-bridge} shows the probability mass assigned to future reflection cues. Both interventions reduced it on 52/64 DS7 problems and 63/64 Q8 problems. This establishes a shared behavioral response to language and to value editing at these entrances.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrr}\toprule
+& Baseline & Confirm & Cue's own V\\\midrule
+DS7 & 0.7156\% & 0.5952\% & 0.6144\%\\
+Q8  & 1.0421\% & 0.7309\% & 0.7036\%\\\bottomrule
+\end{tabular}
+\caption{Recurrent interventions on fixed traces. Relative reductions for confirmation and cue-value editing are 16.83\% and 14.15\% in DS7, and 29.86\% and 32.48\% in Q8. This development experiment used the supported cue bank before selection of the six deployment triggers.}
+\label{tab:cue-bridge}
+\end{table}
+
+\paragraph{Which value to edit?}
+When the model processes the sampled cue at $p$, a causal attention head can read both the new value at $p$ and the stored value at $p-1$. Updating either before the attention read can affect the prediction of $x_{p+1}$. The two choices change different terms of Eq.~\ref{eq:read}: the cue's own representation or a representation from the context it looks back on. We tested the latter intervention at the five exactly matched events above. On the common suffix, cue mass fell by 2.34\% and 2.76\% (Figure~\ref{fig:confirmation}C). The baseline masses in this five-event comparison were 0.7444\% and 1.1683\%; the distinct baselines, readout windows and intervention counts preclude ranking the two addresses by comparison with Table~\ref{tab:cue-bridge}.
+
+On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. The recurrent method continued editing during the readout (28.21 and 68.55 additional edits on average). Thus duration and address must be controlled separately.
+
+A natural-generation development comparison did hold the direction, supported trigger set and strength fixed while varying the recipient. Across 128 responses per model, editing the current versus preceding value saved 10.59\% versus 16.53\% on DS7 (121 versus 124 correct) and 23.41\% versus 27.03\% on Q8 (127 versus 128 correct). These point estimates motivate the predecessor address. They leave open how much benefit comes from location and direction under the final six-cue policy. Section~\ref{sec:method} specifies both choices.

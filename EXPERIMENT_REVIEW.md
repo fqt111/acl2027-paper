@@ -1,5 +1,7 @@
 # 实验决策单
 
+**12 月 1 日更新：主基线锁定 NoWait、SEAL、Lin-adaptive；其他外部基线暂缓。消融以[新的触发、位置与方向方案](ABLATION_DESIGN_FOR_REVIEW.md)为当前待审版本。**
+
 当前需作者选择的方案及新增输出预算见[新的实验审议稿](PROPOSED_BENCHMARKS_AND_ABLATIONS.md)。
 
 ## 可以写进论文的证据

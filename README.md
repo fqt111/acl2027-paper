@@ -9,10 +9,12 @@ Use the repository root as the project and select **main.tex** as the main docum
 ## Files
 
 - [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
-- [Proposed additional baselines, datasets and ablations for author review (Chinese)](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
+- [Current ablation design for author review (Chinese)](ABLATION_DESIGN_FOR_REVIEW.md).
+- [Profile/decode and ReBalance implementation audit (Chinese)](PROFILE_AND_REBALANCE_AUDIT.md).
+- [Earlier candidate baselines and datasets (deferred)](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
 - [Historical comparison of the six-cue method across protocols (Chinese)](TOP6_HISTORY_AUDIT.md).
 - [Earlier evidence and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
-- [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the vector figure (NumPy and Matplotlib).
+- [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the insertion plots; **python3 scripts/method_figure.py** rebuilds the framework diagram. The vector figures are included for Overleaf.
 - [Evidence provenance](EVIDENCE.md). Only aggregate study values and their provenance are included here.
 
 Pending NoWait and SEAL entries are explicitly marked until their protocol-matched outputs are verified. The DS7 and Qwen3-8B AIME25 rows use the replacement eight-seed set and its paired baselines. Every row uses eight samples per question.
