@@ -101,7 +101,7 @@ def publish(kind, folder):
                    pair_source_sha256=final['pair_sources'], profile_sha256=final['profile_sha'], cells=data)
     (PAPER / 'data' / (slug + '.json')).write_text(json.dumps(product, indent=2, sort_keys=True) + '\n')
     if kind == 'D':
-        lines = [r'\begin{table*}[t]\centering\small', r'\begin{tabular}{llrrrr}\toprule',
+        lines = [r'\begin{table*}[t]\centering\normalsize', r'\begin{tabular}{llrrrr}\toprule',
                  r'Checkpoint & Task & \multicolumn{2}{c}{Cue profile (G)} & \multicolumn{2}{c}{Predecessor profile (D)}\\',
                  r' & & $\Delta$ Acc. & Compression & $\Delta$ Acc. & Compression\\\midrule']
         for k, r in data.items():

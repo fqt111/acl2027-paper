@@ -5,9 +5,10 @@ P=Path(__file__).resolve().parents[1]
 data=json.loads((P/'data/benchmark.json').read_text())['rows']
 models=[('ds15','R1-Distill 1.5B'),('ds7','R1-Distill 7B'),('q8','Qwen3-8B'),('qwq32','QwQ-32B')]
 tasks=[('aime24','AIME24'),('aime25','AIME25'),('amc','AMC23'),('math500','MATH500'),('gpqa','GPQA-D')]
-s=[r'''\begin{tabular}{llrr r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r}
+s=[r'''\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
 \toprule
-&&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{Ours}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
+&&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{G}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
 Model & Task & Acc. & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\
 \midrule''']
 for ix,(m,name) in enumerate(models):
@@ -23,7 +24,8 @@ for ix,(m,name) in enumerate(models):
             delta=100*(x['correct']-b['correct'])/x['n'];comp=100*(1-x['total_tokens']/b['total_tokens'])
             better=100*(b['total_tokens']-x['total_tokens'])>=15*b['total_tokens'] and 100*(x['correct']-b['correct'])>=-2*x['n']
             for value in (f'{delta:+.2f}',f'{comp:.2f}'):
-                cols.append(r'\textbf{'+value+'}' if better else value)
+                shown=value.replace('-',r'\textminus{}')
+                cols.append(r'\textbf{'+shown+'}' if better else shown)
         s.append(' & '.join(cols)+r'\\')
-s += [r'\bottomrule',r'\end{tabular}']
+s += [r'\bottomrule',r'\end{tabular*}']
 (P/'tables/benchmark.tex').write_text('\n'.join(s)+'\n')

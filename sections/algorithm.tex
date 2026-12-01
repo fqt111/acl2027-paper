@@ -1,0 +1,38 @@
+\section{Cue-Triggered Decoding}\label{app:algorithm}
+The main method profiles values at the cue. The matched variant profiles reads from its predecessor. Algorithm~\ref{alg:g} takes either bank, the same six trigger IDs $\mathcal C$ and selected layers $\mathcal L$. Here $U(v,g)$ is the head-wise update in Eqs.~\ref{eq:tangent}--\ref{eq:update}, and $F_\ell$ processes the current token at layer $\ell$ and appends its key and value to the cache.
+
+\begin{procedure}[!htb]
+\caption{Cue-triggered predecessor update}
+\label{alg:g}
+\fontsize{10}{12}\selectfont
+\begin{list}{\arabic{enumi}.}{%
+  \usecounter{enumi}\setlength{\leftmargin}{1.8em}%
+  \setlength{\labelwidth}{1.4em}\setlength{\labelsep}{.4em}%
+  \setlength{\topsep}{2pt}\setlength{\itemsep}{1pt}%
+  \setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}
+\item[] \textbf{Offline} (once per checkpoint)
+\item For each reference $i$, compute $J_i$ by Eq.~\ref{eq:objective}.
+\item For $p\in P_{ir}$, $r\in\mathcal C$, $\ell\in\mathcal L$, set $b_{i,p,\ell}$ to
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}
+    \item[] cue bank: $g_{i,p,\ell}$ from Eq.~\ref{eq:occurrence};
+    \item[] matched bank: $[d_{i,p,\ell,h}]_h$ from Eq.~\ref{eq:cache-adjoint}.
+  \end{itemize}
+\item For each supported $(r,\ell)$, form the bank entry
+  \[ \Gamma_{r,\ell}\gets\operatorname{unit}\!\left(
+      \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{p\in P_{ir}}b_{i,p,\ell}
+    \right). \]
+\item[] \textbf{Online} (once per request)
+\item $(K,V,z)\gets\textsc{Prefill}(x_{0:p-1})$.
+\item \textbf{repeat}
+\item \quad $x_p\gets\textsc{Sample}(z)$; emit $x_p$.
+\item \quad \textbf{if} EOS or output budget reached: \textbf{return}.
+\item \quad $a\gets\textsc{Embed}(x_p)$.
+\item \quad \textbf{for} each layer $\ell$ in order:
+\item \qquad \textbf{if} $x_p\in\mathcal C$ and $\ell\in\mathcal L$:
+\item \qquad\quad \textbf{for} each KV head $h$, write
+  \[ V_{\ell,h,p-1}\gets U(V_{\ell,h,p-1},\Gamma_{x_p,\ell,h}). \]
+\item \qquad $(a,K_\ell,V_\ell)\gets F_\ell(a,K_\ell,V_\ell;p)$.
+\item \quad $z\gets\textsc{Readout}(a)$; $p\gets p+1$.
+\end{list}
+\end{procedure}

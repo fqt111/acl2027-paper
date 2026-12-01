@@ -9,8 +9,8 @@ Unmodified decoding (B) provides the common baseline. Lin-adaptive steers speed 
 For a method $m$, let $L_m$ be total generated tokens and $A_m$ the mean fraction correct on the same samples. We report compression $C_m=100(1-L_m/L_B)$ and the paired accuracy change $\Delta A_m=100(A_m-A_B)$ in percentage points. The output budget includes reasoning and the final answer, with all capped samples retained. We use a practical operating target of $C_m\ge15$ and $\Delta A_m\ge-2$; the count of settings meeting this target describes observed point estimates.
 
 \begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{\input{tables/benchmark}}
+\centering\normalsize\setlength{\tabcolsep}{1.5pt}
+\input{tables/benchmark}
 \caption{Eight-sample benchmark. Asterisks mark two AIME25 settings selected for an eight-seed rerun after inspecting the original results. Every method in those rows uses the replacement seeds (Appendix~\ref{app:repeat}). Each method entry gives accuracy change in percentage points and generated-token compression in percent against the baseline in the same row. Bold pairs meet both operating targets. \missingbaselines{} Lin directions for all checkpoints except R1-Distill 7B are checkpoint-specific reconstructions.}
 \label{tab:benchmark}
 \end{table*}
@@ -32,7 +32,7 @@ On AIME25 the two models save similar fractions of total tokens but differ in th
 \label{sec:ablation}
 \paragraph{How many cues?}
 We evaluated nested trigger sets on development subsets of AIME24 and MATH500 across the four checkpoints, using 544 common question--seed pairs. The first four IDs were the two variants each of \emph{Wait} and \emph{But}; subsequent additions followed baseline frequency among supported candidates. An audit of all twelve candidate frequencies recovered the same top-six set. The seventh supported ID differed by checkpoint. Table~\ref{tab:width} reports means over eight settings; full support denotes every cue with a direction at that checkpoint.
-\begin{table}[t]\centering\small
+\begin{table}[t]\centering\normalsize
 \begin{tabular}{lrrr}\toprule
 Trigger IDs & $C$ (\%) & $\Delta A$ (pp) & Both / 8\\\midrule
 4 &16.96&$+2.45$&3\\

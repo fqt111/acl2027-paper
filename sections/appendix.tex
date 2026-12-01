@@ -5,15 +5,15 @@ The user message consists of the instruction \emph{Please reason step by step, a
 \paragraph{Direction calibration.}
 The reference problems come from the training split of the MATH dataset \citep{hendrycks2021math}. The eleven retained questions each have a naturally closed trace in every checkpoint. Gradients are exported from BF16 leaves and accumulated in FP32. The denominator in Eq.~\ref{eq:objective} remains fixed across cue occurrences within a question; prediction positions before that occurrence have zero derivative with respect to its leaf.
 
-\begin{table}[h]\centering\small
+\begin{table}[h]\centering\normalsize
 \begin{tabular}{lrr}\toprule
-Model & Layers (zero-based)& KV heads\\\midrule
+Model & Layers& KV heads\\\midrule
 R1-Distill 1.5B &13--21&2\\
 R1-Distill 7B &13--21&4\\
 Qwen3-8B &16--27&8\\
 QwQ-32B &29--48&8\\\bottomrule
 \end{tabular}
-\caption{Selected layers for the cached-value update. Head dimension is 128 in all four checkpoints.}\end{table}
+\caption{Zero-based layer indices for the cached-value update. Head dimension is 128 in all four checkpoints.}\end{table}
 
 \paragraph{Location-matched continuations.}
 In the five-insertion experiment, the median absolute distance from the cue to the matched ordinary position was two tokens in both models. The corresponding distances to the newline were 26 and 28 tokens. Matching the downstream readout controls which predictions are scored; the comparison retains differences in boundary spacing. On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. The recurrent method continued editing during the readout (28.21 and 68.55 additional edits on average). Thus duration and address must be controlled separately.
@@ -35,3 +35,4 @@ Per method and checkpoint, AIME24, AIME25, AMC23, MATH500 and GPQA-Diamond contr
 AIME24 and AIME25 use 30 competition problems per year. Their question text and gold answers, and those of the AMC23 subset, match the competition-data files distributed with ReBalance.\footnote{\url{https://github.com/yu-lin-li/ReBalance/tree/c7207ee1583e42170ac4f324c12345863b3d40f0/Data}} MATH500 uses the 500-question MATH test subset distributed with process-supervision research \citep{hendrycks2021math,lightman2024verify}. GPQA-Diamond uses the fixed 198 prompts and choice ordering distributed with the thinking-speed benchmark \citep{rein2024gpqa,lin2025speed}.
 
 \IfFileExists{sections/replication.tex}{\input{sections/replication}}{}
+\input{sections/algorithm}

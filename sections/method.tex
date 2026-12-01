@@ -19,13 +19,21 @@ At each selected layer $\ell$, let $v_{i,j,\ell}$ denote the concatenated KV-hea
  G_{r,\ell}&=\operatorname{unit}\!\left(\sum_{i\in I_r}\bar g_{i,r,\ell}\right).
  \label{eq:bank}
 \end{align}
-Here $\operatorname{unit}(x)=x/\|x\|_2$ for nonzero $x$. Averaging occurrences first prevents a question with many repeated cues from dominating the bank simply by contributing more instances. Causality gives zero contribution to $g_{i,j,\ell}$ from prediction rows before $j$, while Eq.~\ref{eq:objective} retains the full-trace denominator. The gradient is estimated at the \emph{cue}. Its use at the \emph{preceding} cache address is a transfer hypothesis, not a gradient estimated at that address. Appendix~\ref{app:matched-profile} defines the location-matched alternative, which differentiates subsequent reads of the preceding cache entry directly.
+Here $\operatorname{unit}(x)=x/\|x\|_2$ for nonzero $x$. Averaging occurrences first prevents a question with many repeated cues from dominating the bank simply by contributing more instances. Causality gives zero contribution to $g_{i,j,\ell}$ from prediction rows before $j$, while Eq.~\ref{eq:objective} retains the full-trace denominator. This gives the cue-site bank G. Its use at the preceding cache address tests whether a direction transfers across adjacent positions.
+
+\paragraph{Profiling the cache entry that will be edited.}
+For the alternative bank D, process the prefix through $j-1$ and hold its cache fixed. Once the cue $x_j$ is known, add a displacement $\delta$ to the cached value at $(\ell,j-1)$ and teacher-force the cue and remaining suffix. Write $J_i^{(j,\ell)}(\delta)$ for Eq.~\ref{eq:objective} on this trace. The occurrence direction is
+\begin{equation}
+ d_{i,j,\ell}=\left.\nabla_{\delta}J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
+ \label{eq:matched-direction}
+\end{equation}
+The prediction that produced $x_j$ is already fixed. Only attention reads from $t=j$ onward contribute, and gradients propagate through subsequent layers. We replace $g_{i,j,\ell}$ by $d_{i,j,\ell}$ in the same occurrence and question averages. Appendix~\ref{app:matched-profile} derives the estimator and checks it against direct differentiation of a cached prefix.
 
 \paragraph{Which cues trigger an edit?}
 A direction needs repeated evidence: we require two occurrences of the exact ID in each of at least two reference questions. Separately, we counted cue frequency in 16,960 baseline responses on MATH500 and AIME24, giving equal weight to the eight checkpoint--task combinations. The top six IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But}, and space+\emph{Hmm}, in descending order. All six have supported directions at all four checkpoints. We compared vocabulary widths during development (Section~\ref{sec:ablation}) and then fixed this common set across tasks and models. The broader twelve-token set remains in Eq.~\ref{eq:objective}.
 
 \paragraph{An update at one cache address.}
-For a supported event $x_p=r$, slice $G_{r\ell}$ into its KV heads. For one head with nonzero value $v=V_{\ell,h,p-1}$ and direction slice $g$, let $u=v/\|v\|_2$ and $d=g/\|g\|_2$. We write
+For a supported event $x_p=r$, select entry $(r,\ell)$ from the chosen bank, G or D, and split it by KV head. For one head with nonzero value $v=V_{\ell,h,p-1}$ and direction slice $g$, let $u=v/\|v\|_2$ and $d=g/\|g\|_2$. We write
 \begin{align}
  t &= d-(u^\top d)u, \label{eq:tangent}\\
  V'_{\ell,h,p-1}&=\|v\|_2\,\frac{u+\rho t}{\|u+\rho t\|_2},
@@ -33,17 +41,4 @@ For a supported event $x_p=r$, slice $G_{r\ell}$ into its KV heads. For one head
 \end{align}
 The projection changes direction while preserving the original norm in exact arithmetic. We update only this value entry at each selected layer; its key and the emitted token IDs are retained. Each subsequent cue is a new event. The deployed token-ID trigger remains active through the generated response, including after a thinking-close token. Profiling is restricted to pre-close reference positions. Layer ranges and scheduling details appear in Appendix~\ref{app:implementation}.
 
-\begin{procedure}[t]
-\caption{Cue-triggered editing of a preceding value}
-\label{alg:g}
-\small
-\textbf{Offline, once per checkpoint}\\
-1. Keep the common reference questions with a natural close. Freeze the model and the teacher trajectories.\\
-2. Differentiate Eq.~\ref{eq:objective} at the cue-position value leaves. Build the bank by Eqs.~\ref{eq:occurrence}--\ref{eq:bank}.\\[2pt]
-\textbf{During autoregressive decoding}\\
-3. Let $x_p$ be the already sampled next input. For a token outside the six-cue set, go to step 5. Otherwise look up $G_{x_p,\ell}$ at each selected layer.\\
-4. Before that layer reads the cache for $p$, locate position $p-1$ for this request and apply Eqs.~\ref{eq:tangent}--\ref{eq:update} per KV head.\\
-5. Process $x_p$, sample $x_{p+1}$ normally, and repeat until the ordinary stopping condition.
-\end{procedure}
-
-Algorithm~\ref{alg:g} separates the event from the memory address. On preemption, the implementation rebuilds the physical cache in causal order for retained tokens and counts each intervention once in the logical trajectory.
+Appendix~\ref{app:algorithm} gives pseudocode for both direction estimators and their shared decoding rule (Algorithm~\ref{alg:g}). If a request is preempted, we rebuild its cache by replaying the retained tokens in causal order. Each intervention is counted once in the logical trajectory.

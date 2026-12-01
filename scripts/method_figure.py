@@ -1,99 +1,116 @@
-"""Rebuild the original vector schematic; bank strips are measured DS7 coefficients."""
+"""The two offline estimators and their shared decode-time cache write (vector PDF)."""
 from pathlib import Path
-import json
-import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch,FancyBboxPatch,Polygon,Circle,Arc,Rectangle
-from matplotlib.colors import LinearSegmentedColormap,TwoSlopeNorm
-P=Path(__file__).resolve().parents[1]
-plt.rcParams.update({'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','pdf.fonttype':42,'axes.linewidth':.5})
-fig=plt.figure(figsize=(7.55,4.38));ax=fig.add_axes([.005,.012,.99,.976])
-ax.set(xlim=(0,180),ylim=(0,103));ax.set_axis_off()
-ink='#172e40';mute='#485c69';soft='#9aabb3';bg1='#f0f5fc';bg2='#f0f7f3';blue='#375b95';amber='#975719';amberbg='#ffe5bc';green='#106d61';greenbg='#cdece0'
-def label(x,y,s,sz=7.5,c=ink,bold=False,align='left',va='center'):
-    return ax.text(x,y,s,fontsize=sz,ha=align,va=va,color=c,weight='bold' if bold else 'normal')
-def box(x,y,w,h,color,edge='none',lw=.7,r=1.5,**kw):
-    artist=FancyBboxPatch((x,y),w,h,boxstyle=f'round,pad=.03,rounding_size={r}',facecolor=color,edgecolor=edge,linewidth=lw,**kw);ax.add_patch(artist);return artist
-def chip(x,y,w,h,t,fc='white',ec=soft,tc=ink,sz=7.7,**kw):
-    box(x,y,w,h,fc,ec,r=1,**kw);label(x+w/2,y+h/2,t,sz,tc,align='center')
-def arrow(a,b,c=ink,lw=1.1,ms=8,curve=0,ls='-'):
-    ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',color=c,lw=lw,mutation_scale=ms,connectionstyle=f'arc3,rad={curve}',linestyle=ls,shrinkA=0,shrinkB=0))
-def panel(y,h,tag,name,sub,color,accent):
-    box(.7,y,178.6,h,color,r=2)
-    box(3.9,y+h-8,6.8,5.7,accent,r=1.25)
-    label(7.3,y+h-5.1,tag,8.2,'white',True,'center')
-    label(13,y+h-5.1,name,10.6,ink,True)
-    label(176,y+h-5.1,sub,7.1,mute,align='right')
-def rule(x,y1,y2):
-    ax.plot([x,x],[y1,y2],color='#d2dde3',lw=.7)
-panel(54,48,'A','Estimate cue-specific directions','Offline  ·  frozen checkpoint',bg1,blue)
-panel(1,47,'B','Edit what the sampled cue can read','Online  ·  ordinary autoregressive decoding',bg2,green)
-for x in [60.3,118.9]:rule(x,57,91)
-for x in [56.4,116.7]:rule(x,4,37.4)
-# A. Reference: one shared position grid for tokens and projection columns.
-label(4.8,88.8,'Reference thinking trace',8.25,bold=True)
-for x,w,t,fc,ec in [(5,6,'…','white',soft),(12.2,9,'prev.','white',soft),(22.4,10,'Wait',amberbg,amber),(33.6,6.2,'…','white',soft),(41,15.8,'</think>','white',soft)]:
-    chip(x,78.2,w,5.9,t,fc,ec,amber if t=='Wait' else ink,7.5)
-label(27.4,75.4,r'$j$  cue',6.8,amber,align='center')
-ax.plot([6,6,39,39],[73.2,71.6,71.6,73.2],color=blue,lw=1)
-label(5,67.4,'Contrast close with the strongest',7.25)
-label(5,63.7,'of 12 cues at each pre-close row.',7.25)
-label(5,58.9,r'$J_i =$ mean logit margin',7.7,blue,True)
-# A. Actual layer stack and value site.
-label(64,88.8,'Differentiate at the cue',8.25,bold=True)
-for x,y,w,h,fc in [(65.8,76.5,19.8,6.3,'#d9e5f4'),(64.8,74.6,19.8,6.3,'#e4edf8'),(63.8,72.7,19.8,6.3,'white')]:
-    box(x,y,w,h,fc,blue,.65,r=.55)
-label(73.6,75.8,r'layer $\ell$',7.6,blue,True,'center')
-for i,k in enumerate(('Q','K','V')):
-    chip(64.0+i*7.1,65.3,6.1,4.8,k,amberbg if k=='V' else 'white',amber if k=='V' else soft,amber if k=='V' else mute,7)
-arrow((81.2,72.3),(81.2,70.45),blue,.9,6)
-arrow((56.7,76.4),(62.9,76.4),blue,.95,7)
-arrow((113.5,69.0),(121.0,69.0),blue,.95,7)
-arrow((85.1,67.7),(91.1,67.7),amber)
-label(93.1,69.2,r'$\nabla_{v_{j,\ell}} J_i$',9.3,amber,True)
-label(64.0,59.8,'One gradient per cue occurrence.',7.25)
-# A. Real direction strips with a shared signed scale.
-label(122.4,88.8,'Build a lookup bank',8.25,bold=True)
-label(122.4,84.1,'Mean within question, then across questions.',7.1)
-data=json.loads((P/'data/method_figure_excerpt.json').read_text())['entries']
-cm=LinearSegmentedColormap.from_list('signed',['#a35433','#faf7ec','#136d67']);limit=max(abs(v) for row in data.values() for v in row);nm=TwoSlopeNorm(0,-limit,limit)
-for iy,(key,vec) in enumerate(data.items()):
-    y=77.9-iy*5.1
-    if key=='Wait':box(121.5,y-2.1,54,4.2,'#fbeedc',r=.5)
-    label(122.4,y,key,6.75,amber if key=='Wait' else mute,bold=(key=='Wait'))
-    for ix,v in enumerate(vec):ax.add_patch(Rectangle((140+ix*2.65,y-1.6),2.52,3.15,fc=cm(nm(v)),ec='white',lw=.18))
-label(122.4,58.9,r'$G_{r,\ell}$',9.4,green,True);label(133.1,58.9,'DS7 · layer 17 · 12 components shown',6.65,mute)
-arrow((151.5,53.9),(151.5,48.3),green,1.3)
-# B. Trigger: the supplied token has already been sampled.
-label(4.8,35.7,'Observe a generated cue',8.25,bold=True)
-chip(5,25.5,11,5.9,'prev.');chip(19.3,25.5,12.8,5.9,'Wait',amberbg,amber,amber,8.1)
-chip(36.7,25.5,12,5.9,'?', 'white',soft,mute,8)
-arrow((16.7,28.45),(18.7,28.45),mute,.7,5);arrow((32.9,28.45),(36.1,28.45),mute,.7,5)
-for x,txt in [(10.5,r'$p-1$'),(25.7,r'$p$'),(42.7,r'$p+1$')]:label(x,22.6,txt,7.1,align='center')
-label(5,16.1,'The emitted ID selects the bank row.',7.1)
-label(5,10.5,'The cue stays in the visible prefix.',7.1,amber,True)
-# B. Layer memory: show separate K/V storage, and the actual single address.
-label(60,35.7,'Write one cached position',8.25,bold=True)
-for i,s in enumerate(('…',r'$p-2$',r'$p-1$')):label(73.5+i*12.9,30.6,s,7.1,align='center')
-for j,k in enumerate(('K','V')):
-    y=22.9-6.6*j;label(62.6,y+2.45,k,7.6,mute,True,'center')
-    for i in range(3):
-        hit=j==1 and i==2;chip(67.6+12.9*i,y,11.7,4.9,r"$v'$" if hit else ('•' if i else '…'),greenbg if hit else 'white',green if hit else soft,green if hit else soft,7.6)
-arrow((105.8,18.7),(119.2,18.7),green,1,7)
-label(60,10.5,'Keys and neighboring values are retained.',6.95)
-# B. Per-head geometry: both vectors terminate on the same circle.
-label(120.5,35.7,'Rotate each KV-head value',8.25,bold=True)
-cx,cy,rad=133.2,20.8,8.8
-ax.add_patch(Circle((cx,cy),rad,fill=False,ls='--',lw=.7,ec='#86a99c'))
-def xy(deg):
-    return (cx+rad*np.cos(np.deg2rad(deg)),cy+rad*np.sin(np.deg2rad(deg)))
-arrow((cx,cy),xy(-14),mute,1.0,7);arrow((cx,cy),xy(23),green,1.5,8)
-ax.add_patch(Arc((cx,cy),8,8,theta1=-14,theta2=23,lw=.75,color=amber))
-label(142,17.1,r'$v$',7.4,mute);label(141.6,25.8,r"$v'$",7.6,green)
-label(147.4,23.0,r"$\|v'\|=\|v\|$",8.6,green)
-label(147.4,18.0,'Tangent update',7,mute)
-label(120.5,8.4,'Attention at p uses the edited V.',7.1)
-label(120.5,4.7,'The next prediction can change.',7.1,green,True)
-fig.savefig(P/'figures/method-framework.pdf',bbox_inches='tight',pad_inches=.02)
+from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from figure_style import set_paper_type
+
+set_paper_type()
+ROOT = Path(__file__).resolve().parents[1]
+W, H = 452, 193
+fig = plt.figure(figsize=(W/72, H/72))
+ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0), aspect='equal')
+ax.set_axis_off()
+ink, muted, neutral = '#20282c', '#48545a', '#9da7a8'
+teal, mint, gold, ivory = '#006553', '#dcf0e9', '#815011', '#fae7b9'
+
+
+def text(x, y, value, size=11, color=ink, bold=False, ha='center', italic=False):
+    ax.text(x, y, value, fontsize=size, va='center', ha=ha, color=color,
+            fontweight='bold' if bold else 'normal', fontstyle='italic' if italic else 'normal')
+
+
+def box(x, y, w, h, face='white', edge=neutral, radius=2.5, lw=.8, ls='-'):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f'round,pad=0,rounding_size={radius}',
+                                facecolor=face, edgecolor=edge, linewidth=lw, linestyle=ls))
+
+
+def path(points, color=muted, lw=1.15, ls='-'):
+    ax.plot(*zip(*points), color=color, lw=lw, ls=ls, solid_capstyle='round')
+
+
+def arrow(start, end, color=muted, lw=1.2, curve=0, ls='-'):
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>', shrinkA=0, shrinkB=0,
+                                mutation_scale=8, lw=lw, color=color, linestyle=ls,
+                                connectionstyle=f'arc3,rad={curve}'))
+
+
+def card(x, y, w, title, color, fill):
+    box(x+4, y-4, w, 29, '#edf0ef', neutral)
+    box(x+2, y-2, w, 29, '#f6f7f6', neutral)
+    box(x, y, w, 29, fill, color, lw=1.05)
+    text(x+w/2, y+8, title, 11, color, bold=True)
+    # A miniature bundle of cue-specific directions (schematic).
+    for dx,dy in [(0,0),(12,2),(24,-2)]:
+        arrow((x+w/2-18+dx, y+24),(x+w/2-12+dx, y+18+dy),color,.95)
+
+
+def token(x, y, w, value, fill='white', edge=neutral, bold=False, dashed=False):
+    box(x,y,w,22,fill,edge,lw=1.15 if bold else .8,ls=(0,(3,2)) if dashed else '-')
+    text(x+w/2,y+10.9,value,11.5,edge if bold else ink,bold)
+
+
+# The panel order is temporal; position is shown twice, in reference and decode coordinates.
+text(4,10,'A',12.8,teal,True,'left'); text(19,10,'Offline profiling',13,ink,True,'left')
+text(208,10,'B',12.8,teal,True,'left'); text(224,10,'Decoding at a sampled cue',13,ink,True,'left')
+path([(4,22),(188,22)],neutral,.65); path([(208,22),(448,22)],neutral,.65)
+path([(198,26),(198,183)],'#d6dcdb',.7)
+text(4,37,'Frozen reference trace',11,muted,ha='left')
+token(5,51,39,r'$x_{j-1}$',mint,teal,True)
+token(49,51,35,'Wait',ivory,gold,True)
+text(98,61,'…',13)
+token(113,51,61,'</think>')
+text(24,85,r'$\nabla_{\delta_{j-1}} J$',12,teal); text(75,85,r'$\nabla_{V_j} J$',12,gold)
+path([(15,92),(15,101)],teal)
+arrow((15,101),(15,115),teal)
+text(42,104,r'reads $t\geq j$',10.4,teal)
+path([(68,92),(68,99),(138,99)],gold,1.1,(0,(3,2)))
+arrow((138,99),(138,113),gold,ls=(0,(3,2)))
+card(12,121,66,'Bank D',teal,mint)
+card(111,121,66,'Bank G',gold,'#fff6e4')
+text(94,135,'or',10.8,muted,italic=True)
+path([(44,153),(44,168),(140,168),(140,153)],muted,.8)
+arrow((141,168),(222,168),ink)
+text(167,181,r'$g_{\mathrm{Wait},\ell}$',11.2,teal)
+
+# The arrow out of the attention read leads to the first prediction it can affect.
+text(212,37,'Generated prefix',11,muted,ha='left')
+text(435,37,'next',11,muted,italic=True)
+text(218,62,'…',13)
+token(235,51,43,r'$x_{p-1}$',mint,teal,True)
+arrow((281,62),(299,62))
+token(303,51,43,'Wait',ivory,gold,True)
+text(324.5,85,r'$x_p$',10.7,ink)
+token(417,51,30,'?',dashed=True)
+arrow((324.5,93),(324.5,108),gold)
+box(296,112,98,25,'#edf2f2','#57676b',radius=5,lw=1.05)
+text(345,124.5,'Attention at '+r'$p$',11.2,ink,True)
+path([(394,125),(432,125),(432,86)],ink)
+arrow((432,86),(432,76),ink)
+
+# Separate K/V rows and one highlighted predecessor column. The open arc shows
+# a norm-preserving rotation; the up-arrow is a read of the edited value.
+text(216,112,'K',11,muted,True);text(216,141,'V',11,muted,True)
+for i,x in enumerate([226,242,258]):
+    for y in [103,131]:
+        if i==2 and y==131:continue
+        box(x,y,13,18,'#f0f2f2',neutral,1.5,.7)
+        path([(x+3,y+12),(x+7,y+7),(x+10,y+9)],neutral,.65)
+box(257,129,17,22,mint,teal,2,1.2)
+path([(258,76),(265,87),(265,100)],'#809692',.85,(0,(2,2)))
+arrow((260,144),(271,135),teal,1.1)
+text(251,163,'cache',10.5,muted)
+path([(222,168),(284,168),(284,151)],teal)
+arrow((284,151),(273,145),teal)
+path([(274,137),(280,137)],teal,1.65)
+arrow((280,137),(295,125),teal,1.65)
+text(352,155,'Rotate the cached value',10.8,teal)
+# A geometric inset shows the old/new value at the same norm.
+cx,cy=330,180
+ax.add_patch(Arc((cx,cy),29,29,theta1=299,theta2=333,color='#98aaa6',lw=.75))
+arrow((cx,cy),(342.92,173.42),muted,1.1)
+arrow((cx,cy),(337.03,167.32),teal,1.65)
+text(349,175,r'$v$',11,muted);text(340,163,r"$v'$",11,teal)
+text(398,177,r"$\|v'\|=\|v\|$",11.5,ink)
+fig.savefig(ROOT/'figures/method-framework.pdf',metadata={'CreationDate':None,'ModDate':None})

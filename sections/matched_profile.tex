@@ -1,5 +1,5 @@
 \section{Profiling the Predecessor Cache}\label{app:matched-profile}
-The main method estimates its direction at the cue and writes it to the preceding cache entry. We also test a location-matched construction, D. After processing the prefix through $p-1$, regard the cache as fixed except for a small additive displacement to $V_{\ell,h,p-1}$. The next input is the already selected cue $x_p$. Only attention reads at $t\ge p$ can respond to that displacement.
+For the matched bank D in Eq.~\ref{eq:matched-direction}, the edited cache entry is fixed through position $p-1$. The first query that can read the displacement is the cue at $p$.
 
 Let $a^{\ell,u}_{t,p-1}$ denote the attention weight assigned by query head $u$ at row $t$ to the preceding cache entry. If $u$ reads KV head $h$, written $u\mapsto h$, the cache derivative is
 \begin{equation}

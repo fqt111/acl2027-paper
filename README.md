@@ -18,4 +18,4 @@ Use the repository root as the project and select **main.tex** as the main docum
 - [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the insertion plots; **python3 scripts/method_figure.py** rebuilds the framework diagram. The vector figures are included for Overleaf.
 - [Evidence provenance](EVIDENCE.md). Only aggregate study values and their provenance are included here.
 
-Pending NoWait and SEAL entries are explicitly marked until their protocol-matched outputs are verified. The DS7 and Qwen3-8B AIME25 rows use the replacement eight-seed set and its paired baselines. Every row uses eight samples per question.
+The NoWait and SEAL columns now cover all 20 settings. The DS7 and Qwen3-8B AIME25 rows use the replacement eight-seed set and its paired baselines. Every row uses eight samples per question.
