@@ -1,5 +1,8 @@
 \section{AIME25 Sample Provenance}\label{app:repeat}
 Table~\ref{tab:benchmark} uses the replacement eight-seed sample for DS7 and Q8 on AIME25. We selected these settings after inspecting earlier outcomes. The 30 problems, checkpoints, tokenizers, direction banks, scorer and generation budget were unchanged. B, G and Lin were paired on the same H800 per question; the queues contained only AIME25 questions.
 
-\paragraph{Paired answer changes.}
+\paragraph{Cache-matched result in the main table.}
+With D4, DS7 gained 23 correct answers and lost 21 across paired samples (94 to 96 correct). Q8 gained 11 and lost 37 (163 to 137 correct). These settings saved 31.86\% and 24.06\% of generated tokens, respectively. For D4 on Q8 AIME25, all 240 comparisons used different H800 groups on the same host (Table~\ref{tab:device-pairing}).
+
+\paragraph{Earlier cue-site G6 comparison.}
 In DS7, 25 responses became correct under G and 27 became incorrect, giving a net difference of two out of 240. Six of the 30 questions gained correct responses across their eight draws, 19 tied and five lost correct responses. In Qwen3-8B, 12 responses became correct and 24 became incorrect; three questions improved, 18 tied and nine declined. The number of outputs reaching 32,768 tokens fell from 25 to 7 for DS7 and from 27 to 11 for Qwen3-8B.

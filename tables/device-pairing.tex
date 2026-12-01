@@ -1,0 +1,32 @@
+\begin{table*}[t]\centering\normalsize
+\begin{tabular}{llrrrrrr}\toprule
+&&\multicolumn{3}{c}{Same GPU group}&\multicolumn{3}{c}{Other H800 group on same host}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Checkpoint & Task & Pairs & $\Delta A$ & $C$ & Pairs & $\Delta A$ & $C$\\\midrule
+R1-Distill 1.5B & AIME24 & 72 & +0.00 & 45.08 & 168 & +4.17 & 31.14\\
+ & AIME25 & 72 & +1.39 & 40.48 & 168 & \textminus{}1.79 & 37.60\\
+ & AMC23 & 96 & +4.17 & 42.20 & 224 & +0.45 & 46.74\\
+ & MATH500 & 1,200 & +1.50 & 35.74 & 2,800 & \textminus{}0.75 & 33.11\\
+ & GPQA-D & 472 & +2.12 & 37.07 & 1,112 & +0.99 & 38.62\\
+\midrule
+R1-Distill 7B & AIME24 & 80 & +3.75 & 24.86 & 160 & \textminus{}4.38 & 23.68\\
+ & AIME25 & 80 & +0.00 & 33.03 & 160 & +1.25 & 31.18\\
+ & AMC23 & 320 & \textminus{}0.62 & 28.52 & 0 & --- & ---\\
+ & MATH500 & 1,336 & \textminus{}0.37 & 22.28 & 2,664 & \textminus{}1.46 & 23.35\\
+ & GPQA-D & 1,584 & +0.76 & 35.16 & 0 & --- & ---\\
+\midrule
+Qwen3-8B & AIME24 & 80 & +0.00 & 26.14 & 160 & +0.00 & 28.25\\
+ & AIME25 & 0 & --- & --- & 240 & \textminus{}10.83 & 24.06\\
+ & AMC23 & 320 & \textminus{}0.31 & 34.71 & 0 & --- & ---\\
+ & MATH500 & 1,344 & +0.00 & 31.61 & 2,656 & \textminus{}0.19 & 34.01\\
+ & GPQA-D & 528 & \textminus{}3.22 & 33.62 & 1,056 & \textminus{}1.33 & 34.31\\
+\midrule
+QwQ-32B & AIME24 & 88 & +2.27 & 31.12 & 152 & \textminus{}0.66 & 26.92\\
+ & AIME25 & 80 & \textminus{}2.50 & 19.12 & 160 & \textminus{}3.75 & 26.93\\
+ & AMC23 & 96 & \textminus{}1.04 & 38.33 & 224 & \textminus{}3.12 & 26.42\\
+ & MATH500 & 1,320 & \textminus{}1.06 & 27.65 & 2,680 & \textminus{}0.75 & 25.19\\
+ & GPQA-D & 536 & \textminus{}0.75 & 29.54 & 1,048 & \textminus{}1.53 & 32.90\\
+\midrule
+All &  & 9,704 & +0.04 & 32.33 & 15,832 & \textminus{}0.91 & 31.41\\
+\bottomrule\end{tabular}
+\caption{Device pairing for the cache-matched main method. Both strata preserve the checkpoint, host, question, prompt IDs, seed and scoring rule. $\Delta A$ is the accuracy change in points and $C$ is token compression in percent, each against its paired baseline. The strata contain different samples.}\label{tab:device-pairing}\end{table*}

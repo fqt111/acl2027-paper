@@ -66,6 +66,7 @@ def publish(folder):
         return f"a {abs(v):.2f} percentage-point {'gain' if v>0 else 'decrease'} in accuracy"
     def length(v):return f"{abs(v):.2f}\\% {'fewer' if v>=0 else 'more'} generated tokens"
     full=stats['all'];later=stats['additional']
+    width_word={2:'two',3:'three',4:'four',5:'five'}[k]
     payload=dict(width=k,mask=winner['mask'],source=H(folder/'FINAL_ACCEPTED.json'),rule=winner['rule'],
                  stats=stats,cells={c:{i:v for i,v in r.items() if i!='source_sha256'} for c,r in rows.items()},
                  widths=winner['cells'],selection_cells=protocol['cells'])
@@ -82,10 +83,24 @@ def publish(folder):
             payload['pilot_execution_binding']=binding['receipt_sha256']
     (PAPER/'data/selected-width.json').write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n')
     (PAPER/'tables/selected-config.tex').write_text(r'\renewcommand{\reportWidth}{'+str(k)+'}\n')
-    (PAPER/'sections/selected-abstract.tex').write_text(f"The cache-matched edit uses {length(full['comp'])} than baseline with {display_change(full['delta'])}, pooling eight samples per question across four checkpoints and five benchmarks. It saves at least 15\\% of generated tokens at an accuracy cost of at most two points in {full['joint']} of 20 settings.\n")
+    (PAPER/'sections/selected-abstract.tex').write_text(f"With {width_word} shared trigger IDs, the cache-matched edit uses {length(full['comp'])} than baseline with {display_change(full['delta'])}, pooling eight samples per question across four checkpoints and five benchmarks. It saves at least 15\\% of generated tokens at an accuracy cost of at most two points in {full['joint']} of 20 settings.\n")
+    exceptions = [(cell, row) for cell,row in rows.items() if not row['pass_both']]
+    names_full = {'ds15':'R1-1.5B','ds7':'R1-7B','q8':'Qwen3-8B','qwq32':'QwQ-32B'}
+    tasks_full = {'aime24':'AIME24','aime25':'AIME25','amc':'AMC23','gpqa':'GPQA-Diamond','math500':'MATH500'}
+    failures_text = ''
+    if exceptions and all(row['compression'] >= 15 for row in rows.values()):
+        pieces = []
+        for cell,row in sorted(exceptions, key=lambda v:v[1]['delta_pp']):
+            m,t = cell.split('.')
+            pieces.append(f"{names_full[m]} on {tasks_full[t]} ({row['baseline_correct']} to {row['correct']} correct out of {row['n']:,})")
+        labels = ', '.join(pieces[:-1])+', and '+pieces[-1] if len(pieces)>1 else pieces[0]
+        failures_text = r'\paragraph{Where the accuracy target fails.}'+'\n'+f"Every setting cleared the token target. The exceptions on accuracy were {labels}."
+        worst_key,worst = min(exceptions,key=lambda entry:entry[1]['delta_pp'])
+        m,t = worst_key.split('.')
+        failures_text += f" On {names_full[m]} {tasks_full[t]}, the edit lost {worst['lost']} formerly correct responses and recovered {worst['gained']}.\n\n"
     (PAPER/'sections/selected-main-results.tex').write_text(
-        r'\paragraph{Cost and correctness.}'+'\n'+f"With the same {k} cue IDs across checkpoints and tasks, the cache-matched edit uses {length(full['comp'])} with {display_change(full['delta'])} across 25,536 matched outputs. It meets both operating targets in {full['joint']} of 20 settings. On the fifteen settings outside the width comparison it meets both targets in {later['joint']}, with {length(later['comp'])} and {display_change(later['delta'])}. "
-        +r'Appendix~\ref{app:width} reports the width comparison and the group sizes. At a matched width of six, D saved 33.99\% of tokens with a 0.94-point accuracy decrease; G saved 23.17\% with a 0.38-point decrease. This same-width comparison isolates the choice of estimator as a whole. Narrowing D changes the trigger policy as well.'+'\n\n'+r'\input{sections/completed_baselines}'+'\n')
+        r'\paragraph{Cost and correctness.}'+'\n'+f"With the same {width_word} cue IDs across checkpoints and tasks, the cache-matched edit uses {length(full['comp'])} with {display_change(full['delta'])} across 25,536 matched outputs. It meets both operating targets in {full['joint']} of 20 settings. On the fifteen settings outside the width comparison it meets both targets in {later['joint']}, with {length(later['comp'])} and {display_change(later['delta'])}. "
+        +r'Appendix~\ref{app:width} reports the width comparison and the group sizes. At a matched width of six, D saved 33.99\% of tokens with a 0.94-point accuracy decrease; G saved 23.17\% with a 0.38-point decrease. This same-width comparison isolates the choice of estimator as a whole. Narrowing D changes the trigger policy as well.'+'\n\n'+failures_text+r'\input{sections/completed_baselines}'+'\n')
     names={'ds7.aime24':'DS7 AIME24','ds7.math500':'DS7 MATH500','q8.aime25':'Q8 AIME25','q8.amc':'Q8 AMC23','q8.gpqa':'Q8 GPQA-D'}
     tex=[r'\begin{table*}[t]\centering\normalsize',r'\begin{tabular}{lrrrrrrrr}\toprule',
          r'&\multicolumn{2}{c}{D2}&\multicolumn{2}{c}{D3}&\multicolumn{2}{c}{D4}&\multicolumn{2}{c}{D5}\\',

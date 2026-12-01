@@ -19,7 +19,7 @@ For a method $m$, let $L_m$ be total generated tokens and $A_m$ the mean fractio
 
 \section{Development Ablations}
 \label{sec:ablation}
-\paragraph{How many cues?}
+\paragraph{How many cues in the cue-site estimator?}
 We evaluated nested trigger sets on development subsets of AIME24 and MATH500 across the four checkpoints, using 544 common question--seed pairs. The first four IDs were the two variants each of \emph{Wait} and \emph{But}; subsequent additions followed baseline frequency among supported candidates. An audit of all twelve candidate frequencies recovered the same top-six set. The seventh supported ID differed by checkpoint. Table~\ref{tab:width} reports means over eight settings; full support denotes every cue with a direction at that checkpoint.
 \begin{table}[t]\centering\normalsize
 \begin{tabular}{lrrr}\toprule
@@ -30,7 +30,7 @@ Trigger IDs & $C$ (\%) & $\Delta A$ (pp) & Both / 8\\\midrule
 7 &20.97&$+1.56$&4\\
 Full support &20.88&$+0.26$&5\\\bottomrule
 \end{tabular}
-\caption{Exploratory vocabulary-width comparison. Each row uses the original cue-specific directions. These same data informed the choice of six triggers.}\label{tab:width}
+\caption{Earlier development comparison for the cue-site estimator G. Each row uses the original cue-specific directions. These same data informed the choice of six triggers.}\label{tab:width}
 \end{table}
 
 Narrowing the set to four preserved accuracy on average but reduced compression; extending it past six did not improve the joint outcome in this sample. Width changes both the mixture of directions and the frequency of interventions. For the cache-matched profiles, the narrower widths preserve the stored vectors of all retained cues. Any width effect therefore reflects which edits were enabled and how the resulting trajectories evolved. Appendix~\ref{app:width} specifies that comparison.
