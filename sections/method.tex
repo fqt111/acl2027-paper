@@ -1,0 +1,26 @@
+\section{Editing the Value Before a Sampled Cue}
+\label{sec:method}
+At decode position $p$ the model processes a token $x_p$ that it has already sampled from the preceding logits. Suppose $x_p$ is \emph{Wait}. The key and value for $p-1$ are already in the attention cache. We redirect the value at that address before attention for $p$ reads the cache. This operation can affect $p$'s prediction of $x_{p+1}$ and later predictions. It cannot change which token was sampled at $p$. The rule requires no lookahead.
+
+\paragraph{An offline direction for each cue.}
+We use eleven common questions from the MATH training split and each checkpoint's own reference reasoning on those questions. We started from twelve questions and retained the eleven for which all four checkpoints produced a natural thinking-close token within the limit. None matches a benchmark question under normalized-text comparison. Let $s_i$ denote the first generated thinking position on reference $i$, $T_i$ the position of its first \closetok, and $z_{it}(k)$ the raw logit for token $k$ after position $t$. The twelve candidate IDs $\mathcal R$ encode \emph{Wait, But, Hmm, However, Alternatively, Actually}, each with and without a leading space. Our profiling objective is
+\begin{equation}
+ J_i = \frac{1}{T_i-s_i}\sum_{t=s_i}^{T_i-1}
+ \left[z_{it}(c)-\max_{r\in\mathcal R} z_{it}(r)\right],
+ \label{eq:objective}
+\end{equation}
+where $c$ is the checkpoint's thinking-close ID. The last summand predicts the close boundary. The average covers the whole reference thinking span, including positions before an individual cue. We use the margin to construct a direction; our empirical readout in Section~\ref{sec:prelim} instead measures the total sampling probability of all twelve cues.
+
+At selected layers, we treat the value-projection outputs as independent differentiable leaves in a frozen, teacher-forced forward pass. For each occurrence $j$ of cue $r$, we take $\partial J_i/\partial v_{ij\ell}$ in this detached graph at layer $\ell$. We average repeated occurrences of the same cue within a question, sum these means across supporting questions with equal weight, and normalize the resulting layer-wide vector to obtain $G_{r\ell}$. Computing the derivative at the \emph{cue} and deploying the vector at its \emph{predecessor} are distinct choices. No learned parameters are updated at inference.
+
+\paragraph{Which cues trigger an edit?}
+A direction needs repeated evidence: we require two occurrences of the exact ID in each of at least two reference questions. Separately, we counted cue frequency in 16,960 baseline responses on MATH500 and AIME24, giving equal weight to the eight checkpoint--task combinations. The top six IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But}, and space+\emph{Hmm}, in descending order. All six have supported directions at all four checkpoints. We compared vocabulary widths during development (Section~\ref{sec:ablation}) and then fixed this common set across tasks and models. The broader twelve-token set remains in Eq.~\ref{eq:objective}.
+
+\paragraph{An update at one cache address.}
+For a supported event $x_p=r$, slice $G_{r\ell}$ into its KV heads. For one head with nonzero value $v=V_{\ell,h,p-1}$ and direction slice $g$, let $u=v/\|v\|_2$ and $d=g/\|g\|_2$. We write
+\begin{align}
+ t &= d-(u^\top d)u, \label{eq:tangent}\\
+ V'_{\ell,h,p-1}&=\|v\|_2\,\frac{u+\rho t}{\|u+\rho t\|_2},
+ \qquad \rho=1. \label{eq:update}
+\end{align}
+The projection changes direction while preserving the original norm in exact arithmetic. We update only this value entry at each selected layer; its key and the emitted token IDs are retained. Each subsequent cue is a new event. The deployed token-ID trigger remains active through the generated response, including after a thinking-close token. Profiling is restricted to pre-close reference positions. Layer ranges and scheduling details appear in Appendix~\ref{app:implementation}.

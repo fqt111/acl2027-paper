@@ -1,0 +1,30 @@
+\begin{tabular}{llrr r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r}
+\toprule
+&&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{Ours}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
+Model & Task & Acc. & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\
+\midrule
+R1-Distill 1.5B & AIME24 & 26.67 & 17,172 & \textbf{+4.17} & \textbf{30.50} & +0.83 & 14.80 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AIME25 & 23.33 & 15,652 & \textbf{+1.67} & \textbf{30.04} & -2.08 & 8.17 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AMC & 72.81 & 9,875 & \textbf{+4.06} & \textbf{35.51} & -2.19 & 14.35 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & MATH500 & 84.15 & 5,377 & \textbf{+0.45} & \textbf{25.26} & -0.60 & 13.42 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 31.06 & 10,157 & \textbf{+1.58} & \textbf{31.92} & +1.01 & 9.79 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+\midrule
+R1-Distill 7B & AIME24 & 55.00 & 12,842 & -2.92 & 16.11 & -2.50 & 9.32 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AIME25 & 42.92 & 13,912 & -6.67 & 12.86 & -4.17 & 9.92 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AMC & 88.12 & 6,510 & \textbf{+1.56} & \textbf{24.17} & +2.50 & 14.91 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & MATH500 & 93.42 & 3,966 & -0.75 & 14.49 & -0.45 & 7.38 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 47.10 & 8,794 & \textbf{+0.82} & \textbf{25.84} & +0.00 & 10.95 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+\midrule
+Qwen3-8B & AIME24 & 74.58 & 15,192 & \textbf{+1.25} & \textbf{20.83} & +2.08 & 5.75 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AIME25 & 68.33 & 17,713 & -6.25 & 15.62 & -2.50 & 1.17 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AMC & 95.62 & 8,817 & -2.19 & 25.45 & -0.62 & 1.41 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & MATH500 & 96.12 & 5,468 & \textbf{-0.45} & \textbf{23.62} & -0.47 & 1.85 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 60.80 & 9,731 & -3.35 & 25.31 & -0.95 & 0.69 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+\midrule
+QwQ-32B & AIME24 & 78.75 & 13,579 & \textbf{-0.83} & \textbf{16.69} & +2.08 & 5.24 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AIME25 & 68.75 & 15,594 & \textbf{-0.83} & \textbf{15.37} & +0.00 & 1.70 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & AMC & 98.44 & 7,626 & \textbf{-1.88} & \textbf{19.85} & -1.25 & 2.49 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & MATH500 & 97.10 & 4,303 & \textbf{-0.75} & \textbf{17.65} & -0.78 & 1.48 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+ & GPQA-D & 63.51 & 8,939 & \textbf{-1.20} & \textbf{21.53} & +1.20 & 2.30 & \multicolumn{2}{c}{---} & \multicolumn{2}{c}{---}\\
+\bottomrule
+\end{tabular}

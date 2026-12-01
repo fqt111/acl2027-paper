@@ -1,20 +1,10 @@
-# acl2027-paper
+# Steering Reasoning After a Model Signals Reflection
 
-Paper repository for ACL 2027, written with the official ACL style files.
+Anonymous ACL-style research draft. Build with **latexmk -pdf main.tex**. The official ACL style files are kept in the repository. The current manuscript, the experiment decisions and the derived benchmark counts are versioned together.
 
-## Contents
+- [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
+- [Experiment priorities and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
+- [Verified aggregate counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the vector figure (NumPy and Matplotlib).
+- [Evidence provenance](EVIDENCE.md). Only aggregate study values and their provenance are included here.
 
-- `main.tex` — paper source (official ACL LaTeX template)
-- `acl.sty` — official ACL style file (`[review]` mode: anonymous + line numbers; remove the option for camera-ready)
-- `acl_natbib.bst` — official bibliography style
-- `custom.bib` — bibliography entries
-
-## Build
-
-```bash
-latexmk -pdf main.tex
-```
-
-Based on the official template: https://github.com/acl-org/acl-style-files
-
-ACL 2027: 65th Annual Meeting of the Association for Computational Linguistics, Kyoto, Japan, August 2027. Papers are submitted via ACL Rolling Review (ARR).
+Pending NoWait and SEAL entries are explicitly marked until their protocol-matched outputs are verified. The original AIME25 rows remain in the main table when an independent eight-seed replication is added.

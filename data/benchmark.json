@@ -1,0 +1,466 @@
+{
+  "generation_budget": 32768,
+  "rows": {
+    "ds15.aime24": {
+      "B": {
+        "correct": 64,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 4121378
+      },
+      "G": {
+        "correct": 74,
+        "n": 240,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 2864389
+      },
+      "Lin": {
+        "correct": 66,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 3511274
+      }
+    },
+    "ds15.aime25": {
+      "B": {
+        "correct": 56,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3756385
+      },
+      "G": {
+        "correct": 60,
+        "n": 240,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 2627801
+      },
+      "Lin": {
+        "correct": 51,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 3449643
+      }
+    },
+    "ds15.amc": {
+      "B": {
+        "correct": 233,
+        "n": 320,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3159896
+      },
+      "G": {
+        "correct": 246,
+        "n": 320,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 2037869
+      },
+      "Lin": {
+        "correct": 226,
+        "n": 320,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 2706321
+      }
+    },
+    "ds15.gpqa": {
+      "B": {
+        "correct": 492,
+        "n": 1584,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 16088528
+      },
+      "G": {
+        "correct": 517,
+        "n": 1584,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 10953657
+      },
+      "Lin": {
+        "correct": 508,
+        "n": 1584,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 14514123
+      }
+    },
+    "ds15.math500": {
+      "B": {
+        "correct": 3366,
+        "n": 4000,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 21507641
+      },
+      "G": {
+        "correct": 3384,
+        "n": 4000,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 16074863
+      },
+      "Lin": {
+        "correct": 3342,
+        "n": 4000,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 18621092
+      }
+    },
+    "ds7.aime24": {
+      "B": {
+        "correct": 132,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3082169
+      },
+      "G": {
+        "correct": 125,
+        "n": 240,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 2585720
+      },
+      "Lin": {
+        "correct": 126,
+        "n": 240,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 2795005
+      }
+    },
+    "ds7.aime25": {
+      "B": {
+        "correct": 103,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3338991
+      },
+      "G": {
+        "correct": 87,
+        "n": 240,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 2909474
+      },
+      "Lin": {
+        "correct": 93,
+        "n": 240,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 3007636
+      }
+    },
+    "ds7.amc": {
+      "B": {
+        "correct": 282,
+        "n": 320,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 2083174
+      },
+      "G": {
+        "correct": 287,
+        "n": 320,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 1579581
+      },
+      "Lin": {
+        "correct": 290,
+        "n": 320,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 1772515
+      }
+    },
+    "ds7.gpqa": {
+      "B": {
+        "correct": 746,
+        "n": 1584,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 13929774
+      },
+      "G": {
+        "correct": 759,
+        "n": 1584,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 10330475
+      },
+      "Lin": {
+        "correct": 746,
+        "n": 1584,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 12404833
+      }
+    },
+    "ds7.math500": {
+      "B": {
+        "correct": 3737,
+        "n": 4000,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 15865985
+      },
+      "G": {
+        "correct": 3707,
+        "n": 4000,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 13566749
+      },
+      "Lin": {
+        "correct": 3719,
+        "n": 4000,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 14695116
+      }
+    },
+    "q8.aime24": {
+      "B": {
+        "correct": 179,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3646082
+      },
+      "G": {
+        "correct": 182,
+        "n": 240,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 2886434
+      },
+      "Lin": {
+        "correct": 184,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 3436317
+      }
+    },
+    "q8.aime25": {
+      "B": {
+        "correct": 164,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 4251001
+      },
+      "G": {
+        "correct": 149,
+        "n": 240,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 3586896
+      },
+      "Lin": {
+        "correct": 158,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 4201063
+      }
+    },
+    "q8.amc": {
+      "B": {
+        "correct": 306,
+        "n": 320,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 2821445
+      },
+      "G": {
+        "correct": 299,
+        "n": 320,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 2103344
+      },
+      "Lin": {
+        "correct": 304,
+        "n": 320,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 2781634
+      }
+    },
+    "q8.gpqa": {
+      "B": {
+        "correct": 963,
+        "n": 1584,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 15413936
+      },
+      "G": {
+        "correct": 910,
+        "n": 1584,
+        "passed": false,
+        "reconstructed": false,
+        "total_tokens": 11513401
+      },
+      "Lin": {
+        "correct": 948,
+        "n": 1584,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 15307132
+      }
+    },
+    "q8.math500": {
+      "B": {
+        "correct": 3845,
+        "n": 4000,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 21872739
+      },
+      "G": {
+        "correct": 3827,
+        "n": 4000,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 16707057
+      },
+      "Lin": {
+        "correct": 3826,
+        "n": 4000,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 21467988
+      }
+    },
+    "qwq32.aime24": {
+      "B": {
+        "correct": 189,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3258989
+      },
+      "G": {
+        "correct": 187,
+        "n": 240,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 2715087
+      },
+      "Lin": {
+        "correct": 194,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 3088142
+      }
+    },
+    "qwq32.aime25": {
+      "B": {
+        "correct": 165,
+        "n": 240,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 3742650
+      },
+      "G": {
+        "correct": 163,
+        "n": 240,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 3167451
+      },
+      "Lin": {
+        "correct": 165,
+        "n": 240,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 3679010
+      }
+    },
+    "qwq32.amc": {
+      "B": {
+        "correct": 315,
+        "n": 320,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 2440251
+      },
+      "G": {
+        "correct": 309,
+        "n": 320,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 1955834
+      },
+      "Lin": {
+        "correct": 311,
+        "n": 320,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 2379585
+      }
+    },
+    "qwq32.gpqa": {
+      "B": {
+        "correct": 1006,
+        "n": 1584,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 14159786
+      },
+      "G": {
+        "correct": 987,
+        "n": 1584,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 11111719
+      },
+      "Lin": {
+        "correct": 1025,
+        "n": 1584,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 13833931
+      }
+    },
+    "qwq32.math500": {
+      "B": {
+        "correct": 3884,
+        "n": 4000,
+        "passed": null,
+        "reconstructed": false,
+        "total_tokens": 17211493
+      },
+      "G": {
+        "correct": 3854,
+        "n": 4000,
+        "passed": true,
+        "reconstructed": false,
+        "total_tokens": 14173769
+      },
+      "Lin": {
+        "correct": 3853,
+        "n": 4000,
+        "passed": false,
+        "reconstructed": true,
+        "total_tokens": 16957099
+      }
+    }
+  },
+  "source_sha256": "8c6baffd91f4e991057aff03f2b7ae0b32ee31267db5259d68e5e9f914f573d1"
+}

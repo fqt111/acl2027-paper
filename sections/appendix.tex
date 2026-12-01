@@ -1,0 +1,25 @@
+\section{Implementation and Evaluation Details}\label{app:implementation}
+\paragraph{Inputs and stopping.}
+The user message consists of the instruction \emph{Please reason step by step, and put your final answer within \textnormal{\texttt{\textbackslash boxed\{\}}}.}, one newline and the original problem. The native assistant prefix supplies \texttt{<think>} and one newline exactly once. Prompt tokens are outside the 32,768-token generation budget. The runtime uses a context capacity of 40,960 tokens and permits natural termination. GPQA is scored using an explicit final-option extraction rule shared across arms.
+
+\paragraph{Direction calibration.}
+The reference problems come from the training split of the Hendrycks MATH dataset. Each checkpoint supplies its own trajectory on the same eleven questions. One of twelve initial problems was excluded across models because the smallest checkpoint reached the cap without closing its reasoning. Gradients are exported from BF16 leaves and accumulated in FP32. The denominator in Eq.~\ref{eq:objective} remains fixed across cue occurrences within a question; prediction positions before that occurrence have zero derivative with respect to its leaf. We first average occurrences of an exact ID within question, then sum across questions, avoiding greater weight for traces that repeat a cue more often.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrr}\toprule
+Model & Layers (zero-based)& KV heads\\\midrule
+R1-Distill 1.5B &13--21&2\\
+R1-Distill 7B &13--21&4\\
+Qwen3-8B &16--27&8\\
+QwQ-32B &29--48&8\\\bottomrule
+\end{tabular}
+\caption{Selected layers for the cached-value update. Head dimension is 128 in all four checkpoints.}\end{table}
+
+\paragraph{Cue vocabulary.}
+In descending frequency, the six IDs are 14190, 3983, 13824, 92014, 1988 and 88190. Per reasoning trace their mean counts were 35.99, 24.50, 14.64, 13.57, 8.91 and 3.02, averaging the eight model--task means equally. Variants with a leading space are distinct IDs. Only five of the 16,960 baseline traces contained all twelve candidates. Occurrence frequency and coverage are therefore different selection criteria.
+
+\paragraph{Runtime and pairing.}
+The benchmark uses vLLM with one independently seeded request per sample. A freed slot admits the next eligible request across questions and seeds, up to 32 active requests. Checkpoints of at most 8B parameters use one H800 per group; QwQ-32B uses two GPUs with tensor parallelism. Intervention state is tracked per logical request when the scheduler preempts and recomputes a prefix. For Q8 Lin, 4,256 pairs used the original physical GPU and 2,128 used another H800 on the same host. On MATH500 those two subsets yielded 2.00\% and 1.51\% compression, with accuracy differences of $-0.26$ and $-0.90$ points, respectively. The subsets cover different questions; their difference is descriptive.
+
+\paragraph{Output accounting.}
+Each method contributes 6,384 samples per checkpoint when all five datasets are complete. The main table uses the original 240 outputs for each model on each AIME year. The two selected AIME25 settings also receive a fresh set of eight paired seeds with new baselines; those observations do not replace the original sample. AIME24, AIME25, AMC, MATH500 and GPQA-Diamond have, respectively, 240, 240, 320, 4,000 and 1,584 samples per checkpoint and method.

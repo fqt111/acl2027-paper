@@ -1,0 +1,42 @@
+\section{Experiments}
+\paragraph{Protocol.}
+We evaluate R1-Distill-Qwen-1.5B, R1-Distill-Qwen-7B, Qwen3-8B and QwQ-32B on AIME 2024 and 2025 (30 problems each), AMC (40), MATH500 (500) and GPQA-Diamond (198). Each checkpoint receives the same raw user instruction and problem through its native chat template, with the assistant thinking prefix prefilled once. We draw eight independent samples per problem, with temperature 0.6, top-$p=0.95$ and up to 32,768 new tokens. Within a method comparison we match questions and seeds; all arms use the same project grading rule. The reported accuracy is the fraction of correct individual samples. It is not a majority vote.
+
+\paragraph{Comparisons.}
+Unmodified decoding (B) provides the common baseline. Lin-adaptive steers speed using online estimates of reasoning difficulty \citep{lin2025speed}. Its published DS7 direction is available; the other three checkpoint-specific directions in this comparison were rebuilt from paired MATH training trajectories. We also consider NoWait, an output-vocabulary intervention \citep{wang2025nowait}, and SEAL, an intervention on thought-chunk representations \citep{chen2025seal}. Table~\ref{tab:benchmark} distinguishes fully verified results from comparisons awaiting matched runs.
+
+\paragraph{Metrics.}
+For a method $m$, let $L_m$ be total generated tokens and $A_m$ the mean fraction correct on the same samples. We report compression $C_m=100(1-L_m/L_B)$ and the paired accuracy change $\Delta A_m=100(A_m-A_B)$ in percentage points. The output budget includes reasoning and the final answer, with all capped samples retained. We use a practical operating target of $C_m\ge15$ and $\Delta A_m\ge-2$; the count of settings meeting this target describes observed point estimates.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{tables/benchmark}
+\caption{Original eight-sample benchmark. Each method entry gives accuracy change in percentage points and generated-token compression in percent against the baseline in the same row. Bold pairs meet both operating targets. Dashes mark pending protocol-matched results. Lin directions for all checkpoints except R1-Distill 7B are checkpoint-specific reconstructions.}
+\label{tab:benchmark}
+\end{table*}
+
+\paragraph{Cost and correctness.}
+Across 25,536 paired outputs per method, B averages 6,882.5 tokens and 79.21\% accuracy. Our method averages 5,304.3 tokens and 78.76\% accuracy. Lin averages 6,446.2 tokens and 78.85\% accuracy. Thus Lin retains a further 0.09 points of pooled accuracy, whereas the value edit saves a further 16.59 points of token compression relative to B. Pooling gives larger datasets more weight. With each model--task row weighted equally, the value edit saves 22.43\% with a 0.63-point accuracy decrease.
+
+The value edit meets both targets in 14/20 settings: five of five for R1-Distill 1.5B and QwQ-32B, and two of five for DS7 and Q8. Lin meets both in 0/20 settings under this protocol. The eight settings on MATH500 and AIME24 include the tasks used during vocabulary development. On the twelve settings from the other three tasks, the value edit meets both targets in eight, saving 25.01\% of pooled tokens with a 0.68-point accuracy decrease.
+
+\paragraph{Where shorter traces cost accuracy.}
+On AIME25, DS7 saves 12.86\% of tokens but falls from 103/240 to 87/240 correct; Q8 saves 15.62\% but falls from 164/240 to 149/240. These deficits include 31 and 33 formerly correct samples becoming incorrect, partly offset by 15 and 18 changes in the opposite direction. Fewer responses hit the length cap under the intervention (DS7: 17 to 12; Q8: 27 to 10). That observation rules out an increase in truncation frequency as the explanation for the aggregate losses. It leaves the role of useful verification open.
+
+\section{Development Ablations}
+\label{sec:ablation}
+\paragraph{How many cues?}
+We evaluated nested trigger sets on development subsets of AIME24 and MATH500 across the four checkpoints, using 544 common question--seed pairs. The first four IDs were the two variants each of \emph{Wait} and \emph{But}; subsequent additions followed baseline frequency among supported candidates. An audit of all twelve candidate frequencies recovered the same top-six set. The seventh supported ID differed by checkpoint. Table~\ref{tab:width} reports means over eight settings; full support denotes every cue with a direction at that checkpoint.
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrr}\toprule
+Trigger IDs & $C$ (\%) & $\Delta A$ (pp) & Both / 8\\\midrule
+4 &16.96&$+2.45$&3\\
+5 &21.53&$+0.44$&5\\
+6 &21.75&$+2.32$&6\\
+7 &20.97&$+1.56$&4\\
+Full support &20.88&$+0.26$&5\\\bottomrule
+\end{tabular}
+\caption{Exploratory vocabulary-width comparison. Each row uses the original cue-specific directions. These same data informed the choice of six triggers.}\label{tab:width}
+\end{table}
+
+Narrowing the set to four preserved accuracy on average but reduced compression; extending it past six did not improve the joint outcome in this sample. Width changes both the mixture of directions and the frequency of interventions. This experiment supports the choice of operating point and leaves the independent contributions of direction quality and edit frequency unresolved.
