@@ -10,6 +10,7 @@ Use the repository root as the project and select **main.tex** as the main docum
 
 - [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
 - [Current ablation design for author review (Chinese)](ABLATION_DESIGN_FOR_REVIEW.md).
+- [Location-matched 20-cell experiment and repaired Qwen3-8B ReBalance protocol (Chinese)](PRECACHE20_AND_RB_REPAIR.md).
 - [Profile/decode and ReBalance implementation audit (Chinese)](PROFILE_AND_REBALANCE_AUDIT.md).
 - [Earlier candidate baselines and datasets (deferred)](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
 - [Historical comparison of the six-cue method across protocols (Chinese)](TOP6_HISTORY_AUDIT.md).

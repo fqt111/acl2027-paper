@@ -1,0 +1,16 @@
+\section{Profiling the Predecessor Cache}\label{app:matched-profile}
+The main method estimates its direction at the cue and writes it to the preceding cache entry. We also test a location-matched construction, D. After processing the prefix through $p-1$, regard the cache as fixed except for a small additive displacement to $V_{\ell,h,p-1}$. The next input is the already selected cue $x_p$. Only attention reads at $t\ge p$ can respond to that displacement.
+
+Let $a^{\ell,u}_{t,p-1}$ denote the attention weight assigned by query head $u$ at row $t$ to the preceding cache entry. If $u$ reads KV head $h$, written $u\mapsto h$, the cache derivative is
+\begin{equation}
+ d_{i,p,\ell,h} =
+ \sum_{u\mapsto h}\sum_{t=p}^{T_i-1}
+ a^{\ell,u}_{t,p-1}
+ \frac{\partial J_i}{\partial o^{\ell,u}_{it}} .
+ \label{eq:cache-adjoint}
+\end{equation}
+Here $o^{\ell,u}_{it}$ is the attention read before the output projection. The adjoint of $J_i$ already includes the full-trace denominator. The lower summation limit excludes the read that originally helped predict the cue. Downstream suffix computations are differentiated normally; the original estimator instead uses detached selected-layer value leaves. This comparison tests a deployment-aligned estimator, including its timing and gradient paths.
+
+We retain the same eleven trajectories per checkpoint, cue IDs, layers, aggregation, online update and generation budget. A batched backward computation of Eq.~\ref{eq:cache-adjoint} conserves memory by processing blocks of query rows. For each checkpoint we checked it against explicit differentiation through a frozen prefix cache followed by the cue and a short teacher-forced suffix. Across the selected layers, the minimum cosine with this independent gradient was 0.9998, 0.9995, 0.9994 and 0.9993 for the 1.5B, 7B, 8B and 32B checkpoints, respectively. This checks which quantity the estimator computes. The test of whether it improves reasoning is its paired natural-generation evaluation.
+
+\IfFileExists{tables/precache-results.tex}{\input{tables/precache-results}}{}
