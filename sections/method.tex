@@ -9,7 +9,7 @@ We start with twelve MATH training questions and retain the eleven for which eac
  \left[z_{it}(c)-\max_{r\in\mathcal R}z_{it}(r)\right].
  \label{eq:objective}
 \end{equation}
-The final row predicts the close boundary. This margin is an offline objective on a fixed trace. Section~\ref{sec:prelim} measures a different quantity, the sum of twelve probabilities after sampling filters. At deployment the six trigger IDs only select the time and direction of a cache edit.
+The final row predicts the close boundary. This margin is an offline objective on a fixed trace. Section~\ref{sec:prelim} measures a different quantity, the sum of twelve probabilities after sampling filters. At deployment the trigger IDs only select the time and direction of a cache edit.
 
 \paragraph{Two ways to estimate the same lookup entry.}
 For a cue at reference position $j$, the cache-matched estimator D reproduces the moment of the online write. We process the prefix through $j-1$, add a displacement $\delta$ to the concatenated cached values at $(\ell,j-1)$, and teacher-force the cue and the remaining suffix. All other prefix states stay fixed. Denote the resulting objective by $J_i^{(j,\ell)}(\delta)$. The occurrence direction is
@@ -36,7 +36,7 @@ Let $b_{i,j,\ell}$ be the occurrence direction for the chosen estimator. For eac
 Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. Repeated cues in one long trace therefore cannot dominate the bank simply by their count. These normalized directions are built from local derivatives on unedited traces. Natural generation tests what happens when their aggregated directions are used for finite, repeated rotations on new continuations.
 
 \paragraph{Which events trigger a write?}
-We counted exact cue IDs on 16,960 baseline responses from MATH500 and AIME24, weighting the eight model--task means equally. The six most frequent IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But} and space+\emph{Hmm}, in that order. All six meet our direction-support criterion in every checkpoint: the ID occurs at least twice in each of at least two reference questions. We examined trigger-set widths during development (Section~\ref{sec:ablation}) and fixed this set $\mathcal C$ for the main benchmark. It determines when to write, including if a cue is generated after the thinking-close token.
+A cue seen only once supplies little evidence for a direction that will be reused on other questions. We require the exact ID to occur at least twice in each of at least two reference questions and restrict the candidate set to IDs supported at all four checkpoints. We rank these IDs by baseline frequency on MATH500 and AIME24, giving the eight checkpoint--task means equal weight. In descending order they encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But} and space+\emph{Hmm}. A width $k$ retains the first $k$ entries. The IDs and width are shared across checkpoints; the direction attached to an ID is estimated separately at each checkpoint. The cue-site benchmark uses all six. \IfFileExists{tables/selected-config.tex}{For the cache-matched benchmark we fix $k=\reportWidth$ throughout.}{} The trigger remains active through the end of the response, including after the thinking-close token.
 
 At decode position $p$, $x_p$ has already been sampled. If it is a trigger, we edit the cache entry for $p-1$ just before the attention read at each selected layer. The first prediction that can change is the one for $x_{p+1}$.
 

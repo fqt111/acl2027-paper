@@ -1,4 +1,5 @@
 \section{Profiling the Predecessor Cache}\label{app:matched-profile}
+\IfFileExists{tables/precache-results.tex}{\input{tables/precache-results}}{}
 For the matched bank D in Eq.~\ref{eq:matched-direction}, the edited cache entry is fixed through position $p-1$. The first query that can read the displacement is the cue at $p$.
 
 Let $a^{\ell,u}_{t,p-1}$ denote the attention weight assigned by query head $u$ at row $t$ to the preceding cache entry. If $u$ reads KV head $h$, written $u\mapsto h$, the cache derivative is
@@ -13,4 +14,10 @@ Here $o^{\ell,u}_{it}$ is the attention read before the output projection. The a
 
 We retain the same eleven trajectories per checkpoint, cue IDs, layers, aggregation, online update and generation budget. A batched backward computation of Eq.~\ref{eq:cache-adjoint} conserves memory by processing blocks of query rows. For each checkpoint we checked it against explicit differentiation through a frozen prefix cache followed by the cue and a short teacher-forced suffix. Across the selected layers, the minimum cosine with this independent gradient was 0.9998, 0.9995, 0.9994 and 0.9993 for the 1.5B, 7B, 8B and 32B checkpoints, respectively. This short-suffix check tests implementation fidelity. Utility is evaluated on full free-running B/G/D pairs, where the update can change subsequent trigger opportunities.
 
-\IfFileExists{tables/precache-results.tex}{\input{tables/precache-results}}{}
+
+
+\subsection{Trigger width and evaluation membership}\label{app:width}
+We vary the runtime frequency cutoff while keeping the predecessor directions, profile objective, per-head update, seeds and scorer fixed. D2 through D5 use successive prefixes of the common ID ranking. The earlier four-ID cue-site development control required both spellings of \emph{Wait} and \emph{But}; its four IDs differ from the first four in the frequency ranking.
+
+The width comparison uses DS7 on AIME24 and MATH500, and Q8 on AIME25, AMC23 and GPQA-Diamond. They are the five misses in the reported G6 matrix, which uses the replacement eight-seed samples for DS7 and Q8 on AIME25. Each setting has equal weight when choosing one width. We first maximize the number with at least 15\% token savings and at most two points of accuracy loss. Ties favor the smaller mean accuracy shortfall beyond two points, then the greater mean token saving, then the smaller width. Results from three of the five settings were available when we fixed this ranking rule. The five settings cover all five benchmarks. The remaining fifteen checkpoint--task combinations do not enter the ranking. The evaluation protocol reuses the selected width's 6,384 paired samples in the first five settings and adds 19,152 in the other fifteen.
+\IfFileExists{tables/width-ablation.tex}{\input{tables/width-ablation}}{}

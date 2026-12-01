@@ -10,12 +10,15 @@
 \floatname{procedure}{Algorithm}
 \newcommand{\closetok}{\texttt{</think>}}
 \IfFileExists{tables/full-baselines.flag}{\newcommand{\missingbaselines}{}}{\newcommand{\missingbaselines}{Dashes mark pending protocol-matched results.}}
+\newcommand{\reportWidth}{6}
+\InputIfFileExists{tables/selected-config.tex}{}{}
 \title{Steering Reasoning After a Model Signals Reflection}
 \author{Anonymous ACL submission}
 \begin{document}
 \maketitle
 \begin{abstract}
-Reasoning models often use words such as \emph{Wait} to reopen a calculation. Once such a word has been sampled, what can still be changed about the continuation? We study this question with two interventions. In the first, we insert the same short confirmation at different positions. Ordinary words and reflection cues both offer opportunities to shorten generation, but on fixed continuations from 53 math problems, confirmation at a cue produces the largest decrease in the probability of another cue in both models. In the second, the sampled cue selects a direction for editing the preceding token's cached attention value, leaving the text intact. We estimate directions either at the cue's value (G) or directly at the predecessor's cache entry (D). Across four checkpoints and five benchmarks, G uses 23.17\% fewer generated tokens with a 0.38 percentage-point decrease in accuracy, pooling eight samples per question. It meets the targets of at least 15\% compression and at most two points of accuracy loss in 15 of 20 settings. We verify D's local derivative by differentiating an actual prefix cache.
+A reasoning model can reach the right answer, write \emph{Wait}, and spend hundreds of tokens revisiting it. The same word can also precede a useful correction. We ask whether one can influence the continuation after the cue has been chosen. In two models, placing a brief confirmation before the held cue reduced later cue probability on fixed continuations more than placing the same sentence at ordinary tokens or line breaks. This motivates a text-preserving intervention. We profile completed reference solutions to estimate a direction for each cue. At inference, a sampled cue triggers an edit to its predecessor's cached attention value, changing the information available to the next prediction. We compare directions learned at the written address with directions transferred from the cue's own value.
+\IfFileExists{sections/selected-abstract.tex}{\input{sections/selected-abstract}}{With six triggers on four checkpoints and five benchmarks, the cache-matched edit saves 33.99\% of generated tokens at a 0.94-point pooled accuracy cost. Transferring directions from the cue saves 23.17\% at a 0.38-point cost. The joint cost and accuracy target is met in 13 and 15 of the 20 settings, respectively.}
 \end{abstract}
 \input{sections/introduction}
 \input{sections/preliminary}
@@ -23,7 +26,7 @@ Reasoning models often use words such as \emph{Wait} to reopen a calculation. On
 \input{sections/experiments}
 \input{sections/related}
 \section{Conclusion}
-A reflection cue gives an autoregressive decoder a brief interval in which the word is fixed but its next attention read has yet to occur. Editing one address in that interval changes the continuation without inserting text. The cue-site estimator demonstrates a substantial reduction in generated tokens across the benchmark, with accuracy costs that vary by task. The cache-matched estimator asks a more specific question about direction construction: what changes when we differentiate the same address at the same time as the deployed write?
+A reflection cue gives an autoregressive decoder a brief interval in which the word is fixed but its next attention read has yet to occur. Editing one address in that interval changes the continuation without inserting text. The cue-site estimator demonstrates a substantial reduction in generated tokens across the benchmark, with accuracy costs that vary by task. With six triggers, learning a direction at the written address increases pooled savings and also increases the accuracy cost. How often to give that direction an opportunity to act is a separate choice.
 \section*{Limitations}
 The four checkpoints use Qwen-family architectures and share related tokenization conventions. Calibration uses eleven questions and English lexical cues. MATH500 and AIME24 contributed development observations, and all 64 MATH500 insertion-study questions also appear in the reported benchmark. Cue mass measures the recurrence of specified words. A model could use fewer such words while still checking its answer in other language. Separating a useful correction from a redundant check would require evidence about the reasoning step itself. Generation length measures output cost. Offline profiling, cache edits, batching and scheduler recomputation also affect end-to-end latency. Two AIME25 rows use a replacement set of eight seeds chosen for re-evaluation after we inspected the earlier runs. The comparison retains the same thirty problems.
 \bibliography{custom}
