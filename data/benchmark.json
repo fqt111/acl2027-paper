@@ -498,6 +498,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 21467988
+      },
+      "NoWait": {
+        "correct": 3782,
+        "n": 4000,
+        "total_tokens": 15129750
+      },
+      "SEAL": {
+        "correct": 3817,
+        "n": 4000,
+        "total_tokens": 18121168
       }
     },
     "qwq32.aime24": {
@@ -660,6 +670,8 @@
     "q8.amc.SEAL": "31c9b3d3b8e48a1cab49bb7ff6823bd93df1a461dc6912feea56f3b7c4312f34",
     "q8.gpqa.NoWait": "cad81d4e43bdc0dd420fbddde0370b3f9fc2ec9c9bd9fae687a705e2cc50708b",
     "q8.gpqa.SEAL": "7e5da488d2064347e6bd5478eb3ad8623329f728ef740d0b5536f376cc6b6a05",
+    "q8.math500.NoWait": "60cac519c96cde5064adb03a6520059aed497746c80618e81fd17624364054e8",
+    "q8.math500.SEAL": "6b2aea6aa98f09c14a2c39ccf8508fe1590cccb19ac377c5dca61dff1c909161",
     "qwq32.aime24.SEAL": "1a86e0d6428d1cc7cfde7d598ea88509447b5594489c294c54148832625726f8",
     "qwq32.aime25.SEAL": "0c88862c81d8d745257f778eb77ecd6d0dc9e51a211ff4ef80e193c37b710967",
     "qwq32.amc.SEAL": "59f23e1bc8e1f3881acf7848eed9d021191dd4804fc8ab0242862c63eed00931"

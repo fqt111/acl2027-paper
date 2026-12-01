@@ -19,6 +19,8 @@ Artifact names below refer to the research project. The paper repository contain
 | Prior natural current vs predecessor comparison, same supported vocabulary and directions | H139_RECURRENT_INSERTION_LOCATION_AND_PRETOKEN_20261118 / NATURAL_SCIENCE3072 |
 | Offline bank reconstruction, genuine matched-prefix checking and Q8 ReBalance repetition | H800_PROFILE_REBALANCE_AUDIT_20261201 / PROFILE_TO_BANK.json, FIXED_PATH_RESULTS.json, RB_RESIDUAL_ORDER.json and Q8_REPETITION.json |
 
+The development sign-control comparison uses the current-value intervention in H139_FINALG_DIRECTION_SIGN768_20261117 / FINAL_SCIENCE768. It predates selection of the six deployment IDs.
+
 ## Framework figure and procedure
 
 The paper uses an original vector diagram and an algorithm that separate an offline direction from an online write. Lin et al. use Figure 1 to connect direction discovery to speed control; ReBalance uses Figure 3 to distinguish data collection, vector extraction and online coefficients; SEAL uses Figure 4 to distinguish extraction from inference. Here the organizing comparison is specifically the address of the differentiation site versus that of the write. The diagram source is scripts/method_figure.py, and the PDF is included for Overleaf. [Lin](https://arxiv.org/html/2507.03704) · [ReBalance](https://arxiv.org/html/2603.12372) · [SEAL](https://arxiv.org/html/2504.07986)

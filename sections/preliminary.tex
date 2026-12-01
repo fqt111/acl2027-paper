@@ -40,6 +40,9 @@ Q8  & 1.0421\% & 0.7309\% & 0.7036\%\\\bottomrule
 \label{tab:cue-bridge}
 \end{table}
 
+\paragraph{Does the direction matter?}
+A separate paired sign control kept the current-value recipient, cue rule, layers and strength fixed. In 128 trajectories per model, the learned direction gave 122 correct answers for DS7 and 125 for Q8, equal to their respective baseline counts. Reversing that direction gave 102 and 19 correct, with 25 and 113 responses reaching the token cap. Thus the sign matters in the development setup. Whether a learned direction improves on an equal-angle random direction at the final six-cue predecessor recipient remains a distinct question.
+
 \paragraph{Which value to edit?}
 When the model processes the sampled cue at $p$, a causal attention head can read both the new value at $p$ and the stored value at $p-1$. Updating either before the attention read can affect the prediction of $x_{p+1}$. The two choices change different terms of Eq.~\ref{eq:read}: the cue's own representation or a representation from the context it looks back on. We tested the latter intervention at the five exactly matched events above. On the common suffix, cue mass fell by 2.34\% and 2.76\% (Figure~\ref{fig:confirmation}C). The baseline masses in this five-event comparison were 0.7444\% and 1.1683\%; the distinct baselines, readout windows and intervention counts preclude ranking the two addresses by comparison with Table~\ref{tab:cue-bridge}.
 
