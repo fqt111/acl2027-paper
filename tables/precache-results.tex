@@ -1,0 +1,26 @@
+\begin{table*}[t]\centering\normalsize
+\begin{tabular}{llrrrr}\toprule
+Checkpoint & Task & \multicolumn{2}{c}{Cue profile (G)} & \multicolumn{2}{c}{Predecessor profile (D)}\\
+ & & $\Delta$ Acc. & Compression & $\Delta$ Acc. & Compression\\\midrule
+R1-1.5B & AIME24 & +4.17 & 30.50 & +4.58 & 39.43\\
+R1-1.5B & AIME25 & +1.67 & 30.04 & -0.83 & 35.55\\
+R1-1.5B & AMC23 & +4.06 & 35.51 & -1.25 & 44.10\\
+R1-1.5B & MATH500 & +0.45 & 25.26 & +0.00 & 34.97\\
+R1-1.5B & GPQA-D & +1.58 & 31.92 & +2.08 & 41.73\\
+R1-7B & AIME24 & -2.92 & 16.11 & -3.75 & 25.32\\
+R1-7B & AIME25 & -0.83 & 20.46 & +0.00 & 33.40\\
+R1-7B & AMC23 & +1.56 & 24.17 & +0.62 & 32.36\\
+R1-7B & MATH500 & -0.75 & 14.49 & -1.07 & 27.02\\
+R1-7B & GPQA-D & +0.82 & 25.84 & +0.00 & 37.32\\
+Qwen3-8B & AIME24 & +1.25 & 20.83 & -2.92 & 25.75\\
+Qwen3-8B & AIME25 & -5.00 & 19.78 & -9.58 & 29.94\\
+Qwen3-8B & AMC23 & -2.19 & 25.45 & -3.12 & 35.51\\
+Qwen3-8B & MATH500 & -0.45 & 23.62 & -0.85 & 34.99\\
+Qwen3-8B & GPQA-D & -3.35 & 25.31 & -5.62 & 36.88\\
+QwQ-32B & AIME24 & -0.83 & 16.69 & -4.58 & 26.49\\
+QwQ-32B & AIME25 & -0.83 & 15.37 & -0.83 & 27.92\\
+QwQ-32B & AMC23 & -1.88 & 19.85 & -2.19 & 32.37\\
+QwQ-32B & MATH500 & -0.75 & 17.65 & -0.93 & 28.63\\
+QwQ-32B & GPQA-D & -1.20 & 21.53 & -0.44 & 34.72\\
+\bottomrule\end{tabular}
+\caption{Profiling the cue versus the preceding cache entry. Both variants write to the predecessor after cue selection. Accuracy changes (points) and compression (percent) use the same paired baseline. The predecessor profile meets both operating targets in 13 of 20 settings.}\label{tab:precache}\end{table*}
