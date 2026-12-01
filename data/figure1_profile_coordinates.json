@@ -1,0 +1,39 @@
+{
+  "checkpoint": "DeepSeek-R1-Distill-Qwen-7B",
+  "cue": "Wait",
+  "token_id": 14190,
+  "layer_zero_based": 17,
+  "first_component_zero_based": 0,
+  "last_component_zero_based": 7,
+  "flattened_width": 512,
+  "key": "G_GLOBAL.14190.17",
+  "normalization": "full cue-layer vector before splitting KV heads",
+  "banks": {
+    "D": {
+      "sha256": "cc389d333bc5938476e1c2bdff3e2f70382b2695b18c15a0ad47f850331db565",
+      "components": [
+        -0.08091196417808533,
+        0.018093660473823547,
+        -0.04530487582087517,
+        -0.09693272411823273,
+        0.047629453241825104,
+        0.06989997625350952,
+        0.018666483461856842,
+        0.008931529708206654
+      ]
+    },
+    "G": {
+      "sha256": "638b31f4c2f3de444920766cf2d0a62e07ea340f6439c339dcf680024703b66b",
+      "components": [
+        -0.1032584011554718,
+        0.04380398988723755,
+        0.03404605761170387,
+        -0.07347056269645691,
+        0.08557052910327911,
+        -0.005083383992314339,
+        0.004004290327429771,
+        0.02907095104455948
+      ]
+    }
+  }
+}

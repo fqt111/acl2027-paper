@@ -3,7 +3,7 @@
 The user message consists of the instruction \emph{Please reason step by step, and put your final answer within \textnormal{\texttt{\textbackslash boxed\{\}}}.}, one newline and the original problem. The native assistant prefix supplies \texttt{<think>} and one newline exactly once. The 40,960-token context accommodates up to 32,768 generated tokens. The GPQA scorer uses an explicit final option when available, otherwise the project grade after stripping terminal EOS. The 40 AMC23 problems comprise 22 items from AMC12A and 18 from AMC12B.
 
 \paragraph{Direction calibration.}
-The reference problems come from the training split of the MATH dataset \citep{hendrycks2021math}. The eleven retained questions each have a naturally closed trace in every checkpoint. Gradients are exported from BF16 leaves and accumulated in FP32. The denominator in Eq.~\ref{eq:objective} remains fixed across cue occurrences within a question; prediction positions before that occurrence have zero derivative with respect to its leaf.
+The reference problems come from the training split of the MATH dataset \citep{hendrycks2021math}. The eleven retained questions each have a naturally closed trace in every checkpoint. For G, gradients are exported from BF16 leaves and accumulated in FP32. The denominator in Eq.~\ref{eq:objective} remains fixed across cue occurrences within a question; prediction positions before that occurrence have zero derivative with respect to its leaf.
 
 \begin{table}[h]\centering\normalsize
 \begin{tabular}{lrr}\toprule
@@ -16,7 +16,23 @@ QwQ-32B &29--48&8\\\bottomrule
 \caption{Zero-based layer indices for the cached-value update. Head dimension is 128 in all four checkpoints.}\end{table}
 
 \paragraph{Location-matched continuations.}
-In the five-insertion experiment, the median absolute distance from the cue to the matched ordinary position was two tokens in both models. The corresponding distances to the newline were 26 and 28 tokens. Matching the downstream readout controls which predictions are scored; the comparison retains differences in boundary spacing. On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. The recurrent method continued editing during the readout (28.21 and 68.55 additional edits on average). Thus duration and address must be controlled separately.
+In the five-insertion experiment, the median absolute distance from the cue to the matched ordinary position was two tokens in both models. The corresponding distances to the newline were 26 and 28 tokens. Matching the downstream readout controls which predictions are scored; the comparison retains differences in boundary spacing. On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. Thus duration and address must be controlled separately.
+
+\begin{table}[t]
+\centering\normalsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrr}\toprule
+& Baseline & Confirm & Cue's own V\\\midrule
+DS7 & 0.7156\% & 0.5952\% & 0.6144\%\\
+Q8  & 1.0421\% & 0.7309\% & 0.7036\%\\\bottomrule
+\end{tabular}
+\caption{Recurrent interventions on fixed traces. Relative reductions for confirmation and cue-value editing are 16.83\% and 14.15\% in DS7, and 29.86\% and 32.48\% in Q8. This development experiment used the supported cue bank before selection of the six deployment triggers.}
+\label{tab:cue-bridge}
+\end{table}
+
+\paragraph{What the earlier cue-site controls establish.}
+On a separate set of 64 questions, recurrent confirmation and recurrent edits at the cue's own value both lowered cue mass on 52/64 DS7 problems and 63/64 Q8 problems (Table~\ref{tab:cue-bridge}). Here edits continued during the readout. On the 29 common problems, that policy made an average of 28.21 and 68.55 additional edits during the readout in DS7 and Q8. These values describe a different intervention schedule from the exactly five predecessor edits.
+
+A separate natural-generation control reversed each learned direction at the cue's own value. Across 128 responses per model, the positive direction retained the baseline counts of 122 and 125 correct. With the sign reversed, these fell to 102 and 19; 25 and 113 responses reached the token cap. This is evidence of sign sensitivity at the cue-site recipient. Testing whether each cue needs its own direction would require exchanging cue labels or comparing with a shared direction at the same edit strength.
 
 \paragraph{Cue vocabulary.}
 In descending frequency, the six IDs are 14190, 3983, 13824, 92014, 1988 and 88190. Per reasoning trace their mean counts were 35.99, 24.50, 14.64, 13.57, 8.91 and 3.02, averaging the eight model--task means equally. Variants with a leading space are distinct IDs. Only five of the 16,960 baseline traces contained all twelve candidates. Occurrence frequency and coverage are therefore different selection criteria.

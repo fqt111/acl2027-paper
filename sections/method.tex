@@ -1,44 +1,49 @@
 \section{Editing the Value Before a Sampled Cue}
 \label{sec:method}
-At decode position $p$ the model processes a token $x_p$ that it has already sampled from the preceding logits. Suppose $x_p$ is \emph{Wait}. The key and value for $p-1$ are already in the attention cache. We redirect the value at that address before attention for $p$ reads the cache. This operation can affect $p$'s prediction of $x_{p+1}$ and later predictions. It cannot change which token was sampled at $p$. The rule requires no lookahead.
+Consider one decoding step. At position $p$, the sampler has returned the token $x_p$. The next forward pass will process $x_p$ and produce logits for $x_{p+1}$. If $x_p$ is one of our trigger IDs, we use this interval to edit the value cached for position $p-1$. Figure~\ref{fig:framework}A shows one head at one selected layer. The update is made immediately before that layer's attention read. The visible prefix through $x_p$ is already fixed.
 
-\paragraph{An offline direction for each cue.}
-We use eleven common questions from the MATH training split and each checkpoint's own reference reasoning on those questions. We started from twelve questions and retained the eleven for which all four checkpoints produced a natural thinking-close token within the limit. None matches a benchmark question under normalized-text comparison. Let $s_i$ denote the first generated thinking position on reference $i$, $T_i$ the position of its first \closetok, and $z_{it}(k)$ the raw logit for token $k$ after position $t$. The twelve candidate IDs $\mathcal R$ encode \emph{Wait, But, Hmm, However, Alternatively, Actually}, each with and without a leading space. Our profiling objective is
+\paragraph{Which events trigger a write?}
+We counted exact cue IDs on 16,960 baseline responses from MATH500 and AIME24, weighting the eight model--task means equally. The six most frequent IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But} and space+\emph{Hmm}, in that order. All six meet our direction-support criterion in every checkpoint: the ID occurs at least twice in each of at least two reference questions. We examined trigger-set widths during development (Section~\ref{sec:ablation}) and fixed this set $\mathcal C$ for the main benchmark. It determines when to write, including if a cue is generated after the thinking-close token.
+
+\paragraph{How the cached value changes.}
+A run uses one direction bank $\Gamma$. At a cue $r=x_p$, let $v=V_{\ell,h,p-1}$ be the stored value at layer $\ell$, KV head $h$, and let $g=\Gamma_{r,\ell,h}$ be the corresponding slice of the direction. Set $u=v/\|v\|_2$ and $\hat g=g/\|g\|_2$. We project the direction onto the tangent plane at $u$ and normalize the result back to the original radius:
+\begin{align}
+ \tau &= \hat g-(u^\top\hat g)u, \label{eq:tangent}\\
+ v' &= \|v\|_2\frac{u+\rho\tau}{\|u+\rho\tau\|_2},\qquad \rho=1. \label{eq:update}
+\end{align}
+The cache write replaces $v$ by $v'$ and preserves its key. Degenerate heads retain $v$. In exact arithmetic $\|v'\|_2=\|v\|_2$ and the rotation angle is $\arctan(\rho\|\tau\|_2)$, at most $45^\circ$ here. Thus even at fixed strength the actual rotation depends on the head value and the direction. Each later cue triggers a new lookup. All other tokens use ordinary decoding.
+
+\paragraph{A reference objective for learning the direction.}
+We start with twelve MATH training questions and retain the eleven for which each checkpoint's own reference trace reaches a natural thinking close within the limit. None matches an evaluation question under normalized-text comparison. Let $s_i$ be the first generated thinking position for question $i$, $T_i$ the position of its first \closetok, and $z_{it}(k)$ the logit of $k$ after input position $t$. To obtain a gradient we contrast the thinking-close ID $c$ with the strongest of the twelve candidate cue IDs $\mathcal R$:
 \begin{equation}
- J_i = \frac{1}{T_i-s_i}\sum_{t=s_i}^{T_i-1}
- \left[z_{it}(c)-\max_{r\in\mathcal R} z_{it}(r)\right],
+ J_i=\frac{1}{T_i-s_i}\sum_{t=s_i}^{T_i-1}
+ \left[z_{it}(c)-\max_{r\in\mathcal R}z_{it}(r)\right].
  \label{eq:objective}
 \end{equation}
-where $c$ is the checkpoint's thinking-close ID. The last summand predicts the close boundary. The average covers the whole reference thinking span, including positions before an individual cue. We use the margin to construct a direction; our empirical readout in Section~\ref{sec:prelim} instead measures the total sampling probability of all twelve cues.
+The final row predicts the close boundary. This margin is an offline objective on a fixed trace. Section~\ref{sec:prelim} measures a different quantity, the sum of twelve probabilities after sampling filters. At deployment the six trigger IDs only select the time and direction of a cache edit.
 
-At each selected layer $\ell$, let $v_{i,j,\ell}$ denote the concatenated KV-head values immediately after the value projection at input position $j$. We detach the selected layers' value outputs as independent differentiable leaves; model weights remain frozen. For cue $r$, let $P_{ir}$ be its occurrence positions in the reference and $I_r$ the questions containing it. We compute
-\begin{align}
- g_{i,j,\ell}&=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell},\nonumber\\
- \bar g_{i,r,\ell}&=\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}}g_{i,j,\ell},
- \label{eq:occurrence}\\
- G_{r,\ell}&=\operatorname{unit}\!\left(\sum_{i\in I_r}\bar g_{i,r,\ell}\right).
- \label{eq:bank}
-\end{align}
-Here $\operatorname{unit}(x)=x/\|x\|_2$ for nonzero $x$. Averaging occurrences first prevents a question with many repeated cues from dominating the bank simply by contributing more instances. Causality gives zero contribution to $g_{i,j,\ell}$ from prediction rows before $j$, while Eq.~\ref{eq:objective} retains the full-trace denominator. This gives the cue-site bank G. Its use at the preceding cache address tests whether a direction transfers across adjacent positions.
-
-\paragraph{Profiling the cache entry that will be edited.}
-For the alternative bank D, process the prefix through $j-1$ and hold its cache fixed. Once the cue $x_j$ is known, add a displacement $\delta$ to the cached value at $(\ell,j-1)$ and teacher-force the cue and remaining suffix. Write $J_i^{(j,\ell)}(\delta)$ for Eq.~\ref{eq:objective} on this trace. The occurrence direction is
+\paragraph{Two ways to estimate the same lookup entry.}
+For a cue at reference position $j$, the cache-matched estimator D reproduces the moment of the online write. We process the prefix through $j-1$, add a displacement $\delta$ to the concatenated cached values at $(\ell,j-1)$, and teacher-force the cue and the remaining suffix. All other prefix states stay fixed. Denote the resulting objective by $J_i^{(j,\ell)}(\delta)$. The occurrence direction is
 \begin{equation}
- d_{i,j,\ell}=\left.\nabla_{\delta}J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
+ d_{i,j,\ell}=\left.\nabla_\delta J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
  \label{eq:matched-direction}
 \end{equation}
-The prediction that produced $x_j$ is already fixed. Only attention reads from $t=j$ onward contribute, and gradients propagate through subsequent layers. We replace $g_{i,j,\ell}$ by $d_{i,j,\ell}$ in the same occurrence and question averages. Appendix~\ref{app:matched-profile} derives the estimator and checks it against direct differentiation of a cached prefix.
+In Figure~\ref{fig:framework}B, the read at $j-1$ has already taken place. The query at $j$ and later queries can read the displaced entry; their effects propagate through subsequent layers. Appendix~\ref{app:matched-profile} derives this gradient and checks it against direct differentiation through the prefix cache.
 
-\paragraph{Which cues trigger an edit?}
-A direction needs repeated evidence: we require two occurrences of the exact ID in each of at least two reference questions. Separately, we counted cue frequency in 16,960 baseline responses on MATH500 and AIME24, giving equal weight to the eight checkpoint--task combinations. The top six IDs encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But}, and space+\emph{Hmm}, in descending order. All six have supported directions at all four checkpoints. We compared vocabulary widths during development (Section~\ref{sec:ablation}) and then fixed this common set across tasks and models. The broader twelve-token set remains in Eq.~\ref{eq:objective}.
+The transfer estimator G uses the same trace and margin. Its differentiated variable is the projected value at the cue itself, $v_{i,j,\ell}$, with the value outputs at the selected layers detached as independent leaves:
+\begin{equation}
+ g_{i,j,\ell}=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell}.
+ \label{eq:occurrence}
+\end{equation}
+For both estimators the first prediction row with a nonzero contribution can be $j$, and the denominator in Eq.~\ref{eq:objective} remains the length of the full thinking span. The comparison changes the differentiated value and the gradient paths through later layers.
 
-\paragraph{An update at one cache address.}
-For a supported event $x_p=r$, select entry $(r,\ell)$ from the chosen bank, G or D, and split it by KV head. For one head with nonzero value $v=V_{\ell,h,p-1}$ and direction slice $g$, let $u=v/\|v\|_2$ and $d=g/\|g\|_2$. We write
-\begin{align}
- t &= d-(u^\top d)u, \label{eq:tangent}\\
- V'_{\ell,h,p-1}&=\|v\|_2\,\frac{u+\rho t}{\|u+\rho t\|_2},
- \qquad \rho=1. \label{eq:update}
-\end{align}
-The projection changes direction while preserving the original norm in exact arithmetic. We update only this value entry at each selected layer; its key and the emitted token IDs are retained. Each subsequent cue is a new event. The deployed token-ID trigger remains active through the generated response, including after a thinking-close token. Profiling is restricted to pre-close reference positions. Layer ranges and scheduling details appear in Appendix~\ref{app:implementation}.
+Let $b_{i,j,\ell}$ be the occurrence direction for the chosen estimator. For each ID $r$, average its occurrences $P_{ir}$ within a question, then give each question $i\in I_r$ containing that ID equal weight:
+\begin{equation}
+ \Gamma_{r,\ell}=\operatorname{unit}\!\left(
+  \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}} b_{i,j,\ell}
+  \right).
+ \label{eq:bank}
+\end{equation}
+Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. Repeated cues in one long trace therefore cannot dominate the bank simply by their count. Figure~\ref{fig:framework}C shows two resulting normalized directions. Each is built from local derivatives on unedited traces. Natural generation tests what happens when their aggregated directions are used for finite, repeated rotations on new continuations.
 
-Appendix~\ref{app:algorithm} gives pseudocode for both direction estimators and their shared decoding rule (Algorithm~\ref{alg:g}). If a request is preempted, we rebuild its cache by replaying the retained tokens in causal order. Each intervention is counted once in the logical trajectory.
+Algorithm~\ref{alg:g} gives the complete procedure. If a request is preempted, the implementation rebuilds its cache by replaying retained tokens in causal order and counts each logical edit once. Appendix~\ref{app:implementation} lists the selected layers and runtime checks.

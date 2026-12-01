@@ -1,5 +1,5 @@
 \section{Cue-Triggered Decoding}\label{app:algorithm}
-The main method profiles values at the cue. The matched variant profiles reads from its predecessor. Algorithm~\ref{alg:g} takes either bank, the same six trigger IDs $\mathcal C$ and selected layers $\mathcal L$. Here $U(v,g)$ is the head-wise update in Eqs.~\ref{eq:tangent}--\ref{eq:update}, and $F_\ell$ processes the current token at layer $\ell$ and appends its key and value to the cache.
+G estimates a direction at the cue. D differentiates reads of the preceding cache entry after cue selection. Algorithm~\ref{alg:g} takes either bank, the same six trigger IDs $\mathcal C$ and selected layers $\mathcal L$. Here $U(v,g)$ is the head-wise update in Eqs.~\ref{eq:tangent}--\ref{eq:update}, and $F_\ell$ processes the current token at layer $\ell$ and appends its key and value to the cache.
 
 \begin{procedure}[!htb]
 \caption{Cue-triggered predecessor update}

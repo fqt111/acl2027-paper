@@ -1,116 +1,146 @@
-"""The two offline estimators and their shared decode-time cache write (vector PDF)."""
+"""Mechanism diagram. Only panel C encodes measurements; panels A/B encode causal structure."""
 from pathlib import Path
+import json
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+
 from figure_style import set_paper_type
 
 set_paper_type()
 ROOT = Path(__file__).resolve().parents[1]
-W, H = 452, 193
-fig = plt.figure(figsize=(W/72, H/72))
-ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0), aspect='equal')
+EXAMPLE = json.loads((ROOT/'data/figure1_profile_coordinates.json').read_text())
+WIDTH, HEIGHT = 452, 251
+fig = plt.figure(figsize=(WIDTH/72, HEIGHT/72), facecolor='white')
+ax = fig.add_axes([0, 0, 1, 1], xlim=(0, WIDTH), ylim=(HEIGHT, 0), aspect='equal')
 ax.set_axis_off()
-ink, muted, neutral = '#20282c', '#48545a', '#9da7a8'
-teal, mint, gold, ivory = '#006553', '#dcf0e9', '#815011', '#fae7b9'
+INK, SLATE, RULE = '#152d40', '#465c69', '#9dabb4'
+JADE, JADE_TINT = '#006651', '#d6eee6'
+SAFFRON, CUE_FILL = '#845211', '#ffda86'
+PLUM, LILAC = '#664082', '#ece3f5'
+ICE, LIGHT = '#e8eff4', '#f4f7f9'
 
 
-def text(x, y, value, size=11, color=ink, bold=False, ha='center', italic=False):
-    ax.text(x, y, value, fontsize=size, va='center', ha=ha, color=color,
+def label(x, y, s, *, size=10.6, color=INK, align='center', bold=False, italic=False):
+    ax.text(x, y, s, fontsize=size, ha=align, va='center', color=color,
             fontweight='bold' if bold else 'normal', fontstyle='italic' if italic else 'normal')
 
 
-def box(x, y, w, h, face='white', edge=neutral, radius=2.5, lw=.8, ls='-'):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f'round,pad=0,rounding_size={radius}',
-                                facecolor=face, edgecolor=edge, linewidth=lw, linestyle=ls))
+def rect(x, y, w, h, fill, stroke='none', lw=.75, corner=0):
+    if corner:
+        shape = FancyBboxPatch((x,y), w,h, boxstyle=f'round,pad=0,rounding_size={corner}',
+                               facecolor=fill,edgecolor=stroke,linewidth=lw)
+    else:
+        shape = Rectangle((x,y),w,h,facecolor=fill,edgecolor=stroke,linewidth=lw)
+    ax.add_patch(shape)
 
 
-def path(points, color=muted, lw=1.15, ls='-'):
-    ax.plot(*zip(*points), color=color, lw=lw, ls=ls, solid_capstyle='round')
+def line(points, color=RULE, width=1.05, dashed=False):
+    x,y=zip(*points)
+    ax.plot(x, y, lw=width, color=color, ls=(0,(3,2)) if dashed else '-',
+            solid_joinstyle='round', solid_capstyle='round')
 
 
-def arrow(start, end, color=muted, lw=1.2, curve=0, ls='-'):
-    ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>', shrinkA=0, shrinkB=0,
-                                mutation_scale=8, lw=lw, color=color, linestyle=ls,
-                                connectionstyle=f'arc3,rad={curve}'))
+def arrow(points, color=INK, width=1.25, dashed=False):
+    if len(points)>2:
+        line(points[:-1],color,width,dashed)
+    ax.add_patch(FancyArrowPatch(points[-2],points[-1],arrowstyle='-|>',mutation_scale=8.5,
+                                 lw=width,color=color,shrinkA=0,shrinkB=0,
+                                 linestyle=(0,(3,2)) if dashed else '-'))
 
 
-def card(x, y, w, title, color, fill):
-    box(x+4, y-4, w, 29, '#edf0ef', neutral)
-    box(x+2, y-2, w, 29, '#f6f7f6', neutral)
-    box(x, y, w, 29, fill, color, lw=1.05)
-    text(x+w/2, y+8, title, 11, color, bold=True)
-    # A miniature bundle of cue-specific directions (schematic).
-    for dx,dy in [(0,0),(12,2),(24,-2)]:
-        arrow((x+w/2-18+dx, y+24),(x+w/2-12+dx, y+18+dy),color,.95)
+def title(x,y,letter,s):
+    rect(x,y-7.9,15.6,15.6,INK,corner=2.2)
+    label(x+7.8,y,letter,size=11.5,color='white',bold=True)
+    label(x+21.5,y,s,align='left',size=12.3,bold=True)
 
 
-def token(x, y, w, value, fill='white', edge=neutral, bold=False, dashed=False):
-    box(x,y,w,22,fill,edge,lw=1.15 if bold else .8,ls=(0,(3,2)) if dashed else '-')
-    text(x+w/2,y+10.9,value,11.5,edge if bold else ink,bold)
+def token(x, y, w, s, fill, edge, color, bold=False):
+    rect(x,y,w,21,fill,edge,.85,3)
+    label(x+w/2,y+10.5,s,size=12,color=color,bold=bold)
 
 
-# The panel order is temporal; position is shown twice, in reference and decode coordinates.
-text(4,10,'A',12.8,teal,True,'left'); text(19,10,'Offline profiling',13,ink,True,'left')
-text(208,10,'B',12.8,teal,True,'left'); text(224,10,'Decoding at a sampled cue',13,ink,True,'left')
-path([(4,22),(188,22)],neutral,.65); path([(208,22),(448,22)],neutral,.65)
-path([(198,26),(198,183)],'#d6dcdb',.7)
-text(4,37,'Frozen reference trace',11,muted,ha='left')
-token(5,51,39,r'$x_{j-1}$',mint,teal,True)
-token(49,51,35,'Wait',ivory,gold,True)
-text(98,61,'…',13)
-token(113,51,61,'</think>')
-text(24,85,r'$\nabla_{\delta_{j-1}} J$',12,teal); text(75,85,r'$\nabla_{V_j} J$',12,gold)
-path([(15,92),(15,101)],teal)
-arrow((15,101),(15,115),teal)
-text(42,104,r'reads $t\geq j$',10.4,teal)
-path([(68,92),(68,99),(138,99)],gold,1.1,(0,(3,2)))
-arrow((138,99),(138,113),gold,ls=(0,(3,2)))
-card(12,121,66,'Bank D',teal,mint)
-card(111,121,66,'Bank G',gold,'#fff6e4')
-text(94,135,'or',10.8,muted,italic=True)
-path([(44,153),(44,168),(140,168),(140,153)],muted,.8)
-arrow((141,168),(222,168),ink)
-text(167,181,r'$g_{\mathrm{Wait},\ell}$',11.2,teal)
+# A single decoding event. The addresses in the top row align with their cache columns.
+title(4,11,'A','After sampling a cue, edit one cached value')
+line([(4,24),(448,24)],'#c5cdd2',.65)
+label(13,44,'Prefix',align='left',italic=True,color=SLATE)
+token(51,34,55,r'$x_{p-2}$',LIGHT,RULE,INK)
+token(109,34,73,r'$x_{p-1}$',LIGHT,RULE,INK)
+arrow([(187,44.5),(250,44.5)],RULE,.85)
+token(253,34,48,'Wait',CUE_FILL,SAFFRON,SAFFRON,True)
+label(307,44,r'$x_p$'+', sampled',align='left',size=10.6)
+token(387,34,59,r'$x_{p+1}$','white',RULE,INK)
+label(377,96,'next draw',size=10.3,color=SLATE,italic=True)
 
-# The arrow out of the attention read leads to the first prediction it can affect.
-text(212,37,'Generated prefix',11,muted,ha='left')
-text(435,37,'next',11,muted,italic=True)
-text(218,62,'…',13)
-token(235,51,43,r'$x_{p-1}$',mint,teal,True)
-arrow((281,62),(299,62))
-token(303,51,43,'Wait',ivory,gold,True)
-text(324.5,85,r'$x_p$',10.7,ink)
-token(417,51,30,'?',dashed=True)
-arrow((324.5,93),(324.5,108),gold)
-box(296,112,98,25,'#edf2f2','#57676b',radius=5,lw=1.05)
-text(345,124.5,'Attention at '+r'$p$',11.2,ink,True)
-path([(394,125),(432,125),(432,86)],ink)
-arrow((432,86),(432,76),ink)
+# Two earlier positions, one layer and one KV head. Only one cell is written.
+rect(47,65,139,55,'#e8eef1',corner=3)
+label(42,79,'K',align='right',size=11,bold=True,color=SLATE)
+label(42,104,'V',align='right',size=11,bold=True,color=JADE)
+for x,w in ((51,55),(110,72)):
+    rect(x,69,w,20,'white','#bfcbd1',.65,1.8)
+rect(51,94,55,22,'white','#bfcbd1',.65,1.8)
+rect(110,94,72,22,JADE_TINT,JADE,1.4,1.8)
+label(78.5,79,r'$k_{p-2}$'); label(146,79,r'$k_{p-1}$')
+label(78.5,105,r'$v_{p-2}$'); label(146,105,r"$v\mapsto\,v'$",size=13,color=JADE)
+line([(78.5,56),(78.5,64)],RULE,.75,True); line([(146,56),(146,64)],RULE,.75,True)
+label(116.5,130,'One head at layer '+r'$\ell$',size=10.3,color=SLATE,italic=True)
+# The sampled ID selects a direction (dashed route); the resulting value is read (solid route).
+arrow([(258,55),(246,65),(195,65),(195,91),(178,96)],SAFFRON,1.0,True)
+label(221,77,'lookup',size=10.4,color=SAFFRON,italic=True)
+label(220,89,'G or D',size=10.3,color=SAFFRON)
+arrow([(277,56),(277,92)],'#304f72',1.15)
+rect(252,95,83,22,'#e0ebf8','#304f72',.95,4)
+label(293.5,106,'Attention at '+r'$p$',size=11.5,color='#304f72',bold=True)
+arrow([(183,106),(250,106)],JADE,1.6)
+label(218,119,'read',size=10.3,color=JADE,italic=True)
+arrow([(336,106),(416.5,106),(416.5,56)],'#304f72',1.25)
 
-# Separate K/V rows and one highlighted predecessor column. The open arc shows
-# a norm-preserving rotation; the up-arrow is a read of the edited value.
-text(216,112,'K',11,muted,True);text(216,141,'V',11,muted,True)
-for i,x in enumerate([226,242,258]):
-    for y in [103,131]:
-        if i==2 and y==131:continue
-        box(x,y,13,18,'#f0f2f2',neutral,1.5,.7)
-        path([(x+3,y+12),(x+7,y+7),(x+10,y+9)],neutral,.65)
-box(257,129,17,22,mint,teal,2,1.2)
-path([(258,76),(265,87),(265,100)],'#809692',.85,(0,(2,2)))
-arrow((260,144),(271,135),teal,1.1)
-text(251,163,'cache',10.5,muted)
-path([(222,168),(284,168),(284,151)],teal)
-arrow((284,151),(273,145),teal)
-path([(274,137),(280,137)],teal,1.65)
-arrow((280,137),(295,125),teal,1.65)
-text(352,155,'Rotate the cached value',10.8,teal)
-# A geometric inset shows the old/new value at the same norm.
-cx,cy=330,180
-ax.add_patch(Arc((cx,cy),29,29,theta1=299,theta2=333,color='#98aaa6',lw=.75))
-arrow((cx,cy),(342.92,173.42),muted,1.1)
-arrow((cx,cy),(337.03,167.32),teal,1.65)
-text(349,175,r'$v$',11,muted);text(340,163,r"$v'$",11,teal)
-text(398,177,r"$\|v'\|=\|v\|$",11.5,ink)
+# B. A structural causal matrix, not measured attention weights.
+rect(2,145,207,104,'#f0f6f4',corner=4)
+title(8,156,'B','Profile D on a fixed trace')
+label(59,176,'Value address',align='left',size=10.1,color=SLATE)
+mx,my,cw,ch=53,195,26.0,14.7
+for col,txt in enumerate((r'$j-1$',r'$j$',r'$j+1$')):
+    label(mx+cw*(col+.5),my-6.5,txt,size=9.7,color=SLATE)
+for row,txt in enumerate((r'$j-1$',r'$j$ (cue)',r'$j+1$')):
+    label(mx-4,my+ch*(row+.5),txt,align='right',size=10.2,color=INK)
+    for col in range(3):
+        valid=col<=row
+        rect(mx+cw*col,my+ch*row,cw-.75,ch-.8,
+             JADE if col==0 and row>0 else '#bbc8cb' if valid else 'white',
+             '#cdd7d6' if not valid else 'none',.45)
+label(8,176,'Query',align='left',size=10.2,color=SLATE)
+line([(mx-1,my+ch-.4),(mx+cw*3,my+ch-.4)],SAFFRON,1.0)
+for y, fill, border, name in [
+        (194,'#bbc8cb','#bbc8cb','other read'),
+        (211,JADE,JADE,r'read of $v+\delta$'),
+        (231,'white','#aebcbb','masked')]:
+    rect(137,y,7.8,7.8,fill,border,.7)
+    label(148,y+4.0,name,align='left',size=10,color=JADE if fill==JADE else SLATE)
+
+# C. Same numerical scale on both banks. Component indices are chosen before inspecting values.
+rect(213,145,237,104,'#f4f2f7',corner=4)
+title(220,156,'C','Wait directions: DS7, layer 17')
+
+for x,txt,color in [(228,'D: predecessor cache',JADE),(352,'G: cue value',PLUM)]:
+    rect(x,170.7,6.9,7.9,JADE if color==JADE else LILAC,color,.8)
+    label(x+10.8,175,txt,size=10.5,color=color,align='left')
+values={k:EXAMPLE['banks'][k]['components'] for k in ('D','G')}
+assert EXAMPLE['token_id']==14190 and all(len(v)==8 for v in values.values())
+x0,x1,zero,scale=246,442,205.5,156
+for q in (-.1,0,.1):
+    y=zero-q*scale
+    line([(x0,y),(x1,y)],'#9aa4b2' if q==0 else '#d6d4dc',.75 if q==0 else .5)
+    label(x0-3,y,('0' if q==0 else '+.1' if q>0 else '−.1'),size=9.8,align='right',color=SLATE)
+for i in range(8):
+    mid=x0+(i+.5)*(x1-x0)/8
+    for offset,k,color in [(-3.9,'D',JADE),(3.9,'G',PLUM)]:
+        value=values[k][i]
+        y=zero-value*scale
+        rect(mid+offset-2.8,min(zero,y),5.6,abs(y-zero),JADE if k=='D' else LILAC,
+             'none' if k=='D' else PLUM,0 if k=='D' else .65)
+    label(mid,232,str(i+1),size=10,color=SLATE)
+label((x0+x1)/2,244,'First 8 of 512 coordinates',size=10.2,color=SLATE)
 fig.savefig(ROOT/'figures/method-framework.pdf',metadata={'CreationDate':None,'ModDate':None})
