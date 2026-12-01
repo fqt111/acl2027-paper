@@ -19,6 +19,7 @@
     ]
   },
   "generation_budget": 32768,
+  "nowait_seal_accepted_sha256": "3249fa8a48be70adf3f9bf5ec29612334cd7def1d631084f060db28a7bb773b9",
   "rows": {
     "ds15.aime24": {
       "B": {
@@ -635,6 +636,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 13833931
+      },
+      "NoWait": {
+        "correct": 973,
+        "n": 1584,
+        "total_tokens": 9397560
+      },
+      "SEAL": {
+        "correct": 1005,
+        "n": 1584,
+        "total_tokens": 11991521
       }
     },
     "qwq32.math500": {
@@ -658,6 +669,16 @@
         "passed": false,
         "reconstructed": true,
         "total_tokens": 16957099
+      },
+      "NoWait": {
+        "correct": 3819,
+        "n": 4000,
+        "total_tokens": 12244204
+      },
+      "SEAL": {
+        "correct": 3854,
+        "n": 4000,
+        "total_tokens": 14623359
       }
     }
   },
@@ -698,6 +719,10 @@
     "qwq32.aime25.NoWait": "c9c1e8fe8445845f0a1debb078214448c61c911e251bcc08a1597874a4b25a4d",
     "qwq32.aime25.SEAL": "0c88862c81d8d745257f778eb77ecd6d0dc9e51a211ff4ef80e193c37b710967",
     "qwq32.amc.NoWait": "e4e4775b57e293905bea71359e7b8028ef0a83a0b6770ee37700ab1dbaccbbac",
-    "qwq32.amc.SEAL": "59f23e1bc8e1f3881acf7848eed9d021191dd4804fc8ab0242862c63eed00931"
+    "qwq32.amc.SEAL": "59f23e1bc8e1f3881acf7848eed9d021191dd4804fc8ab0242862c63eed00931",
+    "qwq32.gpqa.NoWait": "3a7922eed38d8bdbf693c6a7adc3cd549a7678ffd92c1bb90f55b8f1c316f129",
+    "qwq32.gpqa.SEAL": "01fddde28d3afe173bd3b93a7259115cb2498f40316d3947d9cfd98fdae0ef5b",
+    "qwq32.math500.NoWait": "dc90a43a548961b8c60939fe1884ab9f65374cc3d1acb0d2c14d2d1b1e38aa7b",
+    "qwq32.math500.SEAL": "f9c89f60bce262ebf48abd661be877e046fc8f1216f95c14a5936ba12e09217a"
   }
 }
