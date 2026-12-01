@@ -8,7 +8,7 @@ P=Path(__file__).resolve().parents[1]
 plt.rcParams.update({'font.size':8,'font.family':'DejaVu Sans','pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
 fig,axs=plt.subplots(1,3,figsize=(7.05,2.08),gridspec_kw={'width_ratios':[1,1,1.25]})
 panels=[
-('A   Generated tokens','Compression (%)',['Cue','Ord.','LF'],[23.90,18.13,-7.30],[12.86,15.13,1.40],(-12,29)),
+('A   Total output cost','Compression (%)',['Cue','Ord.','LF'],[23.90,18.13,-7.30],[12.86,15.13,1.40],(-12,29)),
 ('B   Final answer','Accuracy change (pp)',['Cue','Ord.','LF'],[-.78,-6.25,-13.28],[1.56,1.56,-2.34],(-16,6)),
 ('C   Fixed continuation','Cue-mass reduction (%)',['Cue','Ord.','LF','Prev. V'],[10.70,6.14,3.27,2.34],[9.53,6.02,5.98,2.76],(0,13))]
 for ax,(title,ylabel,cats,ds,q,ybounds) in zip(axs,panels):

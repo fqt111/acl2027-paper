@@ -12,3 +12,4 @@ Artifact names below refer to the research project. The paper repository contain
 | Layer directions and deployed math | H139_UNIFORM_G_FULL20_AFTER_CONTROL_20261113 / PROFILE_ACCEPTANCE.json; h800_roll32_20261129 / interventions.py; h139_prevalue_cue_457_v1_20261123 / qualified_native_math.py and paged_value.py |
 | Independent repeat protocol and verified counts | H800_AIME25_REPEAT_20261201; reported separately from original 20 rows |
 | Historical NoWait / SEAL incl. incomplete QwQ | H139_UNIFIED_STEERBENCH_4X20_20261125 / STATUS.json; H800_OFFICIAL_ALIGNMENT_20261126 / OLD_FINAL_DRAIN.json |
+| Rolling NoWait and SEAL baseline protocol, source and tokenizer checks | H800_NOWAIT_SEAL_ROLL32_20261201 / PROTOCOL.json, AUTHOR_SEAL.json, BIAS_CONTRACT_139.json and BIAS_CONTRACT_85.json |

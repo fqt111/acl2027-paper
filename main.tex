@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,inconsolata,graphicx,booktabs,amsmath,amssymb}
 \newcommand{\closetok}{\texttt{</think>}}
+\IfFileExists{tables/full-baselines.flag}{\newcommand{\missingbaselines}{}}{\newcommand{\missingbaselines}{Dashes mark pending protocol-matched results.}}
 \title{Steering Reasoning After a Model Signals Reflection}
 \author{Anonymous ACL submission}
 \begin{document}
@@ -20,7 +21,7 @@ When a reasoning model writes \emph{Wait}, it can catch a mistake or spend hundr
 \section{Conclusion}
 A model's choice to reconsider and the amount it writes afterward can be separated in time. Editing one existing cache position after a reflection cue preserves the visible transition and changes subsequent decoding. The results show substantial reductions in generation cost across tasks. Accuracy losses on some competition-math settings make the choice of which branches to shorten a separate, open problem.
 \section*{Limitations}
-The four checkpoints use Qwen-family architectures and share related tokenization conventions. Calibration uses eleven questions and English lexical cues. MATH500 and AIME24 contributed development observations. The small insertion study and fixed-continuation comparisons support a shared behavioral response; they do not identify a full causal pathway from cue probability to answer length. Generation length measures output cost. Offline profiling, cache edits, batching and scheduler recomputation also affect end-to-end latency. A new eight-seed repeat of two AIME25 settings was requested after observing the original results; it is separate from the main table.
+The four checkpoints use Qwen-family architectures and share related tokenization conventions. Calibration uses eleven questions and English lexical cues. MATH500 and AIME24 contributed development observations, and all 64 MATH500 insertion-study questions also appear in the reported benchmark. The small insertion study and fixed-continuation comparisons support a shared behavioral response; they do not identify a full causal pathway from cue probability to answer length. Generation length measures output cost. Offline profiling, cache edits, batching and scheduler recomputation also affect end-to-end latency. A new eight-seed repeat of two AIME25 settings was requested after observing the original results; it is separate from the main table.
 \bibliography{custom}
 \clearpage
 \appendix

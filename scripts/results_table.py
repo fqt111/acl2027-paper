@@ -4,7 +4,7 @@ from pathlib import Path
 P=Path(__file__).resolve().parents[1]
 data=json.loads((P/'data/benchmark.json').read_text())['rows']
 models=[('ds15','R1-Distill 1.5B'),('ds7','R1-Distill 7B'),('q8','Qwen3-8B'),('qwq32','QwQ-32B')]
-tasks=[('aime24','AIME24'),('aime25','AIME25'),('amc','AMC'),('math500','MATH500'),('gpqa','GPQA-D')]
+tasks=[('aime24','AIME24'),('aime25','AIME25'),('amc','AMC23'),('math500','MATH500'),('gpqa','GPQA-D')]
 s=[r'''\begin{tabular}{llrr r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r r@{\,/\,}r}
 \toprule
 &&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{Ours}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
