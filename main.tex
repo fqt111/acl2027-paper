@@ -12,12 +12,12 @@
 \IfFileExists{tables/full-baselines.flag}{\newcommand{\missingbaselines}{}}{\newcommand{\missingbaselines}{Dashes mark pending protocol-matched results.}}
 \newcommand{\reportWidth}{6}
 \InputIfFileExists{tables/selected-config.tex}{}{}
-\title{Steering Reasoning After a Model Signals Reflection}
+\title{Shortening Reasoning by Editing the Cached Values of Tokens Preceding Reflection Cues}
 \author{Anonymous ACL submission}
 \begin{document}
 \maketitle
 \begin{abstract}
-A model that has found an answer can still write \emph{Wait} and open another line of reasoning. Can we shorten what follows while preserving the cue it chose? On matched continuations from 53 problems in two models, five insertions of a confirmation before held reflection cues lowered subsequent cue probability more than five insertions at ordinary tokens or newlines. This observation motivates an edit to what the next attention query reads. Once a cue is sampled, we rotate the cached value of the preceding token in a direction learned from completed reference solutions. Subsequent tokens are sampled normally. Across four checkpoints and five benchmarks, activating four cue IDs saves roughly 2,185 tokens per answer, about 32\% of the generated output, at an accuracy cost of about half a percentage point. On AIME25, Qwen3-8B and QwQ-32B both save roughly a quarter of their tokens but lose more than two points of accuracy.
+A model that has found an answer can still write \emph{Wait} and open another line of reasoning. Can we shorten what follows while preserving the cue it chose? On matched continuations from 53 problems in two models, five insertions of a confirmation before held reflection cues lowered subsequent cue probability more than five insertions at ordinary tokens or newlines. This motivates an intervention at the cue's predecessor. On completed reference solutions we estimate a direction by differentiating subsequent predictions with respect to that token's cached value. During decoding, a sampled cue selects the direction for the preceding entry. The key stays fixed, so each later query determines how much of the edited value enters its attention output. Across four checkpoints and five benchmarks, activating four cue IDs saves roughly 2,185 tokens per answer, about 32\% of the generated output, at an accuracy cost of about half a percentage point. On AIME25, Qwen3-8B and QwQ-32B both save roughly a quarter of their tokens but lose more than two points of accuracy.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/preliminary}

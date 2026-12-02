@@ -8,10 +8,10 @@ Each treatment is paired with unmodified decoding (B) on the same question, seed
 \paragraph{Metrics.}
 For each method we report the accuracy difference $\Delta A$ in percentage points and compression $C=100(1-L_m/L_B)$, where $L_m$ and $L_B$ are total generated tokens on the paired draws. A setting meets the operating target when $C\geq15\%$ and $\Delta A\geq-2$ points. Pooled means give each sampled answer equal weight. Equal-setting means give a 30-question AIME task the same weight as MATH500.
 
-\begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{1.1pt}
+\begin{table*}[!t]
+\centering\fontsize{9.5}{10.6}\selectfont\setlength{\tabcolsep}{2pt}
 \input{tables/benchmark}
-\caption{Eight draws per question. Entries give paired accuracy change (points) and token compression (\%). Bold pairs meet both targets. For the three D4 settings evaluated twice we use the pair with higher D4 accuracy. This changes the paired baseline on Qwen3-8B/AIME25 and QwQ-32B/AMC23. Each comparison uses its own matched draws. ReBalance covers the three checkpoints with published vectors.}
+\caption{Eight draws per question. B gives accuracy $A_B$ (\%) and mean generated tokens $L_B$. Other rows give paired accuracy change $\Delta A$ (points) and compression $C$ (\%). Bold pairs meet both targets. The last columns average available models equally. ReBalance has no released Qwen3-8B vector (n/a), so its mean uses three models. For the three D4 settings evaluated twice, we report the draw with higher D4 accuracy.}
 \label{tab:benchmark}
 \end{table*}
 

@@ -42,20 +42,54 @@
       "continuation": ", not exactly …"
     }
   ],
-  "attention_example": {
-    "description": "Illustrative equal attention shares on one head; two coordinates shown on the same linear scale.",
-    "other_values_mean": [
-      2,
-      4
+  "reference_read": {
+    "delta_norm": 4.662765583722937,
+    "g_sha": "cc389d333bc5938476e1c2bdff3e2f70382b2695b18c15a0ad47f850331db565",
+    "method": "CPU BF16 HF reference through first selected layer, FP64 controlled query/keys and output reduction",
+    "rows": [
+      {
+        "alpha": 0.14360794530314377,
+        "dot_identity_max_error": 8.326672684688674e-17,
+        "mass_older_than_338": 0.6977520742238841,
+        "remaining": 0.8563920546968562,
+        "row": 340,
+        "shift_norm": 0.6696101849086649,
+        "weight_338": 0.13758874927318965,
+        "weight_cue": 0.021051231199782566,
+        "weight_next": 0.0
+      },
+      {
+        "alpha": 0.03565626656797603,
+        "dot_identity_max_error": 7.19910242530375e-17,
+        "mass_older_than_338": 0.4187595454681307,
+        "remaining": 0.964343733432024,
+        "row": 341,
+        "shift_norm": 0.16625681259720942,
+        "weight_338": 0.5103489096513301,
+        "weight_cue": 0.005835721803145877,
+        "weight_next": 0.029399556509417262
+      }
     ],
-    "previous_value": [
-      10,
-      0
-    ],
-    "edited_value": [
-      8,
-      6
-    ],
-    "previous_attention_share": 0.5
+    "selection": {
+      "address": 339,
+      "cue": 340,
+      "layer": 13,
+      "model": "ds7",
+      "ordinal": 0,
+      "query_head": 0,
+      "rows": [
+        340,
+        341
+      ]
+    },
+    "teacher_input_sha": "69be1ae10b62da371ebcdc3c78053261648a31cedfc1e0485d6f7bf6c31466fd",
+    "source": {
+      "experiment": "H800_FREQUENCY_READOUT_20261202",
+      "receipt": "FIGURE_TRACE_MEASURED.json",
+      "receipt_sha256": "3cd6fc999937e71856b21ac680aec7089d0756adeea4539132d853886a447e7d",
+      "protocol": "FIGURE_TRACE_PROTOCOL.json",
+      "protocol_sha256": "c503b826b34354831a1ca3a9e5da1359869979f06e51d7697a477ca66edf80ef"
+    },
+    "selection_rule": "Two controlled reads on the existing original reference, first selected layer and fixed head zero, measured before inspecting weights. No natural generation or score."
   }
 }

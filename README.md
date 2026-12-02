@@ -1,4 +1,4 @@
-# Steering Reasoning After a Model Signals Reflection
+# Shortening Reasoning by Editing the Cached Values of Tokens Preceding Reflection Cues
 
 Anonymous ACL-style research draft. Build with **latexmk -pdf main.tex**. The official ACL style files are kept in the repository. The current manuscript, the experiment decisions and the derived benchmark counts are versioned together.
 
@@ -26,3 +26,5 @@ The trigger-width rule and evaluation membership are documented with the ablatio
 [Three-cell paired eight-draw replication](data/d4-three-cell-replication.json). The main table uses the selected D4 pair for each of the three settings. The archived source retains both draws.
 
 Formal MATH500/AIME24 eight-sample ablations: [verified four-setting totals](data/d4-formal-mechanism.json) and [paired observations](data/d4-formal-mechanism-pairs.json.gz). Run **python3 scripts/import_full_mechanism.py** to regenerate the tables.
+
+[Figure 1 (editable SVG)](figures/method-framework.svg) follows the same predecessor key through two measured attention reads. [The reference prefix and frozen head direction](data/figure1-read-example.json) reproduce the two weights and the controlled head-output changes.

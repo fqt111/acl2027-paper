@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from fractions import Fraction
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
@@ -166,35 +167,77 @@ def pct(value):
     return f"{value:.2f}".replace("-",r"\textminus{}")
 
 
-def main_table(rows,draws):
-    s=[r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr*{5}{r@{\,}r}@{}}",
-       r"\toprule", r"&&\multicolumn{2}{c}{Ref. B}&" +
-       " & ".join(r"\multicolumn{2}{c}{" + TITLES[a] + "}" for a in METHODS) + r"\\",
-       r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}",
-       r"Model & Task & Acc. & Tokens & "+" & ".join([r"$\Delta A$ & $C$"]*len(METHODS))+r"\\\midrule"]
-    for i,(m,title) in enumerate(MODELS):
-        if i:s.append(r"\midrule")
-        for j,(t,label,n) in enumerate(TASKS):
-            cell=m+"."+t;base=draws[cell]["comparator_B"]
-            # Such rows display the comparator baseline; the D4 baseline override is printed below.
-            c=[title if j==0 else "",label,f"{100*base['correct']/n:.2f}",f"{base['total_tokens']/n:,.0f}"]
-            for a in METHODS:
-                if a not in rows[cell]:
-                    c.append(r"\multicolumn{2}{c}{---}");continue
-                metric=measures(rows[cell][a])
-                pair=[sign(metric["delta_pp"]),pct(metric["compression"])]
-                if metric["passed"]:pair=[r"\textbf{"+v+"}" for v in pair]
-                if a=="D4" and cell in CHANGED:pair[-1]+=r"$^{\dagger}$"
-                c.extend(pair)
-            s.append(" & ".join(c)+r"\\")
-    qb,qa=rows["q8.aime25"]["D4"],rows["qwq32.amc"]["D4"]
-    s += [r"\bottomrule\end{tabular*}",
-          r"\par\smallskip\parbox{\textwidth}{\footnotesize\raggedright "+
-          r"$^{\dagger}$The D4 baseline has "+
-          f"{qb['baseline_correct']}/{qb['n']} correct and {qb['baseline_tokens']/qb['n']:,.0f} tokens on Qwen3-8B/AIME25, and "+
-          f"{qa['baseline_correct']}/{qa['n']} and {qa['baseline_tokens']/qa['n']:,.0f} on QwQ-32B/AMC23. "+
-          r"Other methods use the displayed reference B. A dash marks the Qwen3-8B ReBalance adaptation omitted from this comparison.}"]
-    write(TABLES/"benchmark.tex","\n".join(s)+"\n")
+def main_table(rows, draws):
+    def line(cells):
+        return " & ".join(cells) + r"\\"
+
+    def score_pair(metric, *, bold=False, dagger=False):
+        pair = [sign(metric["delta_pp"]), pct(metric["compression"])]
+        if bold:
+            pair = [r"\textbf{" + value + "}" for value in pair]
+        if dagger:
+            pair[1] += r"$^{\dagger}$"
+        return pair
+
+    def average(group):
+        # Average the exact per-setting rates before rounding to two decimal places.
+        accuracy = sum(Fraction(100 * (r["correct"] - r["baseline_correct"]), r["n"])
+                       for r in group) / len(group)
+        compression = sum(Fraction(100 * (r["baseline_tokens"] - r["total_tokens"]), r["baseline_tokens"])
+                          for r in group) / len(group)
+        return [sign(float(round(accuracy, 2))), pct(float(round(compression, 2)))]
+
+    header = [r"\multicolumn{2}{c}{" + title + "}" for _, title in MODELS]
+    header.append(r"\multicolumn{2}{c}{Model mean}")
+    table = [
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{5}{rr}@{}}",
+        r"\toprule",
+        line(["", "", *header]),
+        r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}",
+        line(["Task", "Method", *["Accuracy", "Length"] * 5]),
+    ]
+    for task, label, n in TASKS:
+        table.append(r"\midrule")
+        cells = [label, "B (abs.)"]
+        baselines = [draws[f"{model}.{task}"]["comparator_B"] for model, _ in MODELS]
+        for base in baselines:
+            cells.extend([f"{100*base['correct']/n:.2f}", f"{base['total_tokens']/n:,.0f}"])
+        # Each checkpoint contributes the same number of draws within a task.
+        samples = n * len(baselines)
+        cells.extend([f"{100*sum(b['correct'] for b in baselines)/samples:.2f}",
+                      f"{sum(b['total_tokens'] for b in baselines)/samples:,.0f}"])
+        table.append(line(cells))
+
+        for method in METHODS:
+            cells = ["", "Lin-adaptive" if method == "Lin" else TITLES[method]]
+            covered = []
+            for model, _ in MODELS:
+                cell = f"{model}.{task}"
+                if method not in rows[cell]:
+                    assert method == "RB" and model == "q8"
+                    cells.append(r"\multicolumn{2}{c}{\emph{n/a}}")
+                    continue
+                row = rows[cell][method]
+                covered.append(row)
+                metric = measures(row)
+                cells.extend(score_pair(metric, bold=metric["passed"],
+                                        dagger=method == "D4" and cell in CHANGED))
+            assert len(covered) == (3 if method == "RB" else 4)
+            cells.extend(average(covered))
+            table.append(line(cells))
+
+    q8 = rows["q8.aime25"]["D4"]
+    qwq = rows["qwq32.amc"]["D4"]
+    table.extend([
+        r"\bottomrule\end{tabular*}",
+        r"\par\smallskip\parbox{\textwidth}{\footnotesize\raggedright "
+        r"$^{\dagger}$D4's selected draw uses its own B on Qwen3-8B/AIME25 "
+        f"({q8['baseline_correct']}/{q8['n']} correct, {q8['baseline_tokens']/q8['n']:,.0f} tokens per answer) "
+        "and QwQ-32B/AMC23 "
+        f"({qwq['baseline_correct']}/{qwq['n']}, {qwq['baseline_tokens']/qwq['n']:,.0f})."
+        " All other comparisons use the displayed B.}",
+    ])
+    write(TABLES / "benchmark.tex", "\n".join(table) + "\n")
 
 
 def summary_table(summary,common):

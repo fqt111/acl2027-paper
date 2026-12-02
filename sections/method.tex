@@ -1,6 +1,6 @@
-\section{Editing the Value Before a Sampled Cue}
+\section{Editing the Preceding Token's Cached Value}
 \label{sec:method}
-We learn cue-specific edit directions once per checkpoint, then apply them as cues appear during generation. For the cache-matched estimator D, the same attention operation connects these stages: a reference query's weight on the preceding entry scales its contribution to the profile, and a live query's weight on the edited entry scales the change in its readout.
+D4 profiles and edits the same tensor: a cached value one position before a reflection cue. The cue selects the address and direction. Attention determines the contribution of the edit to each later read.
 
 \paragraph{A reference objective for learning the direction.}
 We start with twelve MATH training questions and retain the eleven for which each checkpoint's own reference trace reaches a natural thinking close within the limit. None matches an evaluation question under normalized-text comparison. Let $s_i$ be the first generated thinking position for question $i$, $T_i$ the position of its first \closetok, and $z_{it}(k)$ the logit of $k$ after input position $t$. To obtain a gradient we contrast the thinking-close ID $c$ with the strongest of the twelve candidate cue IDs $\mathcal R$:
@@ -17,14 +17,7 @@ For a cue at reference position $j$, the cache-matched estimator D reproduces th
  d_{i,j,\ell}=\left.\nabla_\delta J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
  \label{eq:matched-direction}
 \end{equation}
-In Figure~\ref{fig:framework}A, the prediction that produced the highlighted cue has already been made. The query at $j$ and later queries can read the displaced entry; their effects propagate through subsequent layers. A read that puts more attention on that position gives its gradient with respect to the head output more weight in the cache derivative. Appendix~\ref{app:matched-profile} derives this gradient and checks it against direct differentiation through the prefix cache.
-
-\paragraph{Cue-site comparison.} An alternative estimator G uses the same trace and margin. Its differentiated variable is the projected value at the cue itself, $v_{i,j,\ell}$, with the value outputs at the selected layers detached as independent leaves:
-\begin{equation}
- g_{i,j,\ell}=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell}.
- \label{eq:occurrence}
-\end{equation}
-For both estimators the first prediction row with a nonzero contribution can be $j$, and the denominator in Eq.~\ref{eq:objective} remains the length of the full thinking span. The comparison changes the differentiated value and the gradient paths through later layers.
+The cue and later queries can read the perturbed entry. Appendix~\ref{app:matched-profile} derives the gradient, verifies it against direct prefix-cache differentiation, and defines the comparison estimator G, which takes its gradient at the cue token itself.
 
 Let $b_{i,j,\ell}$ be the occurrence direction for the chosen estimator. For each ID $r$, average its occurrences $P_{ir}$ within a question, then give each question $i\in I_r$ containing that ID equal weight:
 \begin{equation}
@@ -33,12 +26,10 @@ Let $b_{i,j,\ell}$ be the occurrence direction for the chosen estimator. For eac
   \right).
  \label{eq:bank}
 \end{equation}
-Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. Repeated cues in one long trace therefore cannot dominate the bank simply by their count. These normalized directions are built from local derivatives on unedited traces. Natural generation tests what happens when their aggregated directions are used for finite, repeated rotations on new continuations.
+Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. Averaging within questions prevents one long trace from dominating the bank by cue count.
 
 \paragraph{Which events trigger a write?}
-A cue seen only once supplies little evidence for a direction that will be reused on other questions. We require the exact ID to occur at least twice in each of at least two reference questions and restrict the candidate set to IDs supported at all four checkpoints. We rank these IDs by baseline frequency on MATH500 and AIME24, giving the eight checkpoint--task means equal weight. In descending order they encode \emph{Wait}, \emph{But}, space+\emph{Wait}, \emph{Alternatively}, space+\emph{But} and space+\emph{Hmm}. A width $k$ retains the first $k$ entries. The IDs and width are shared across checkpoints; the direction attached to an ID is estimated separately at each checkpoint. The cue-site benchmark uses all six. \IfFileExists{tables/selected-config.tex}{For the cache-matched benchmark we fix $k=\reportWidth$ throughout.}{} The trigger remains active through the end of the response, including after the thinking-close token.
-
-At decode position $p$, $x_p$ has already been sampled. If it is a trigger, we edit the cache entry for $p-1$ just before the attention read at each selected layer. The first prediction that can change is the one for $x_{p+1}$.
+An eligible ID must occur at least twice in each of at least two reference questions at every checkpoint. We rank eligible IDs by baseline frequency, giving equal weight to the eight checkpoint--task means on MATH500 and AIME24. D4 keeps the first four: \emph{Wait}, \emph{But}, space+\emph{Wait}, and \emph{Alternatively}. Directions are checkpoint-specific. The ID set and width are shared. The rule applies through the end of the response. At each eligible $x_p$, the predecessor write takes place before the cue's attention read. The first prediction it can change is $x_{p+1}$.
 
 \paragraph{How the cached value changes.}
 A run uses one direction bank $\Gamma$. At a cue $r=x_p$, let $v=V_{\ell,h,p-1}$ be the stored value at layer $\ell$, KV head $h$, and let $g=\Gamma_{r,\ell,h}$ be the corresponding slice of the direction. Set $u=v/\|v\|_2$ and $\hat g=g/\|g\|_2$. We project the direction onto the tangent plane at $u$ and normalize the result back to the original radius:
@@ -48,12 +39,15 @@ A run uses one direction bank $\Gamma$. At a cue $r=x_p$, let $v=V_{\ell,h,p-1}$
 \end{align}
 The cache write replaces $v$ by $v'$ and preserves its key. Degenerate heads retain $v$. In exact arithmetic $\|v'\|_2=\|v\|_2$ and the rotation angle is $\arctan(\rho\|\tau\|_2)$, at most $45^\circ$ here. Thus even at fixed strength the actual rotation depends on the head value and the direction. Each later cue triggers a new lookup. All other tokens use ordinary decoding.
 
-\paragraph{What attention reads after the edit.}
-Fix one query head's query, keys and other values for a single read at $p$. Let $a$ be its attention weight on position $p-1$. In the weighted sum from Eq.~\ref{eq:read}, only the corresponding summand changes, giving
-\begin{equation}
- o'_p-o_p=a\,(v'-v).
+\paragraph{One write, query-dependent reads.}
+At layer $\ell$, query head $u$ uses the key and value of KV head $h(u)$. Let $i=p-1$ be the edited address and $\Delta v_i=v'_i-v_i$. For any causal query row $t\ge p$, hold that row's query, keys and other values fixed. For scaled dot-product attention \citep{vaswani2017attention}, the slot's weight and its contribution to the change in head output are
+\begin{align}
+ a^{u}_{t,i}&=\frac{\exp(q_t^u\!\cdot k_i^{h(u)}/\sqrt{d})}{\sum_{j\le t}\exp(q_t^u\!\cdot k_j^{h(u)}/\sqrt{d})},\nonumber\\
+ \Delta o_t^u&=a^u_{t,i}\,\Delta v_i^{h(u)} .
  \label{eq:direct-read}
-\end{equation}
-Figure~\ref{fig:framework}B shows this effect with equal attention assigned to the edited position and the remaining positions together. This identity is exact for the controlled head read before the output projection. In free generation the changed read can alter downstream states, including which positions subsequent queries attend to.
+\end{align}
+Figure~\ref{fig:framework}C follows one head on a fixed DS7 reference continuation. The same predecessor displacement has norm 4.663. Its direct contribution has norm 0.670 at \emph{Wait} and 0.166 at the following comma, reflecting their different attention weights on the period. These are two reads of one entry on one trace. The equality in Eq.~\ref{eq:direct-read} holds for each controlled read. Once generation diverges, later queries and keys can also change.
+
+A direct residual intervention writes a vector into a layer's current activation \citep{rimsky2024steering}. It can influence future computation through downstream states. The cache edit provides an additional path: a future query can retrieve the displaced value directly from the same address. Both interventions can act at multiple layers. Their distinguishing feature here is the tensor written and how a later token can access the change.
 
 Algorithm~\ref{alg:g} gives the complete procedure. If a request is preempted, the implementation rebuilds its cache by replaying retained tokens in causal order and counts each logical edit once. Appendix~\ref{app:implementation} lists the selected layers and runtime checks.

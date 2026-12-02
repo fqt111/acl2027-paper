@@ -1,30 +1,42 @@
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr*{5}{r@{\,}r}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{5}{rr}@{}}
 \toprule
-&&\multicolumn{2}{c}{Ref. B}&\multicolumn{2}{c}{D4} & \multicolumn{2}{c}{Lin} & \multicolumn{2}{c}{NoWait} & \multicolumn{2}{c}{SEAL} & \multicolumn{2}{c}{ReBalance}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
-Model & Task & Acc. & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\\midrule
-R1-Distill 1.5B & AIME24 & 26.67 & 17,172 & \textbf{+2.92} & \textbf{35.08} & +0.83 & 14.80 & \textminus{}4.58 & 52.59 & \textminus{}2.92 & 19.28 & +0.00 & 14.69\\
- & AIME25 & 23.33 & 15,652 & \textbf{\textminus{}0.83} & \textbf{38.60} & \textminus{}2.08 & 8.17 & \textminus{}2.08 & 52.56 & \textbf{\textminus{}1.67} & \textbf{16.06} & \textbf{\textminus{}1.67} & \textbf{15.99}\\
- & AMC23 & 72.81 & 9,875 & \textbf{+1.56} & \textbf{45.60} & \textminus{}2.19 & 14.35 & \textminus{}8.12 & 55.23 & \textminus{}6.56 & 23.72 & \textbf{+1.25} & \textbf{29.34}\\
- & MATH500 & 84.15 & 5,377 & \textbf{\textminus{}0.07} & \textbf{33.91} & \textminus{}0.60 & 13.42 & \textminus{}4.83 & 47.33 & \textminus{}2.15 & 21.13 & \textbf{+0.53} & \textbf{22.01}\\
- & GPQA-D & 31.06 & 10,157 & \textbf{+1.33} & \textbf{38.19} & +1.01 & 9.79 & \textbf{\textminus{}1.70} & \textbf{60.04} & \textbf{+0.57} & \textbf{20.47} & +1.70 & 9.15\\
+ &  & \multicolumn{2}{c}{R1-Distill 1.5B} & \multicolumn{2}{c}{R1-Distill 7B} & \multicolumn{2}{c}{Qwen3-8B} & \multicolumn{2}{c}{QwQ-32B} & \multicolumn{2}{c}{Model mean}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Task & Method & Accuracy & Length & Accuracy & Length & Accuracy & Length & Accuracy & Length & Accuracy & Length\\
 \midrule
-R1-Distill 7B & AIME24 & 55.00 & 12,842 & \textbf{\textminus{}1.67} & \textbf{24.08} & \textminus{}2.50 & 9.32 & \textminus{}13.33 & 38.87 & \textminus{}5.83 & 14.81 & \textminus{}4.58 & \textminus{}1.02\\
- & AIME25 & 39.17 & 14,414 & \textbf{+0.83} & \textbf{31.86} & \textminus{}4.17 & 4.91 & \textminus{}6.67 & 48.63 & \textbf{\textminus{}1.67} & \textbf{25.11} & +0.83 & 2.69\\
- & AMC23 & 88.12 & 6,510 & \textbf{\textminus{}0.62} & \textbf{28.52} & +2.50 & 14.91 & \textminus{}5.94 & 42.10 & \textbf{\textminus{}0.62} & \textbf{19.88} & +2.19 & 12.22\\
- & MATH500 & 93.42 & 3,966 & \textbf{\textminus{}1.10} & \textbf{23.01} & \textminus{}0.45 & 7.38 & \textminus{}3.73 & 32.04 & \textbf{\textminus{}1.25} & \textbf{22.21} & \textminus{}0.25 & 8.79\\
- & GPQA-D & 47.10 & 8,794 & \textbf{+0.76} & \textbf{35.16} & +0.00 & 10.95 & \textbf{\textminus{}1.45} & \textbf{52.18} & \textbf{+2.34} & \textbf{30.45} & +0.13 & 12.30\\
+AIME24 & B (abs.) & 26.67 & 17,172 & 55.00 & 12,842 & 74.58 & 15,192 & 78.75 & 13,579 & 58.75 & 14,696\\
+ & D4 & \textbf{+2.92} & \textbf{35.08} & \textbf{\textminus{}1.67} & \textbf{24.08} & \textbf{+0.00} & \textbf{27.56} & \textbf{+0.42} & \textbf{28.69} & +0.42 & 28.85\\
+ & Lin-adaptive & +0.83 & 14.80 & \textminus{}2.50 & 9.32 & +2.08 & 5.75 & +2.08 & 5.24 & +0.62 & 8.78\\
+ & NoWait & \textminus{}4.58 & 52.59 & \textminus{}13.33 & 38.87 & \textminus{}4.58 & 19.87 & \textminus{}5.83 & 26.06 & \textminus{}7.08 & 34.35\\
+ & SEAL & \textminus{}2.92 & 19.28 & \textminus{}5.83 & 14.81 & \textminus{}0.42 & 9.27 & +1.25 & 13.70 & \textminus{}1.98 & 14.27\\
+ & ReBalance & +0.00 & 14.69 & \textminus{}4.58 & \textminus{}1.02 & \multicolumn{2}{c}{\emph{n/a}} & \textminus{}1.25 & 5.29 & \textminus{}1.94 & 6.32\\
 \midrule
-Qwen3-8B & AIME24 & 74.58 & 15,192 & \textbf{+0.00} & \textbf{27.56} & +2.08 & 5.75 & \textminus{}4.58 & 19.87 & \textminus{}0.42 & 9.27 & \multicolumn{2}{c}{---}\\
- & AIME25 & 67.92 & 17,795 & \textminus{}6.67 & 25.05$^{\dagger}$ & \textminus{}2.92 & 2.46 & \textminus{}11.67 & 26.75 & \textminus{}1.25 & 8.09 & \multicolumn{2}{c}{---}\\
- & AMC23 & 95.62 & 8,817 & \textbf{\textminus{}0.31} & \textbf{34.71} & \textminus{}0.62 & 1.41 & \textminus{}3.12 & 31.38 & +0.62 & 14.88 & \multicolumn{2}{c}{---}\\
- & MATH500 & 96.12 & 5,468 & \textbf{\textminus{}0.12} & \textbf{33.23} & \textminus{}0.47 & 1.85 & \textbf{\textminus{}1.57} & \textbf{30.83} & \textbf{\textminus{}0.70} & \textbf{17.15} & \multicolumn{2}{c}{---}\\
- & GPQA-D & 60.80 & 9,731 & \textbf{\textminus{}1.96} & \textbf{34.09} & \textminus{}0.95 & 0.69 & \textminus{}2.59 & 22.02 & \textminus{}0.82 & 13.45 & \multicolumn{2}{c}{---}\\
+AIME25 & B (abs.) & 23.33 & 15,652 & 39.17 & 14,414 & 67.92 & 17,795 & 68.75 & 15,594 & 49.79 & 15,864\\
+ & D4 & \textbf{\textminus{}0.83} & \textbf{38.60} & \textbf{+0.83} & \textbf{31.86} & \textminus{}6.67 & 25.05$^{\dagger}$ & \textminus{}3.33 & 24.25 & \textminus{}2.50 & 29.94\\
+ & Lin-adaptive & \textminus{}2.08 & 8.17 & \textminus{}4.17 & 4.91 & \textminus{}2.92 & 2.46 & +0.00 & 1.70 & \textminus{}2.29 & 4.31\\
+ & NoWait & \textminus{}2.08 & 52.56 & \textminus{}6.67 & 48.63 & \textminus{}11.67 & 26.75 & \textminus{}12.08 & 28.25 & \textminus{}8.12 & 39.05\\
+ & SEAL & \textbf{\textminus{}1.67} & \textbf{16.06} & \textbf{\textminus{}1.67} & \textbf{25.11} & \textminus{}1.25 & 8.09 & \textminus{}4.58 & 8.98 & \textminus{}2.29 & 14.56\\
+ & ReBalance & \textbf{\textminus{}1.67} & \textbf{15.99} & +0.83 & 2.69 & \multicolumn{2}{c}{\emph{n/a}} & +0.42 & 3.47 & \textminus{}0.14 & 7.38\\
 \midrule
-QwQ-32B & AIME24 & 78.75 & 13,579 & \textbf{+0.42} & \textbf{28.69} & +2.08 & 5.24 & \textminus{}5.83 & 26.06 & +1.25 & 13.70 & \textminus{}1.25 & 5.29\\
- & AIME25 & 68.75 & 15,594 & \textminus{}3.33 & 24.25 & +0.00 & 1.70 & \textminus{}12.08 & 28.25 & \textminus{}4.58 & 8.98 & +0.42 & 3.47\\
- & AMC23 & 98.44 & 7,626 & \textbf{\textminus{}0.94} & \textbf{27.66}$^{\dagger}$ & \textminus{}1.25 & 2.49 & \textminus{}2.81 & 32.09 & \textminus{}0.94 & 13.99 & \textminus{}1.56 & 4.12\\
- & MATH500 & 97.10 & 4,303 & \textbf{\textminus{}0.85} & \textbf{25.95} & \textminus{}0.78 & 1.48 & \textbf{\textminus{}1.62} & \textbf{28.86} & \textbf{\textminus{}0.75} & \textbf{15.04} & \textminus{}0.23 & 4.17\\
- & GPQA-D & 63.51 & 8,939 & \textbf{\textminus{}1.26} & \textbf{31.84} & +1.20 & 2.30 & \textminus{}2.08 & 33.63 & \textbf{\textminus{}0.06} & \textbf{15.31} & \textminus{}0.69 & 10.42\\
+AMC23 & B (abs.) & 72.81 & 9,875 & 88.12 & 6,510 & 95.62 & 8,817 & 98.44 & 7,626 & 88.75 & 8,207\\
+ & D4 & \textbf{+1.56} & \textbf{45.60} & \textbf{\textminus{}0.62} & \textbf{28.52} & \textbf{\textminus{}0.31} & \textbf{34.71} & \textbf{\textminus{}0.94} & \textbf{27.66}$^{\dagger}$ & \textminus{}0.08 & 34.13\\
+ & Lin-adaptive & \textminus{}2.19 & 14.35 & +2.50 & 14.91 & \textminus{}0.62 & 1.41 & \textminus{}1.25 & 2.49 & \textminus{}0.39 & 8.29\\
+ & NoWait & \textminus{}8.12 & 55.23 & \textminus{}5.94 & 42.10 & \textminus{}3.12 & 31.38 & \textminus{}2.81 & 32.09 & \textminus{}5.00 & 40.20\\
+ & SEAL & \textminus{}6.56 & 23.72 & \textbf{\textminus{}0.62} & \textbf{19.88} & +0.62 & 14.88 & \textminus{}0.94 & 13.99 & \textminus{}1.88 & 18.12\\
+ & ReBalance & \textbf{+1.25} & \textbf{29.34} & +2.19 & 12.22 & \multicolumn{2}{c}{\emph{n/a}} & \textminus{}1.56 & 4.12 & +0.62 & 15.23\\
+\midrule
+MATH500 & B (abs.) & 84.15 & 5,377 & 93.42 & 3,966 & 96.12 & 5,468 & 97.10 & 4,303 & 92.70 & 4,779\\
+ & D4 & \textbf{\textminus{}0.07} & \textbf{33.91} & \textbf{\textminus{}1.10} & \textbf{23.01} & \textbf{\textminus{}0.12} & \textbf{33.23} & \textbf{\textminus{}0.85} & \textbf{25.95} & \textminus{}0.54 & 29.02\\
+ & Lin-adaptive & \textminus{}0.60 & 13.42 & \textminus{}0.45 & 7.38 & \textminus{}0.47 & 1.85 & \textminus{}0.78 & 1.48 & \textminus{}0.58 & 6.03\\
+ & NoWait & \textminus{}4.83 & 47.33 & \textminus{}3.73 & 32.04 & \textbf{\textminus{}1.57} & \textbf{30.83} & \textbf{\textminus{}1.62} & \textbf{28.86} & \textminus{}2.94 & 34.76\\
+ & SEAL & \textminus{}2.15 & 21.13 & \textbf{\textminus{}1.25} & \textbf{22.21} & \textbf{\textminus{}0.70} & \textbf{17.15} & \textbf{\textminus{}0.75} & \textbf{15.04} & \textminus{}1.21 & 18.88\\
+ & ReBalance & \textbf{+0.53} & \textbf{22.01} & \textminus{}0.25 & 8.79 & \multicolumn{2}{c}{\emph{n/a}} & \textminus{}0.23 & 4.17 & +0.02 & 11.66\\
+\midrule
+GPQA-D & B (abs.) & 31.06 & 10,157 & 47.10 & 8,794 & 60.80 & 9,731 & 63.51 & 8,939 & 50.62 & 9,405\\
+ & D4 & \textbf{+1.33} & \textbf{38.19} & \textbf{+0.76} & \textbf{35.16} & \textbf{\textminus{}1.96} & \textbf{34.09} & \textbf{\textminus{}1.26} & \textbf{31.84} & \textminus{}0.28 & 34.82\\
+ & Lin-adaptive & +1.01 & 9.79 & +0.00 & 10.95 & \textminus{}0.95 & 0.69 & +1.20 & 2.30 & +0.32 & 5.93\\
+ & NoWait & \textbf{\textminus{}1.70} & \textbf{60.04} & \textbf{\textminus{}1.45} & \textbf{52.18} & \textminus{}2.59 & 22.02 & \textminus{}2.08 & 33.63 & \textminus{}1.96 & 41.97\\
+ & SEAL & \textbf{+0.57} & \textbf{20.47} & \textbf{+2.34} & \textbf{30.45} & \textminus{}0.82 & 13.45 & \textbf{\textminus{}0.06} & \textbf{15.31} & +0.51 & 19.92\\
+ & ReBalance & +1.70 & 9.15 & +0.13 & 12.30 & \multicolumn{2}{c}{\emph{n/a}} & \textminus{}0.69 & 10.42 & +0.38 & 10.62\\
 \bottomrule\end{tabular*}
-\par\smallskip\parbox{\textwidth}{\footnotesize\raggedright $^{\dagger}$The D4 baseline has 162/240 correct and 17,705 tokens on Qwen3-8B/AIME25, and 317/320 and 7,387 on QwQ-32B/AMC23. Other methods use the displayed reference B. A dash marks the Qwen3-8B ReBalance adaptation omitted from this comparison.}
+\par\smallskip\parbox{\textwidth}{\footnotesize\raggedright $^{\dagger}$D4's selected draw uses its own B on Qwen3-8B/AIME25 (162/240 correct, 17,705 tokens per answer) and QwQ-32B/AMC23 (317/320, 7,387). All other comparisons use the displayed B.}

@@ -57,5 +57,9 @@ For NoWait, a word-boundary rule maps 17 keywords to 145 vocabulary IDs per chec
 The full recipient and direction study retains the physical device identifiers for B and each treatment. Its per-draw source records allow the paired results to be stratified by same-device and other-device execution within a host.
 \IfFileExists{tables/d4-formal-mechanism-outcomes.tex}{\input{tables/d4-formal-mechanism-outcomes}}{}
 
+\paragraph{Direct layer-output control.}
+At an eligible cue, the control reads the actual rotated query, the complete causal key prefix and the predecessor value. At each selected layer it computes the counterfactual BF16 D4 change to that value, expands it to the query heads sharing the KV head, multiplies it by each head's attention weight, and applies the output projection. It adds the resulting vector to the current attention branch output. The control shares D4's trigger IDs, direction bank, rotation and target layers. It incurs extra work to reconstruct attention weights. The outcome comparisons measure generated tokens and accuracy. Separate BF16 rounding of the projection and addition permits small differences at the immediate read.
+
+\IfFileExists{tables/cue-frequency-outcomes.tex}{\input{tables/cue-frequency-outcomes}}{}
 \input{sections/development-pilot}
 \input{sections/algorithm}

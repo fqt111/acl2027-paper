@@ -1,8 +1,8 @@
-\section{Cue-Triggered Decoding}\label{app:algorithm}
-G estimates a direction at the cue. D differentiates reads of the preceding cache entry after cue selection. Algorithm~\ref{alg:g} takes either bank, a fixed set of trigger IDs $\mathcal C$ and selected layers $\mathcal L$. Here $U(v,g)$ is the head-wise update in Eqs.~\ref{eq:tangent}--\ref{eq:update}, and $F_\ell$ processes the current token at layer $\ell$ and appends its key and value to the cache.
+\section{Profiling and Editing the Preceding Token's Value}\label{app:algorithm}
+Algorithm~\ref{alg:g} gives D4. On a reference trace, a cue at $j$ identifies the cached value at $j-1$. During decoding, an emitted cue at $p$ identifies the value at $p-1$. The cue's own attention query can read the edit, so the first prediction that can change is for $x_{p+1}$. Let $\mathcal C$ contain the four active cue IDs and $\mathcal L$ the selected layers. Here $U$ is the per-head rotation in Eqs.~\ref{eq:tangent}--\ref{eq:update}. Each layer $F_\ell$ adds the current token's key and value to its cache and computes attention over positions through $p$.
 
-\begin{procedure}[!htb]
-\caption{Cue-triggered predecessor update}
+\begin{procedure}[!tbp]
+\caption{D4 learns an edit to the predecessor's value on reference traces and applies it when the cue is sampled.}
 \label{alg:g}
 \fontsize{10}{12}\selectfont
 \begin{list}{\arabic{enumi}.}{%
@@ -11,28 +11,25 @@ G estimates a direction at the cue. D differentiates reads of the preceding cach
   \setlength{\topsep}{2pt}\setlength{\itemsep}{1pt}%
   \setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}
 \item[] \textbf{Offline} (once per checkpoint)
-\item For each reference $i$, compute $J_i$ by Eq.~\ref{eq:objective}.
-\item For $p\in P_{ir}$, $r\in\mathcal C$, $\ell\in\mathcal L$, set $b_{i,p,\ell}$ to
-  \begin{itemize}
-    \setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}
-    \item[] cue bank: $g_{i,p,\ell}$ from Eq.~\ref{eq:occurrence};
-    \item[] matched bank: $[d_{i,p,\ell,h}]_h$ from Eq.~\ref{eq:cache-adjoint}.
-  \end{itemize}
+\item For each completed reference $i$, compute the margin $J_i$ in Eq.~\ref{eq:objective}.
+\item For each occurrence $j\in P_{ir}$ of cue $r\in\mathcal C$ and layer $\ell\in\mathcal L$, compute $d_{i,j,\ell}$ at $V_{\ell,j-1}$ by Eq.~\ref{eq:cache-adjoint}, summing query rows from $j$ through $T_i-1$.
 \item For each supported $(r,\ell)$, form the bank entry
   \[ \Gamma_{r,\ell}\gets\operatorname{unit}\!\left(
-      \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{p\in P_{ir}}b_{i,p,\ell}
+      \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}}d_{i,j,\ell}
     \right). \]
 \item[] \textbf{Online} (once per request)
-\item $(K,V,z)\gets\textsc{Prefill}(x_{0:p-1})$.
+\item Set $p$ to the prompt length. $(K,V,z)\gets\textsc{Prefill}(x_{0:p-1})$.
 \item \textbf{repeat}
-\item \quad $x_p\gets\textsc{Sample}(z)$; emit $x_p$.
-\item \quad \textbf{if} EOS or output budget reached: \textbf{return}.
+\item \quad Sample $x_p$ from $z$ and emit it.
+\item \quad \textbf{if} $x_p$ is EOS or the output budget is reached, \textbf{return}.
 \item \quad $a\gets\textsc{Embed}(x_p)$.
-\item \quad \textbf{for} each layer $\ell$ in order:
-\item \qquad \textbf{if} $x_p\in\mathcal C$ and $\ell\in\mathcal L$:
+\item \quad \textbf{for} each layer $\ell$ in order
+\item \qquad \textbf{if} $x_p\in\mathcal C$ and $\ell\in\mathcal L$
 \item \qquad\quad \textbf{for} each KV head $h$, write
   \[ V_{\ell,h,p-1}\gets U(V_{\ell,h,p-1},\Gamma_{x_p,\ell,h}). \]
 \item \qquad $(a,K_\ell,V_\ell)\gets F_\ell(a,K_\ell,V_\ell;p)$.
-\item \quad $z\gets\textsc{Readout}(a)$; $p\gets p+1$.
+\item \quad Set $z\gets\textsc{Readout}(a)$ and $p\gets p+1$.
 \end{list}
 \end{procedure}
+
+For the cue-site comparison G, the offline average uses the gradient $g_{i,j,\ell}$ at the cue in Eq.~\ref{eq:occurrence}. Given the same active cue IDs, both estimators use the online write in Algorithm~\ref{alg:g}.

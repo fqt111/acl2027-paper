@@ -1,144 +1,187 @@
-"""Figure 1. Real reference fragments and a controlled, illustrative attention mixture."""
+"""Render the editable artwork for Figure 1 at the manuscript's print size."""
 import json
 from pathlib import Path
 
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
+from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 
 from figure_style import set_paper_type
 
-ROOT=Path(__file__).resolve().parents[1]
-DATA=json.loads((ROOT/'data/figure1_overview.json').read_bytes())
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "data/figure1_overview.json").read_text())
 set_paper_type()
-W,H=452,248
-fig=plt.figure(figsize=(W/72,H/72),facecolor='white')
-ax=fig.add_axes([0,0,1,1],xlim=(0,W),ylim=(H,0),aspect='equal')
-ax.set_axis_off()
-ink, slate, rule='#182e3c','#435763','#9cabb2'
-jade, mint='#006954','#d9eee6'
-ochre, honey='#794a08','#ffe1a3'
-blue, pale='#345879','#e8eff5'
-coral='#b24a3c'
+plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "cue-cache-figure-1"})
+
+WIDTH, HEIGHT = 468, 267
+fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72), facecolor="white")
+ax = fig.add_axes([0, 0, 1, 1], xlim=(0, WIDTH), ylim=(HEIGHT, 0), aspect="equal")
+ax.axis("off")
+INK, MUTED, GRID = "#1f3039", "#4a5c65", "#bbc6ca"
+TEAL, MINT = "#006653", "#d9eee6"
+AMBER, GOLD = "#795013", "#f9e2a6"
+SLATE, FOG = "#556c7c", "#e7edf0"
 
 
-def text(x,y,s,sz=11,color=ink,ha='center',bold=False,italic=False):
-    ax.text(x,y,s,ha=ha,va='center',color=color,fontsize=sz,
-            fontweight='bold' if bold else 'normal',fontstyle='italic' if italic else 'normal')
+def label(x, y, content, size=9.4, color=INK, align="left", bold=False, italic=False):
+    ax.text(x, y, content, va="center", ha=align, fontsize=size, color=color,
+            fontweight="bold" if bold else "normal", fontstyle="italic" if italic else "normal")
 
 
-def block(x,y,w,h,fc,ec='none',lw=.7,r=2.2):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle=f'round,pad=0,rounding_size={r}',
-                                facecolor=fc,edgecolor=ec,linewidth=lw))
+def box(x, y, w, h, face, edge="none", radius=2, lw=0.65):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}",
+                               facecolor=face, edgecolor=edge, linewidth=lw))
 
 
-def path(pts,c=rule,lw=.85,ls='-'):
-    ax.plot(*zip(*pts),c=c,lw=lw,ls=ls,solid_capstyle='round',solid_joinstyle='round')
+def line(points, color=GRID, width=0.65, dashed=False):
+    ax.plot(*zip(*points), color=color, linewidth=width, solid_capstyle="round",
+            solid_joinstyle="round", linestyle=(0, (2, 2)) if dashed else "-")
 
 
-def arrow(pts,c=ink,lw=1.1,ls='-',ms=8):
-    if len(pts)>2:path(pts[:-1],c,lw,ls)
-    ax.add_patch(FancyArrowPatch(pts[-2],pts[-1],arrowstyle='-|>',mutation_scale=ms,
-                                 color=c,lw=lw,ls=ls,shrinkA=0,shrinkB=0))
+def arrow(start, end, color=MUTED, width=0.9, head=7):
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", shrinkA=0, shrinkB=0,
+                                 linewidth=width, color=color, mutation_scale=head))
 
 
-def stage(y,letter,heading):
-    block(4,y-8,15.5,16,ink,r=2)
-    text(11.8,y,letter,11.8,'white',bold=True)
-    text(26,y,heading,13,ink,'left',True)
+def tag(x, y, w, h, content, face, color, size=9.5, bold=True, outline="none"):
+    box(x, y, w, h, face, outline)
+    label(x + w / 2, y + h / 2, content, size, color, "center", bold)
 
 
-def cue(x,y):
-    block(x,y-8,31,16,honey,ochre,.7,2.4)
-    text(x+15.5,y,'Wait',11.1,ochre,bold=True)
+def heading(x, y, letter, title):
+    tag(x, y, 15, 15, letter, INK, "white", 10.4)
+    label(x + 21, y + 7.6, title, 12, bold=True)
 
 
-def edit_tag(x,y):
-    block(x,y,66,19,jade,r=3)
-    text(x+33,y+9.5,'Edit for Wait',10.8,'white',bold=True)
+def reference_panel():
+    heading(3, 3, "A", "Learn a cue direction offline")
+    label(4, 29, "Completed reference solutions", 10, bold=True)
+    for row, fragment in enumerate(DATA["snippets"]):
+        y = 42 + 17 * row
+        label(76, y + 6, fragment["before"], 10, align="right")
+        tag(79, y, 15, 12, fragment["predecessor"], MINT, TEAL, 11, outline=TEAL)
+        tag(98, y, 32, 12, fragment["cue"], GOLD, AMBER)
+        label(132, y + 6, fragment["continuation"], 9.9)
+    # The backward arrow returns from fixed suffix predictions to the cache.
+    line([(180, 73), (180, 80), (86.5, 80)], TEAL, 0.95)
+    arrow((86.5, 80), (86.5, 72), TEAL, 0.95, 6.4)
+    label(3, 91, "Gradient of the </think>–cue margin at the preceding V", 9.1)
+    label(4, 112, "Average by question", 9.4, MUTED)
+    arrow((84, 112), (102, 112), TEAL)
+    tag(106, 103, 106, 18, "Direction for Wait", TEAL, "white", 10.1)
 
 
-stage(11,'A','Offline profile')
-text(448,11,'Learn from completed reference traces',11,slate,'right',italic=True)
-path([(4,24),(448,24)],'#c0cace',.65)
-# The actual fragments are aligned on the cue. Color marks its predecessor's
-# position, not an insertion or deletion of the punctuation in these answers.
-block(5,32,258,58,'#eff4f5',r=4)
-for i,s in enumerate(DATA['snippets']):
-    y=47+25*i
-    text(88 if s['predecessor']=='.' else 86.5,y,s['before'],11.0,ink,'right')
-    text(89.8,y,s['predecessor'],11.6,jade,bold=True)
-    path([(86,y+6.5),(94,y+6.5)],jade,1.65)
-    cue(97,y)
-    text(128.8,y,s['continuation'],10.8,ink,'left')
-    text(255,y,'</think>',10.4,slate,'right')
-# Return credit from the cue and remaining prediction rows to the marked address.
-path([(100,83),(100,87),(208,87),(208,83)],'#80919b',.8)
-arrow([(177,88),(177,97),(90,97),(90,82)],jade,.85,ms=6.7)
-text(134,108,'Trace later predictions back to the preceding value',10.5,jade,italic=True)
-arrow([(266,61),(283,61)],slate)
-text(292,41,'Favor ending the thought',10.6,ink,'left')
-text(292,54,'over another reflection cue.',10.6,ink,'left')
-edit_tag(291,68)
-text(363,77.5,'shared across traces',10.3,slate,'left',italic=True)
-
-stage(130,'B','Online intervention')
-text(448,130,'Keep the sampled Wait and steer the next prediction',11,slate,'right',italic=True)
-path([(4,143),(448,143)],'#c0cace',.65)
-text(7,157,'Generated text',10.5,slate,'left')
-text(32,178,'… 2',11,ink,'right')
-text(34,178,'.',12,jade,bold=True)
-path([(31,184.5),(38,184.5)],jade,1.65)
-cue(42,178)
-path([(34.5,187.5),(34.5,199)],'#8ca49e',.8,(0,(2,2)))
-block(4,202,58,20,mint,jade,.85,2.5)
-text(33,212,'Stored value',10.2,jade)
-edit_tag(74,202.5)
-arrow([(57.5,187),(57.5,193),(106.5,193),(106.5,201)],ochre,.95)
-arrow([(73,212),(63,212)],jade,1.05,ms=6.7)
-text(6,234,'The text stays intact.',10.2,slate,'left',italic=True)
-
-path([(144,151),(144,236)],'#cad4d8',.7)
-text(153,157,'Attention blends the values',11.3,ink,'left',True)
-text(447,157,'Two-feature example',10.1,slate,'right',italic=True)
-# Each glyph has two coordinates. Equal attention shares are represented by using
-# the exact arithmetic mean; unchanged context is displayed twice for comparison.
-example=DATA['attention_example']
-v=np.array(example['previous_value'],dtype=float); vp=np.array(example['edited_value'],dtype=float)
-m=np.array(example['other_values_mean'],dtype=float); a=example['previous_attention_share']
-o=(1-a)*m+a*v; op=(1-a)*m+a*vp
-assert np.allclose(np.linalg.norm(v),np.linalg.norm(vp)) and np.allclose(op-o,a*(vp-v))
-# This value change is attainable under the reported unit-strength tangent update.
-u=v/np.linalg.norm(v);g=np.array([np.sqrt(7)/4,3/4])
-z=u+g-(u@g)*u
-assert np.allclose(np.linalg.norm(v)*z/np.linalg.norm(z),vp)
+def write_panel():
+    heading(234, 3, "B", "Edit after the cue is sampled")
+    label(235, 29, "Generating", 10, bold=True)
+    label(290, 29, "… 2", 10)
+    tag(310, 21.5, 17, 15, ".", MINT, TEAL, 12, outline=TEAL)
+    tag(332, 21.5, 33, 15, "Wait", GOLD, AMBER, 10)
+    arrow((368, 29), (386, 29))
+    label(390, 29, "next token?", 9.6, MUTED, italic=True)
+    line([(318.5, 38), (318.5, 45), (300, 45)], TEAL, 0.8)
+    arrow((300, 45), (300, 52), TEAL, 0.8, 6)
+    line([(348.5, 38), (348.5, 45), (406, 45)], AMBER, 0.8)
+    arrow((406, 45), (406, 53), AMBER, 0.8, 6)
+    box(235, 55, 107, 65, "#f4f7f7", GRID, 3)
+    label(288.5, 64, "Cache at the period", 9.8, INK, "center", True)
+    line([(240, 73), (337, 73)])
+    label(243, 83, "Key", 9.4)
+    label(277, 83, "unchanged", 9.4, MUTED)
+    label(243, 103, "Value", 9.4, TEAL, bold=True)
+    label(277, 103, "rotated V′", 9.4, TEAL, bold=True)
+    tag(347, 55, 115, 16, "Look up direction for Wait", MINT, TEAL, 9.4)
+    arrow((406, 72.5), (406, 80), TEAL, 0.8, 6)
+    # This angle only diagrams the norm-preserving rotation. The measured
+    # head is high-dimensional; its observed displacement is shown in C.
+    origin = (371, 105)
+    radius = 25.5
+    angle = 36
+    ax.add_patch(Arc(origin, 2*radius, 2*radius, theta1=360-angle, theta2=360,
+                     linewidth=0.75, color=SLATE))
+    for degrees, color in [(0, SLATE), (angle, TEAL)]:
+        radians = np.radians(degrees)
+        endpoint = (origin[0] + radius*np.cos(radians), origin[1] - radius*np.sin(radians))
+        arrow(origin, endpoint, color, 1.2)
+    label(398, 106, "V", 9, SLATE, italic=True)
+    label(392, 86, "V′", 9, TEAL, bold=True, italic=True)
+    label(437, 104, "Same norm", 9.5, MUTED, "center")
+    arrow((367, 103), (343.5, 103), TEAL, 0.95)
 
 
-def glyph(x,y,vec,highlight=False):
-    width=44
-    block(x,y-7,width,14,'#e1efe9' if highlight else '#f1f4f6',
-          jade if highlight else '#b6c0c6',.75,2)
-    for i,val in enumerate(vec):
-        if val>0:
-            ax.add_patch(Rectangle((x+3,y-4.5+i*5.2),val*3.8,3.5,fc=(blue,coral)[i],ec='none'))
+def attention_panel():
+    heading(3, 132, "C", "Each query reads its own mixture of cached values")
+    label(465, 140, "Fixed queries and keys from the first trace in A", 8.9, MUTED, "right", italic=True)
+    label(6, 160, "Query", 10.2, bold=True)
+    label(139, 160, "Match to cached keys", 10.2, INK, "center", True)
+    label(281, 160, "Pool cached values", 10.2, INK, "center", True)
+    label(417, 160, "Head read change ‖Δo‖", 9.8, INK, "center", True)
+    label(139, 175, "Weight on the period’s key", 9.3, MUTED, "center")
+    ax.add_patch(Rectangle((225, 172), 7, 7, fc=TEAL, ec="none"))
+    label(235, 175.5, "Edited V′", 9.1, TEAL)
+    ax.add_patch(Rectangle((279, 172), 7, 7, fc=FOG, ec=GRID, lw=0.5))
+    label(289, 175.5, "Other values", 9.1, MUTED)
+    ref = DATA["reference_read"]
+    delta_norm = ref["delta_norm"]
+    label(417, 175, f"‖ΔV‖ = {delta_norm:.3f}", 9.3, MUTED, "center")
+
+    # Use the original reference row order. The bars display attention weights
+    # in the pool; the head read changes by alpha times the value displacement.
+    sel = ref["selection"]
+    trace = DATA["snippets"][0]
+    assert ref["teacher_input_sha"] == trace["teacher_input_sha256"]
+    assert (sel["ordinal"], sel["cue"]) == (trace["reference_ordinal"], trace["cue_position_zero_based"])
+    assert sel["address"] == sel["cue"] - 1
+    assert [r["row"] for r in ref["rows"]] == [sel["cue"], sel["cue"] + 1]
+    for i, (token, row) in enumerate(zip(["Wait", "Next comma"], ref["rows"])):
+        y = 191 + 19*i
+        share = row["alpha"]
+        other = row["remaining"]
+        assert np.isclose(share + other, 1)
+        assert np.isclose(row["shift_norm"], share * delta_norm, rtol=0, atol=1e-10)
+        label(6, y, token, 10.2, italic=(i == 0))
+        arrow((64, y), (79, y))
+        label(139, y, f"{share:.2%}", 11.4, TEAL, "center", True)
+        arrow((193, y), (209, y))
+        start, width = 215, 130
+        ax.add_patch(Rectangle((start, y-5.7), width, 11.4, fc=FOG, ec="none"))
+        ax.add_patch(Rectangle((start, y-5.7), share*width, 11.4, fc=TEAL, ec="none"))
+        label(start + (1+share)*width/2, y, f"{other:.2%} other", 9.1, MUTED, "center")
+        arrow((351, y), (370, y))
+        label(417, y, f"{row['shift_norm']:.3f}", 11.4, TEAL, "center", True)
+
+    # Both routes meet the residual at the pictured step. Neither arrow
+    # asserts anything about downstream consequences of a direct residual edit.
+    line([(4, 222), (464, 222)])
+    label(5, 235, "Cache edit", 9.9, TEAL, bold=True)
+    arrow((56, 235), (73, 235), TEAL)
+    label(78, 235, "attention read", 9.5)
+    arrow((141, 235), (157, 235))
+    label(162, 235, "output projection", 9.5)
+    arrow((239, 235), (258, 235))
+    ax.add_patch(Circle((267, 235), 6.7, ec=MUTED, fc="white", lw=0.8))
+    line([(264, 235), (270, 235)], INK, 0.9)
+    line([(267, 232), (267, 238)], INK, 0.9)
+    arrow((275, 235), (294, 235))
+    label(300, 235, "residual stream at this step", 9.7, bold=True)
+    label(5, 256, "Alternative direct residual write at the cue", 9.7, SLATE, bold=True)
+    line([(185, 256), (267, 256)], SLATE, 0.95, dashed=True)
+    arrow((267, 256), (267, 243), SLATE, 0.9)
 
 
-# Both paths use the same other-value pool. Its two branches are illustrative
-# equal shares, so the shift in the edited column appears at half size on the right.
-text(245,173,'Value before Wait',10.3,slate)
-text(348,173,'Other values',10.3,slate)
-text(424,173,'Readout',10.3,slate)
-for y,label,prev,read,edited in [(187,'No edit',v,o,False),(217,'With edit',vp,op,True)]:
-    text(153,y,label,10.4,jade if edited else slate,'left',bold=edited)
-    glyph(223,y,prev,edited)
-    glyph(399,y,read,edited)
-    path([(269,y),(383,y)],slate,1.0)
-    arrow([(383,y),(397,y)],slate,1.45,ms=7)
-glyph(320,202,m)
-path([(365,202),(373,202)],slate,1.0)
-for y in (187,217):
-    path([(373,202),(383,y)],slate,1.0)
-text(301,237,'Half the attention on this position, half on the rest.',10.2,slate,italic=True)
-fig.savefig(ROOT/'figures/method-framework.pdf',metadata={'CreationDate':None,'ModDate':None})
+reference_panel()
+line([(225.5, 4), (225.5, 119)], width=0.7)
+write_panel()
+line([(3, 126), (464, 126)], width=0.8)
+attention_panel()
+
+out = ROOT / "figures/method-framework"
+fig.savefig(out.with_suffix(".pdf"), metadata={"CreationDate": None, "ModDate": None})
+fig.savefig(out.with_suffix(".svg"), metadata={"Date": None})
+
+# Preserve path separators at line breaks while normalizing generated XML whitespace.
+svg = out.with_suffix(".svg")
+svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")

@@ -16,6 +16,13 @@ We retain the same eleven trajectories per checkpoint, cue IDs, layers, aggregat
 
 
 
+\paragraph{Cue-site comparison.} An alternative estimator G uses the same trace and margin. Its differentiated variable is the projected value at the cue itself, $v_{i,j,\ell}$, with the value outputs at the selected layers detached as independent leaves:
+\begin{equation}
+ g_{i,j,\ell}=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell}.
+ \label{eq:occurrence}
+\end{equation}
+For both estimators the first prediction row with a nonzero contribution can be $j$, and the denominator in Eq.~\ref{eq:objective} remains the length of the full thinking span. The comparison changes the differentiated value and the gradient paths through later layers.
+
 \IfFileExists{tables/width-ablation.tex}{\input{tables/width-ablation}}{}
 \subsection{Trigger width and evaluation membership}\label{app:width}
 We vary the runtime frequency cutoff while keeping the predecessor directions, profile objective, per-head update, seeds and scorer fixed. D2 through D5 use successive prefixes of the common ID ranking. The earlier four-ID cue-site development control required both spellings of \emph{Wait} and \emph{But}; its four IDs differ from the first four in the frequency ranking.
