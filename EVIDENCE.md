@@ -7,6 +7,7 @@ Artifact names below refer to the research project. The paper repository contain
 | Historical benchmark underlying the 18 retained rows | H800_ROLL32_FULLMATRIX_20261130 / TABLE_SOURCE.json and FINAL_ACCEPTANCE.json |
 | Same-host Q8 Lin migration, fully paired | H800_ROLL32_FULLMATRIX_20261130 / IDLE_ALLOCATION_20261201; current Q8 Lin table after replacing AIME25: 4,336 same-device, 2,048 relocated |
 | Natural insertion, matched suffix readout, exact five events | H139_CONFIRM5_AND_PRETOKEN_BRIDGE_20261118 / FINAL_REPORT |
+| Full insertion replication, two checkpoints and two tasks | H800_CONFIRMATION_FULL8_20261202 / PROTOCOL.json, FIXED_PROTOCOL.json and FIXED_BASELINE_{139,85}.json.gz. The 8,480 paired baseline outputs were checked against their raw hashes before determining the fixed-path cohorts. [Replication design](CONFIRMATION_FULL8.md) |
 | Frozen cue IDs, width ablation, baseline frequency | H139_PREVALUE_CUE_457_SWEEP_20261123 / RESULT.json; H139_PREVALUE_CUE_PRUNING_20261123 / CUE_COVERAGE.json |
 | Profile members and exclusion for missing natural close | H139_G_GLOBAL_FULLCLOSE_FULL20_20261112 / ROOT_COMMON11_TRUE_CLOSE_PROFILE_ELIGIBILITY_FROZEN.json |
 | Layer directions and deployed math | H139_UNIFORM_G_FULL20_AFTER_CONTROL_20261113 / PROFILE_ACCEPTANCE.json; h800_roll32_20261129 / interventions.py; h139_prevalue_cue_457_v1_20261123 / qualified_native_math.py and paged_value.py |

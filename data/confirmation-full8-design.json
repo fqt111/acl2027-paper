@@ -1,0 +1,81 @@
+{
+  "models": [
+    "ds7",
+    "q8"
+  ],
+  "tasks": {
+    "aime24": 30,
+    "math500": 500
+  },
+  "seeds": [
+    2026111273101,
+    2026111273102,
+    2026111273103,
+    2026111273104,
+    2026111273105,
+    2026111273106,
+    2026111273107,
+    2026111273108
+  ],
+  "arms": [
+    "B",
+    "C_REF_5",
+    "C_ORD_5",
+    "C_NL_5",
+    "F_REF_5"
+  ],
+  "logical": 42400,
+  "fresh": 33920,
+  "baselines": 8480,
+  "fixed_cohorts": {
+    "ds7.aime24": {
+      "excluded": 25,
+      "fewer than five supported cues": 1,
+      "matched": 215,
+      "no thinking close": 14,
+      "paired checkpoint ineligible": 10,
+      "screened": 240
+    },
+    "ds7.math500": {
+      "excluded": 845,
+      "fewer than five position-matched triples": 136,
+      "fewer than five supported cues": 548,
+      "matched": 3155,
+      "no thinking close": 22,
+      "paired checkpoint ineligible": 139,
+      "screened": 4000
+    },
+    "q8.aime24": {
+      "excluded": 25,
+      "matched": 215,
+      "no thinking close": 11,
+      "paired checkpoint ineligible": 14,
+      "screened": 240
+    },
+    "q8.math500": {
+      "excluded": 845,
+      "fewer than five position-matched triples": 119,
+      "fewer than five supported cues": 104,
+      "matched": 3155,
+      "no thinking close": 27,
+      "paired checkpoint ineligible": 595,
+      "screened": 4000
+    }
+  },
+  "fixed_arms": [
+    "B",
+    "C_REF5",
+    "C_ORD5",
+    "C_NL5",
+    "F_REF5",
+    "G_PREV5"
+  ],
+  "fixed_observations": 40440,
+  "receipts_sha256": {
+    "PROTOCOL.json": "ea44c116fa9b3f2e35e7994939f30e9e65ae9715db879433462249039e8a6f52",
+    "FIXED_PROTOCOL.json": "212448a13b3b95907af3fba5fcb008ff0c3506b736a801a45fffcc9f3c6c4493",
+    "FIXED_ELIGIBILITY.json.gz": "503b2c5540da055d0297cfcd4dbbc887e2e811bc543fcc2106cbb9e1c44e2a52",
+    "CPU_NATIVE_139.json": "04fa6bce7a9b6e06522c8f2b389cf79fcb14a8181cabdb0bc37ff2462e0708c3",
+    "CPU_NATIVE_85.json": "04fa6bce7a9b6e06522c8f2b389cf79fcb14a8181cabdb0bc37ff2462e0708c3"
+  }
+}

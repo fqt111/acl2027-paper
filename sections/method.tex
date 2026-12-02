@@ -19,7 +19,7 @@ For a reference occurrence at $j$, process the prefix through $j-1$. At layer $\
  d_{i,j,\ell}=\left.\nabla_\delta J_i^{(j,\ell)}(\delta)\right|_{\delta=0},
  \label{eq:matched-direction}
 \end{equation}
-where $J_i^{(j,\ell)}$ denotes the margin under this perturbation. Earlier rows have zero derivative. The cue's own query is the first that can read the change. We call this estimator D. The development estimator G differentiates the same margin at the cue's own projected value, with the selected layers' value projections treated as independent leaves. Both can supply directions to the same online predecessor edit. Appendix~\ref{app:matched-profile} derives D, checks it against direct prefix-cache differentiation and gives the gradient for G.
+where $J_i^{(j,\ell)}$ denotes the margin under this perturbation. Equivalently, gradient descent on the loss $-J_i$ takes a first step along $d_{i,j,\ell}$. We evaluate this derivative once per profiled occurrence and keep the model weights frozen. Earlier rows have zero derivative. The cue's own query is the first that can read the change. We call this estimator D. The development estimator G differentiates the same margin at the cue's own projected value, with the selected layers' value projections treated as independent leaves. Both can supply directions to the same online predecessor edit. Appendix~\ref{app:matched-profile} derives D, checks it against direct prefix-cache differentiation and gives the gradient for G.
 
 For each cue ID $r$ and layer $\ell$, let $b_{i,j,\ell}$ denote the occurrence gradient from the chosen estimator. Average over occurrences $P_{ir}$ within each question, then give equal weight to the questions $i\in I_r$ containing $r$:
 \begin{equation}
