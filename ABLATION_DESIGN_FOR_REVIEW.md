@@ -20,9 +20,9 @@
 
 自然输出一旦分叉，后续 cue 与写入次数也会变化。“等角”匹配的是给定状态中一次头级更新的几何大小。它不强制整条轨迹经历同样的干预次数，也不把一次随机 bank 推广为所有可能的随机方向。
 
-### 将正式结果纳入正文
+### 已完成的正式四格
 
-正文入口是 [sections/native-ablation.tex](sections/native-ablation.tex)，版式是 [tables/d4-formal-mechanism-layout.tex](tables/d4-formal-mechanism-layout.tex)。待四格数据齐全并验收后，交付者原子写入 `tables/d4-formal-mechanism-rows.tex`；在此之前不发布正式数值表。四行分别对应 DS7/MATH500、DS7/AIME24、Qwen3-8B/MATH500、Qwen3-8B/AIME24，每行依次为模型、任务、每臂样本数、B 正确数、B 平均 token、D4 的准确率差／压缩、当前位学习方向的准确率差／压缩、前一位随机方向的准确率差／压缩。产生最终叙事时可附 `sections/d4-formal-mechanism-readout.tex`。附录同时为 `tables/d4-formal-mechanism-outcomes.tex` 预留条件入口，记录完整四格的端点。所有正式结果入口均不使用开发 pilot 数值填充。[主文消融与表格入口](sections/native-ablation.tex)
+全部 8,480 个题目–模型–种子组合均收齐四臂，完成生成、首次评分及来源核对。完整四格见[论文正文表](tables/d4-formal-mechanism-rows.tex)与[可重建数据](data/d4-formal-mechanism.json)，正确数、平均 token、触顶和配对翻转列于[附录表](tables/d4-formal-mechanism-outcomes.tex)。本实验使用各自同机、同题同种子的 B；主表的历史采样原件保留。
 
 ## 已完成的开发 pilot：64 道 MATH 训练题、四采样
 

@@ -1,0 +1,24 @@
+\begin{table*}[t]\centering\small
+\begin{tabular}{lllrrrrrr}\toprule
+Model & Task & Condition & Correct & Accuracy (\%) & Mean tokens & Cap & Gain & Loss\\\midrule
+DS7 & MATH500 & Unedited & 3,737/4,000 & 93.42 & 4,038.5 & 22 & 0 & 0\\
+ &  & Previous, learned & 3,690/4,000 & 92.25 & 3,049.1 & 6 & 80 & 127\\
+ &  & Current, learned & 3,702/4,000 & 92.55 & 3,400.4 & 10 & 83 & 118\\
+ &  & Previous, random & 3,711/4,000 & 92.78 & 4,132.0 & 30 & 79 & 105\\
+\midrule
+DS7 & AIME24 & Unedited & 128/240 & 53.33 & 13,409.2 & 16 & 0 & 0\\
+ &  & Previous, learned & 123/240 & 51.25 & 9,623.7 & 2 & 27 & 32\\
+ &  & Current, learned & 126/240 & 52.50 & 10,888.7 & 8 & 28 & 30\\
+ &  & Previous, random & 135/240 & 56.25 & 13,157.8 & 16 & 37 & 30\\
+\midrule
+Qwen3-8B & MATH500 & Unedited & 3,837/4,000 & 95.92 & 5,504.9 & 29 & 0 & 0\\
+ &  & Previous, learned & 3,832/4,000 & 95.80 & 3,674.7 & 2 & 58 & 63\\
+ &  & Current, learned & 3,828/4,000 & 95.70 & 4,168.3 & 9 & 53 & 62\\
+ &  & Previous, random & 3,858/4,000 & 96.45 & 5,611.0 & 17 & 71 & 50\\
+\midrule
+Qwen3-8B & AIME24 & Unedited & 180/240 & 75.00 & 15,063.0 & 12 & 0 & 0\\
+ &  & Previous, learned & 178/240 & 74.17 & 11,006.1 & 2 & 10 & 12\\
+ &  & Current, learned & 182/240 & 75.83 & 12,255.0 & 4 & 14 & 12\\
+ &  & Previous, random & 177/240 & 73.75 & 15,070.7 & 16 & 9 & 12\\
+\bottomrule\end{tabular}
+\caption{Full-task ablation. Gain and loss count correctness flips relative to the paired baseline on the same host. All capped outputs count toward both accuracy and generated length.}\label{tab:formal-mechanism-outcomes}\end{table*}

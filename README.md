@@ -24,3 +24,5 @@ D4, Lin-adaptive, NoWait and SEAL each cover 20 settings. ReBalance covers the 1
 The trigger-width rule and evaluation membership are documented with the ablations. See [the editorial reading guide](READING_GUIDE.md) for the recent ACL main-conference papers and related work used in the revision.
 
 [Three-cell paired eight-draw replication](data/d4-three-cell-replication.json). The main table uses the selected D4 pair for each of the three settings. The archived source retains both draws.
+
+Formal MATH500/AIME24 eight-sample ablations: [verified four-setting totals](data/d4-formal-mechanism.json) and [paired observations](data/d4-formal-mechanism-pairs.json.gz). Run **python3 scripts/import_full_mechanism.py** to regenerate the tables.
