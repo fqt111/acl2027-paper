@@ -65,3 +65,5 @@
 3. **让比较方法拥有自己的适用条件。** SEAL 的采样附表比其贪心主表更接近本文的生成条件。ReBalance 按三个有发布方向的评测检查点报告，并给 D4 在同一范围上的读数。正文比较的是当前工作点的 token 和正确率；端到端延迟以及等压缩预算的比较是不同的问题。[SEAL，附表 10](https://arxiv.org/html/2504.07986) · [ReBalance 作者仓库](https://github.com/yu-lin-li/ReBalance)
 
 [全量插句复验和原始基线的覆盖](CONFIRMATION_FULL8.md) · [prefill 缓存消融待办](ABLATION_DESIGN_FOR_REVIEW.md)
+
+[梯度目标审计与配对实验](OBJECTIVE_ABLATION.md) · [Related Work 的分类与最近邻事实检查](RELATED_WORK_READING.md)

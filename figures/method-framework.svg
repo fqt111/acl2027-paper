@@ -1002,7 +1002,7 @@ z
     <text style="font-weight: 700; font-size: 10.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #493467" x="136.5" y="130.471867" transform="rotate(-0 136.5 130.471867)">Suffix logits</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #493467" x="136.5" y="148.426367" transform="rotate(-0 136.5 148.426367)">close − best cue</text>
+    <text style="font-size: 9.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #493467" x="136.5" y="148.330273" transform="rotate(-0 136.5 148.330273)">close − max(cues)</text>
    </g>
    <g id="text_18">
     <text style="font-style: italic; font-size: 9.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #6a508b" x="96" y="182.177602" transform="rotate(-0 96 182.177602)">gradient</text>

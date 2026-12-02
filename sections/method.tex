@@ -11,7 +11,7 @@ Let $s_i$ be the first generated thinking position, $T_i$ the position of the fi
  \left[z_{it}(c)-\max_{r\in\mathcal R}z_{it}(r)\right].
  \label{eq:objective}
 \end{equation}
-The margin scores a fixed reference trajectory before sampling filters. The cue-mass readout in Section~\ref{sec:prelim} sums probabilities after those filters. Free generation supplies the measures of length and correctness.
+The maximum is taken independently at each prediction row, before sampling filters. This is the smallest of the twelve pairwise margins between the thinking-close token and a cue. Increasing it favors closing against whichever cue is most competitive on that row. A cue such as \emph{Wait} identifies the cache entry where we estimate the gradient; a later row can assign its highest cue logit to \emph{Hmm}. Appendix~\ref{app:competitors} measures how often these identities agree. The cue-mass readout in Section~\ref{sec:prelim} sums probabilities after those filters. Free generation supplies the measures of length and correctness.
 
 \paragraph{Estimating a direction where the write will occur.}
 For a reference occurrence at $j$, process the prefix through $j-1$. At layer $\ell$, add a displacement $\delta$ to the cached value for $j-1$, concatenated across KV heads, while holding the rest of the prefix cache fixed. Teacher-force the cue and the original suffix. The direction in which the margin increases to first order is

@@ -1,0 +1,330 @@
+{
+  "archive_hash": "01e767b271aea080a6f3dc530bf6de1bc7d982f69fb2f4a7cfd80cde5cba59fc",
+  "models": {
+    "ds15": {
+      "widths": {
+        "2": {
+          "events": 415,
+          "event_rows": 2131887,
+          "at_least_different": 599342,
+          "equal": 251960,
+          "same_word_ignoring_leading_space": 705524,
+          "tie_inclusive": 252652,
+          "first_read_equal": 5,
+          "total_logit_gap": 4744901.9608671665
+        },
+        "3": {
+          "events": 433,
+          "event_rows": 2198168,
+          "at_least_different": 665177,
+          "equal": 267763,
+          "same_word_ignoring_leading_space": 731331,
+          "tie_inclusive": 268587,
+          "first_read_equal": 11,
+          "total_logit_gap": 4862744.006109476
+        },
+        "4": {
+          "events": 489,
+          "event_rows": 2508642,
+          "at_least_different": 974116,
+          "equal": 290858,
+          "same_word_ignoring_leading_space": 780692,
+          "tie_inclusive": 291938,
+          "first_read_equal": 19,
+          "total_logit_gap": 5692323.1450817585
+        },
+        "5": {
+          "events": 523,
+          "event_rows": 2658064,
+          "at_least_different": 1122875,
+          "equal": 302912,
+          "same_word_ignoring_leading_space": 797825,
+          "tie_inclusive": 304217,
+          "first_read_equal": 19,
+          "total_logit_gap": 6110208.671204805
+        }
+      },
+      "immediate_prediction": {
+        "n": 608,
+        "match": 531,
+        "tie_inclusive": 538,
+        "tied": 15
+      },
+      "next_future_cue": {
+        "n": 65655,
+        "match": 7534,
+        "same_word": 19726,
+        "no_future": 2353
+      },
+      "example": {
+        "ordinal": 0,
+        "trigger_pos": 323,
+        "row_pos": 323,
+        "trigger": 14190,
+        "best_id": 13824,
+        "best_logit": 14.125,
+        "trigger_logit": 12.375,
+        "close_logit": 5.15625
+      },
+      "D3_trace_counts": [
+        {
+          "ordinal": 0,
+          "events": 3,
+          "event_rows": 2105,
+          "match": 249
+        },
+        {
+          "ordinal": 1,
+          "events": 28,
+          "event_rows": 84582,
+          "match": 11965
+        },
+        {
+          "ordinal": 2,
+          "events": 37,
+          "event_rows": 97182,
+          "match": 12554
+        },
+        {
+          "ordinal": 3,
+          "events": 91,
+          "event_rows": 605798,
+          "match": 68874
+        },
+        {
+          "ordinal": 4,
+          "events": 3,
+          "event_rows": 1936,
+          "match": 92
+        },
+        {
+          "ordinal": 6,
+          "events": 6,
+          "event_rows": 6410,
+          "match": 263
+        },
+        {
+          "ordinal": 7,
+          "events": 105,
+          "event_rows": 715599,
+          "match": 101888
+        },
+        {
+          "ordinal": 8,
+          "events": 125,
+          "event_rows": 641113,
+          "match": 66874
+        },
+        {
+          "ordinal": 9,
+          "events": 11,
+          "event_rows": 13487,
+          "match": 1536
+        },
+        {
+          "ordinal": 10,
+          "events": 3,
+          "event_rows": 1488,
+          "match": 292
+        },
+        {
+          "ordinal": 11,
+          "events": 21,
+          "event_rows": 28468,
+          "match": 3176
+        }
+      ]
+    },
+    "ds7": {
+      "widths": {
+        "2": {
+          "events": 126,
+          "event_rows": 286299,
+          "at_least_different": 86720
+        },
+        "3": {
+          "events": 148,
+          "event_rows": 338917,
+          "at_least_different": 134735
+        },
+        "4": {
+          "events": 175,
+          "event_rows": 401273,
+          "at_least_different": 196997
+        },
+        "5": {
+          "events": 192,
+          "event_rows": 427055,
+          "at_least_different": 221398
+        }
+      },
+      "immediate_prediction": {},
+      "next_future_cue": {},
+      "example": null,
+      "D3_trace_counts": []
+    },
+    "q8": {
+      "widths": {
+        "2": {
+          "events": 143,
+          "event_rows": 646310,
+          "at_least_different": 251969
+        },
+        "3": {
+          "events": 269,
+          "event_rows": 1201868,
+          "at_least_different": 588010
+        },
+        "4": {
+          "events": 368,
+          "event_rows": 1635750,
+          "at_least_different": 896613
+        },
+        "5": {
+          "events": 445,
+          "event_rows": 1964438,
+          "at_least_different": 1217805
+        }
+      },
+      "immediate_prediction": {},
+      "next_future_cue": {},
+      "example": null,
+      "D3_trace_counts": []
+    },
+    "qwq32": {
+      "widths": {
+        "2": {
+          "events": 108,
+          "event_rows": 307309,
+          "at_least_different": 93637,
+          "equal": 39377,
+          "same_word_ignoring_leading_space": 72048,
+          "tie_inclusive": 39412,
+          "first_read_equal": 1,
+          "total_logit_gap": 1177753.6691894531
+        },
+        "3": {
+          "events": 171,
+          "event_rows": 535006,
+          "at_least_different": 265019,
+          "equal": 59629,
+          "same_word_ignoring_leading_space": 130953,
+          "tie_inclusive": 59982,
+          "first_read_equal": 38,
+          "total_logit_gap": 1945887.5088729858
+        },
+        "4": {
+          "events": 249,
+          "event_rows": 749841,
+          "at_least_different": 437725,
+          "equal": 66674,
+          "same_word_ignoring_leading_space": 143616,
+          "tie_inclusive": 67091,
+          "first_read_equal": 45,
+          "total_logit_gap": 3155689.5170764923
+        },
+        "5": {
+          "events": 270,
+          "event_rows": 821201,
+          "at_least_different": 508637,
+          "equal": 75835,
+          "same_word_ignoring_leading_space": 154422,
+          "tie_inclusive": 76310,
+          "first_read_equal": 47,
+          "total_logit_gap": 3396167.530609131
+        }
+      },
+      "immediate_prediction": {
+        "n": 369,
+        "match": 349,
+        "tie_inclusive": 352,
+        "tied": 11
+      },
+      "next_future_cue": {
+        "n": 39448,
+        "match": 4962,
+        "same_word": 10076,
+        "no_future": 2220
+      },
+      "example": {
+        "ordinal": 0,
+        "trigger_pos": 193,
+        "row_pos": 194,
+        "trigger": 13824,
+        "best_id": 88190,
+        "best_logit": 10.5,
+        "trigger_logit": 6.71875,
+        "close_logit": -2.046875
+      },
+      "D3_trace_counts": [
+        {
+          "ordinal": 0,
+          "events": 3,
+          "event_rows": 1891,
+          "match": 152
+        },
+        {
+          "ordinal": 1,
+          "events": 6,
+          "event_rows": 8794,
+          "match": 771
+        },
+        {
+          "ordinal": 2,
+          "events": 50,
+          "event_rows": 216560,
+          "match": 25458
+        },
+        {
+          "ordinal": 3,
+          "events": 8,
+          "event_rows": 11163,
+          "match": 621
+        },
+        {
+          "ordinal": 4,
+          "events": 3,
+          "event_rows": 1419,
+          "match": 71
+        },
+        {
+          "ordinal": 6,
+          "events": 10,
+          "event_rows": 12591,
+          "match": 805
+        },
+        {
+          "ordinal": 7,
+          "events": 34,
+          "event_rows": 156842,
+          "match": 18812
+        },
+        {
+          "ordinal": 8,
+          "events": 14,
+          "event_rows": 31559,
+          "match": 3568
+        },
+        {
+          "ordinal": 9,
+          "events": 12,
+          "event_rows": 13334,
+          "match": 1407
+        },
+        {
+          "ordinal": 10,
+          "events": 5,
+          "event_rows": 3385,
+          "match": 420
+        },
+        {
+          "ordinal": 11,
+          "events": 26,
+          "event_rows": 77468,
+          "match": 7544
+        }
+      ]
+    }
+  },
+  "measure": "Exact native IDs, all 12 in their original torch.max tie order. For event j use each row t>=j through the pre-close row; event-row weighted descriptive counts, not independent trials or gradient weights."
+}

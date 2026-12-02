@@ -126,7 +126,7 @@ for j in range(3):
 text(14,166,"selected layers",9.3,MUTED,italic=True)
 roundbox(97,117,79,44,"#f1ebf7","#c8b7d8",3)
 text(136.5,128,"Suffix logits",10.7,PLUM,"center","bold")
-text(136.5,146,"close − best cue",10.1,PLUM,"center")
+text(136.5,146,"close − max(cues)",9.7,PLUM,"center")
 curve((107,162),(100,178),(78,173),(69,155),VIOLET,1.2,7.5)
 text(96,180,"gradient",9.1,VIOLET,"center",italic=True)
 stroke([(135,99),(135,112)],VIOLET,.8)
