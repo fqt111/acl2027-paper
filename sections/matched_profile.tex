@@ -28,3 +28,9 @@ For both estimators the first prediction row with a nonzero contribution can be 
 We vary the runtime frequency cutoff while keeping the predecessor directions, profile objective, per-head update, seeds and scorer fixed. D2 through D5 use successive prefixes of the common ID ranking. The earlier four-ID cue-site development control required both spellings of \emph{Wait} and \emph{But}; its four IDs differ from the first four in the frequency ranking.
 
 The width comparison uses DS7 on AIME24 and MATH500, and Q8 on AIME25, AMC23 and GPQA-Diamond. They are the five misses in the reported G6 matrix, which uses the replacement eight-seed samples for DS7 and Q8 on AIME25. Each setting has equal weight when choosing one width. We first maximize the number with at least 15\% token savings and at most two points of accuracy loss. Ties favor the smaller mean accuracy shortfall beyond two points, then the greater mean token saving, then the smaller width. Results from three of the five settings were available when we fixed this ranking rule. The five settings cover all five benchmarks. The remaining fifteen checkpoint--task combinations do not enter the ranking. The evaluation protocol reuses the selected width's 6,384 paired samples in the first five settings and adds 19,152 in the other fifteen.
+
+\IfFileExists{tables/width-benchmark-macros.tex}{
+\subsection{Two eight-draw rounds for each width}
+\input{tables/width-matrix}
+\IfFileExists{tables/width-common-draw.tex}{\input{tables/width-common-draw}}{}
+}{}

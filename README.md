@@ -21,7 +21,11 @@ Use the repository root as the project and select **main.tex** as the main docum
 
 D4, Lin-adaptive, NoWait and SEAL each cover 20 settings. ReBalance covers the 15 settings with published directions. Each method is compared with its own paired baseline. Every benchmark setting uses eight samples per question.
 
-The trigger-width rule and evaluation membership are documented with the ablations. See [the editorial reading guide](READING_GUIDE.md) for the recent ACL main-conference papers and related work used in the revision.
+The current main table reports D4, chosen in the earlier five-setting width study. The next experiment evaluates D2–D5 on all twenty settings with two independent sets of eight draws per question. The five arms, including the shared within-round B, require 255,360 logical outputs. Existing records cover 71,824 and the plan calls for 183,536 additional outputs. Each width keeps one complete paired round per setting. The study then selects a single width across all twenty settings. Both original rounds and comparisons using the same seeds across widths will be reported. The full-matrix selection is pending. [Selection rule and budget](DWIDTH_FULL20_TWO_ROUND.md)
+
+After width selection, the benchmark-scale recipient and direction ablations will be checked for coverage at the selected width and completed where needed. The existing four-setting ablation reports D4. [Ablation plan and results](ABLATION_DESIGN_FOR_REVIEW.md)
+
+See [the editorial reading guide](READING_GUIDE.md) for the recent ACL main-conference papers and related work used in the revision.
 
 [Three-cell paired eight-draw replication](data/d4-three-cell-replication.json). The main table uses the selected D4 pair for each of the three settings. The archived source retains both draws.
 

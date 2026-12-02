@@ -3,7 +3,7 @@
 We evaluate R1-Distill-Qwen-1.5B and -7B, Qwen3-8B and QwQ-32B on AIME24 and AIME25 (30 questions each), AMC23 (40), MATH500 (500) and GPQA-Diamond (198) \citep{lightman2024verify,rein2024gpqa}. Each checkpoint receives the same instruction and question in its native chat template. The assistant thinking prefix is prefilled once. We draw eight answers per question at temperature 0.6 and top-$p=0.95$. Each draw can generate up to 32,768 tokens. We score every draw, including capped outputs, and count the entire response through its final answer.
 
 \paragraph{Comparisons.}
-Each treatment is paired with unmodified decoding (B) on the same question, seed, model and sampling protocol. Lin-adaptive steers the residual stream according to estimated reasoning difficulty \citep{lin2025speed}. We use the authors' 7B direction and rebuild the other checkpoint-specific directions from paired MATH training trajectories. NoWait suppresses vocabulary IDs associated with reflection \citep{wang2025nowait}. SEAL steers at thought-chunk boundaries \citep{chen2025seal}. ReBalance adjusts its steering strength using recent confidence measurements \citep{li2026rebalance}. We include its vLLM port on the three evaluated checkpoints with author-released vectors. We select one D4 trigger width on five development settings (Appendix~\ref{app:width}) and report one operating point per method under our common decoder protocol. Appendix~\ref{app:implementation} gives the implementation details.
+Each treatment is paired with unmodified decoding (B) on the same question, seed, model and sampling protocol. Lin-adaptive steers the residual stream according to estimated reasoning difficulty \citep{lin2025speed}. We use the authors' 7B direction and rebuild the other checkpoint-specific directions from paired MATH training trajectories. NoWait suppresses vocabulary IDs associated with reflection \citep{wang2025nowait}. SEAL steers at thought-chunk boundaries \citep{chen2025seal}. ReBalance adjusts its steering strength using recent confidence measurements \citep{li2026rebalance}. We include its vLLM port on the three evaluated checkpoints with author-released vectors. We select one common trigger width (Appendix~\ref{app:width}) and report one operating point per method under our common decoder protocol. Appendix~\ref{app:implementation} gives the implementation details.
 
 \paragraph{Metrics.}
 For each method we report the accuracy difference $\Delta A$ in percentage points and compression $C=100(1-L_m/L_B)$, where $L_m$ and $L_B$ are total generated tokens on the paired draws. A setting meets the operating target when $C\geq15\%$ and $\Delta A\geq-2$ points. Pooled means give each sampled answer equal weight. Equal-setting means give a 30-question AIME task the same weight as MATH500.
@@ -11,22 +11,26 @@ For each method we report the accuracy difference $\Delta A$ in percentage point
 \begin{table*}[!t]
 \centering\fontsize{9.5}{10.6}\selectfont\setlength{\tabcolsep}{2pt}
 \input{tables/benchmark}
-\caption{Eight draws per question. Ref. B gives accuracy (\%) and mean generated tokens. Each method gives its paired accuracy change $\Delta A$ (percentage points) and token compression $C$ (\%). Each model's Mean row weights its five tasks equally. ReBalance has no released direction for Qwen3-8B. Bold task entries meet both targets. The three D4 settings evaluated twice use the draw with higher D4 accuracy.}
+\caption{Eight draws per question. Ref. B gives accuracy (\%) and mean generated tokens. Each method gives its paired accuracy change $\Delta A$ (percentage points) and token compression $C$ (\%). Each model's Mean row weights its five tasks equally. ReBalance has no released direction for Qwen3-8B. Bold task entries meet both targets. \IfFileExists{tables/width-benchmark-macros.tex}{For the selected width, each setting uses the paired eight-draw round with higher treatment accuracy. Comparator methods use their benchmark draw.}{The three D4 settings evaluated twice use the draw with higher D4 accuracy.}}
 \label{tab:benchmark}
 \end{table*}
 
 \input{tables/method-summary}
 
+\IfFileExists{sections/width-global-results.tex}{\input{sections/width-global-results}}{%
 \paragraph{Cost and accuracy.}
 Across 25,536 paired answers, the four-cue predecessor edit (D4) reduces mean response length from 6,884 to 4,699 tokens, saving 2,185 tokens per answer (31.74\%). Accuracy changes by $-0.49$ points. All twenty settings clear the compression target, and eighteen meet the accuracy target as well. Both DeepSeek checkpoints meet both targets on all five tasks. The two accuracy misses occur on AIME25. Qwen3-8B answers 146 of 240 draws correctly against 162 for its paired baseline, despite saving 25.05\% of tokens. QwQ-32B answers 157 against 165 and saves 24.25\%. These cases show where a pooled average understates the cost of shorter continuations.
+}
 
-\input{sections/comparison-readout}
+\IfFileExists{sections/width-global-comparisons.tex}{\input{sections/width-global-comparisons}}{\input{sections/comparison-readout}}
 \section{What Makes the Edit Work?}
 \label{sec:ablation}
 \paragraph{Where should we estimate the direction?}
 Holding all six trigger IDs, the online recipient and the update fixed, we replace directions estimated at the cue (G6) with directions estimated through reads of its predecessor (D6). D6 generates shorter outputs in every model--task setting. Pooled compression rises from 23.17\% to 33.99\%, while accuracy falls relative to G6 in fifteen settings, ties in one, and improves in four. Learning at the address used for deployment gives stronger length control, with a measurable accuracy cost. Restricting which cues can trigger a write gives a second way to set the operating point.
 
 \paragraph{How many cues should trigger a write?}
+\IfFileExists{sections/width-global-selection.tex}{\input{sections/width-global-selection}}{%
 We kept the cache-matched directions fixed and enabled successively longer prefixes of the same cue ranking. Across the five settings used for width selection, D2, D3, D4 and D5 met both targets in two, one, four and three settings, respectively. No candidate met the accuracy target on Qwen3-8B/AIME25. We used one width, four, for all subsequent settings. Appendix~\ref{app:width} gives every candidate result and the selection rule.
+}
 
 \input{sections/native-ablation}

@@ -1,6 +1,6 @@
 \section{Editing the Preceding Token's Cached Value}
 \label{sec:method}
-D4 profiles and edits the same tensor: a cached value one position before a reflection cue. The cue selects the address and direction. Attention determines the contribution of the edit to each later read.
+The cache-matched method profiles and edits the same tensor: a cached value one position before a reflection cue. The cue selects the address and direction. Attention determines the contribution of the edit to each later read.
 
 \paragraph{A reference objective for learning the direction.}
 We start with twelve MATH training questions and retain the eleven for which each checkpoint's own reference trace reaches a natural thinking close within the limit. None matches an evaluation question under normalized-text comparison. Let $s_i$ be the first generated thinking position for question $i$, $T_i$ the position of its first \closetok, and $z_{it}(k)$ the logit of $k$ after input position $t$. To obtain a gradient we contrast the thinking-close ID $c$ with the strongest of the twelve candidate cue IDs $\mathcal R$:
@@ -29,7 +29,7 @@ Let $b_{i,j,\ell}$ be the occurrence direction for the chosen estimator. For eac
 Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. Averaging within questions prevents one long trace from dominating the bank by cue count.
 
 \paragraph{Which events trigger a write?}
-An eligible ID must occur at least twice in each of at least two reference questions at every checkpoint. We rank eligible IDs by baseline frequency, giving equal weight to the eight checkpoint--task means on MATH500 and AIME24. D4 keeps the first four: \emph{Wait}, \emph{But}, space+\emph{Wait}, and \emph{Alternatively}. Directions are checkpoint-specific. The ID set and width are shared. The rule applies through the end of the response. At each eligible $x_p$, the predecessor write takes place before the cue's attention read. The first prediction it can change is $x_{p+1}$.
+An eligible ID must occur at least twice in each of at least two reference questions at every checkpoint. We rank eligible IDs by baseline frequency, giving equal weight to the eight checkpoint--task means on MATH500 and AIME24. \IfFileExists{sections/width-global-method.tex}{\input{sections/width-global-method}}{D4 keeps the first four: \emph{Wait}, \emph{But}, space+\emph{Wait}, and \emph{Alternatively}.} Directions are checkpoint-specific. The ID set and width are shared. The rule applies through the end of the response. At each eligible $x_p$, the predecessor write takes place before the cue's attention read. The first prediction it can change is $x_{p+1}$.
 
 \paragraph{How the cached value changes.}
 A run uses one direction bank $\Gamma$. At a cue $r=x_p$, let $v=V_{\ell,h,p-1}$ be the stored value at layer $\ell$, KV head $h$, and let $g=\Gamma_{r,\ell,h}$ be the corresponding slice of the direction. Set $u=v/\|v\|_2$ and $\hat g=g/\|g\|_2$. We project the direction onto the tangent plane at $u$ and normalize the result back to the original radius:
