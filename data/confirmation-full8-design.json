@@ -72,10 +72,82 @@
   ],
   "fixed_observations": 40440,
   "receipts_sha256": {
-    "PROTOCOL.json": "ea44c116fa9b3f2e35e7994939f30e9e65ae9715db879433462249039e8a6f52",
+    "PROTOCOL.json": "43d5c1dc551291fe884f267f2da5f87307a7860be74110ad371c6ac4d6b33a54",
     "FIXED_PROTOCOL.json": "212448a13b3b95907af3fba5fcb008ff0c3506b736a801a45fffcc9f3c6c4493",
     "FIXED_ELIGIBILITY.json.gz": "503b2c5540da055d0297cfcd4dbbc887e2e811bc543fcc2106cbb9e1c44e2a52",
     "CPU_NATIVE_139.json": "04fa6bce7a9b6e06522c8f2b389cf79fcb14a8181cabdb0bc37ff2462e0708c3",
     "CPU_NATIVE_85.json": "04fa6bce7a9b6e06522c8f2b389cf79fcb14a8181cabdb0bc37ff2462e0708c3"
+  },
+  "fixed_question_coverage": {
+    "ds7.math500": {
+      "total_questions": 500,
+      "eligible_questions": 490,
+      "eligible_draws": 3155,
+      "eligible_seeds_0_to_8": [
+        10,
+        10,
+        21,
+        23,
+        45,
+        32,
+        48,
+        82,
+        229
+      ]
+    },
+    "ds7.aime24": {
+      "total_questions": 30,
+      "eligible_questions": 30,
+      "eligible_draws": 215,
+      "eligible_seeds_0_to_8": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        8,
+        16
+      ]
+    },
+    "q8.math500": {
+      "total_questions": 500,
+      "eligible_questions": 490,
+      "eligible_draws": 3155,
+      "eligible_seeds_0_to_8": [
+        10,
+        10,
+        21,
+        23,
+        45,
+        32,
+        48,
+        82,
+        229
+      ]
+    },
+    "q8.aime24": {
+      "total_questions": 30,
+      "eligible_questions": 30,
+      "eligible_draws": 215,
+      "eligible_seeds_0_to_8": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3,
+        8,
+        16
+      ]
+    }
+  },
+  "preload_engineering_attempt": {
+    "new_generations": 0,
+    "model_loads": 0,
+    "cause": "tokenizer check before tokenizer creation",
+    "resolution": "moved check after initialization; unchanged sampling, prompts, roster and arms"
   }
 }
