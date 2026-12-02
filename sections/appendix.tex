@@ -60,6 +60,8 @@ The full recipient and direction study retains the physical device identifiers f
 \paragraph{Direct layer-output control.}
 At an eligible cue, the control reads the actual rotated query, the complete causal key prefix and the predecessor value. At each selected layer it computes the counterfactual BF16 D4 change to that value, expands it to the query heads sharing the KV head, multiplies it by each head's attention weight, and applies the output projection. It adds the resulting vector to the current attention branch output. The control shares D4's trigger IDs, direction bank, rotation and target layers. It incurs extra work to reconstruct attention weights. The outcome comparisons measure generated tokens and accuracy. Separate BF16 rounding of the projection and addition permits small differences at the immediate read.
 
+We checked the immediate match at the vocabulary output on the eleven accepted reference traces per checkpoint. We fixed the prefix at its first eligible cue and supplied the same eight subsequent tokens in all conditions. Each condition intervened only at that cue. Before the cue, all three BF16 reference passes gave bitwise-identical logits. At the cue, D4 and the direct residual control agreed on the top token in all 22 traces. Their mean total variation distance between unfiltered softmax distributions was 0.005\% on DS7 and 0.060\% on Qwen3-8B. Averaging the next eight rows within each trace gave 2.80\% and 3.95\%. These controlled Hugging Face passes test how the two interventions diverge on a common continuation. The natural-generation comparisons use vLLM.
+
 \IfFileExists{tables/cue-frequency-outcomes.tex}{\input{tables/cue-frequency-outcomes}}{}
 \input{sections/development-pilot}
 \input{sections/algorithm}
