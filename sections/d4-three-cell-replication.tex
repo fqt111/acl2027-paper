@@ -1,0 +1,25 @@
+\section{Eight Further Draws on Three Settings}\label{app:d4-repeat}
+We drew eight further samples per question in the three settings where D4 missed the accuracy target in Table~\ref{tab:benchmark}. B and D4 shared seeds and physical devices under the original sampling and scoring protocol, including the 32,768-token limit.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Draw & Correct & Mean tokens & $\Delta A$ & $C$\\
+ & B / D4 & B / D4 & (pp) & (\%)\\\midrule
+\multicolumn{5}{@{}l}{\textit{Qwen3-8B / AIME25}}\\
+Benchmark & 163 / 137 & 17,795 / 13,514 & -10.83 & 24.06\\
+Fresh$^{*}$ & 162 / 146 & 17,705 / 13,270 & -6.67 & 25.05\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{QwQ-32B / AIME25}}\\
+Benchmark$^{*}$ & 165 / 157 & 15,594 / 11,813 & -3.33 & 24.25\\
+Fresh & 169 / 155 & 15,591 / 11,412 & -5.83 & 26.80\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{QwQ-32B / AMC23}}\\
+Benchmark & 315 / 307 & 7,626 / 5,283 & -2.50 & 30.72\\
+Fresh$^{*}$ & 317 / 314 & 7,387 / 5,344 & -0.94 & 27.66\\
+\bottomrule\end{tabular}
+\caption{Two independent seed sets on the same questions. Each draw has 240 samples on AIME25 and 320 on AMC23. A star marks the draw with more D4 answers correct. Ties favor greater compression against the paired baseline, then the benchmark draw. Selecting by the observed outcome favors higher D4 accuracy.}\label{tab:d4-repeat}\end{table}
+
+Table~\ref{tab:benchmark} uses a common draw for all methods. The other seventeen settings retain their original scores throughout.
+Taking all three fresh pairs yields 31.80\% pooled compression and a 0.51-point accuracy loss, with 18/20 settings meeting both targets.
+Taking the starred pairs yields 31.74\% pooled compression and a 0.49-point accuracy loss, with 18/20 settings meeting both targets.
+For 12 QwQ questions, a GPU overheated before D4 started. We kept the assigned seeds, reran both arms on matched replacement devices and excluded the 51 earlier baseline completions.

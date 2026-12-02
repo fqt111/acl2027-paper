@@ -21,3 +21,5 @@ Use the repository root as the project and select **main.tex** as the main docum
 The NoWait and SEAL columns now cover all 20 settings. The DS7 and Qwen3-8B AIME25 rows use the replacement eight-seed set and its paired baselines. Every row uses eight samples per question.
 
 The trigger-width rule and evaluation membership are documented with the ablations. See [the editorial reading guide](READING_GUIDE.md) for the recent ACL main-conference papers and related work used in the revision.
+
+[Three-cell paired eight-draw replication](data/d4-three-cell-replication.json). Both rounds and the within-cell best-of-two sensitivity are reported in the appendix.

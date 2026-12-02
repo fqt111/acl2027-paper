@@ -31,6 +31,8 @@ After a model samples a reflection cue, the cue stays in the visible prefix whil
 The four checkpoints use Qwen-family architectures and share related tokenization conventions. Calibration uses eleven questions and English lexical cues. MATH500 and AIME24 contributed development observations, and all 64 MATH500 insertion-study questions also appear in the reported benchmark. Cue mass measures the recurrence of specified words. A model could use fewer such words while still checking its answer in other language. Separating a useful correction from a redundant check would require evidence about the reasoning step itself. Generation length measures output cost. Offline profiling, cache edits, batching and scheduler recomputation also affect end-to-end latency. Two AIME25 rows use a replacement set of eight seeds chosen for re-evaluation after we inspected the earlier runs. The comparison retains the same thirty problems.
 \bibliography{custom}
 \appendix
+\setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\textfraction}{0.06}
 \input{sections/appendix}
 \input{sections/matched_profile}
+\input{sections/d4-three-cell-replication}
 \end{document}
