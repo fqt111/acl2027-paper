@@ -9,12 +9,12 @@ The reference problems come from the training split of the MATH dataset \citep{h
 \begin{table}[h]\centering\normalsize
 \begin{tabular}{lrr}\toprule
 Model & Layers& KV heads\\\midrule
-R1-Distill 1.5B &13--21&2\\
-R1-Distill 7B &13--21&4\\
-Qwen3-8B &16--27&8\\
-QwQ-32B &29--48&8\\\bottomrule
+\href{https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B/tree/ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562}{R1-Distill 1.5B} &13--21&2\\
+\href{https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/tree/916b56a44061fd5cd7d6a8fb632557ed4f724f60}{R1-Distill 7B} &13--21&4\\
+\href{https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218}{Qwen3-8B} &16--27&8\\
+\href{https://huggingface.co/Qwen/QwQ-32B/tree/976055f8c83f394f35dbd3ab09a285a984907bd0}{QwQ-32B} &29--48&8\\\bottomrule
 \end{tabular}
-\caption{Zero-based layer indices for the cached-value update. Head dimension is 128 in all four checkpoints.}\label{tab:cache-layers}\end{table}
+\caption{Zero-based layer indices for the cache edit. Each KV head has dimension 128. Model names link to the releases whose weight, configuration and tokenizer files were verified on both evaluation hosts.}\label{tab:cache-layers}\end{table}
 
 \paragraph{Cue vocabulary.}
 In descending frequency, the six IDs are 14190, 3983, 13824, 92014, 1988 and 88190. Per reasoning trace their mean counts were 35.99, 24.50, 14.64, 13.57, 8.91 and 3.02, averaging the eight model--task means equally. Variants with a leading space are distinct IDs. Only five of the 16,960 baseline traces contained all twelve candidates. Occurrence frequency and coverage are therefore different selection criteria.
@@ -55,7 +55,7 @@ Per method and checkpoint, AIME24, AIME25, AMC23, MATH500 and GPQA-Diamond contr
 
 
 \paragraph{Answer extraction.}
-The math grader first locates the final \texttt{\textbackslash boxed\{...\}} in the output and extracts it if its braces close. An incomplete last box scores zero. If no box appears, the grader accepts an unambiguous final-answer line or a standalone final expression such as a number. It compares the extracted answer with the gold answer after string normalization, then uses \texttt{math-verify} if the strings differ. An unparseable answer scores zero. The same rule applies at the length cap and when the thinking span never closes. For GPQA we use an explicit final option when one is identifiable, falling back to the same grader after removal of a terminal EOS.
+The math grader first locates the final \texttt{\textbackslash boxed\{...\}} in the output and extracts it if its braces close. An incomplete last box scores zero. If no box appears, the grader accepts an unambiguous final-answer line or a standalone final expression such as a number. It compares the extracted answer with the gold answer after string normalization, then uses \href{https://github.com/huggingface/Math-Verify}{\texttt{math-verify}} if the strings differ. An unparseable answer scores zero. The same rule applies at the length cap and when the thinking span never closes. For GPQA we use an explicit final option when one is identifiable, falling back to the same grader after removal of a terminal EOS.
 
 \paragraph{Benchmark provenance.}
 AIME24 and AIME25 use 30 competition problems per year. Their question text and gold answers, and those of the AMC23 subset, match the competition-data files distributed with ReBalance.\footnote{\url{https://github.com/yu-lin-li/ReBalance/tree/c7207ee1583e42170ac4f324c12345863b3d40f0/Data}} MATH500 uses the 500-question MATH test subset distributed with process-supervision research \citep{hendrycks2021math,lightman2024verify}. GPQA-Diamond uses the fixed 198 prompts and choice ordering distributed with the thinking-speed benchmark \citep{rein2024gpqa,lin2025speed}.
