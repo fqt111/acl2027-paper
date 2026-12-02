@@ -1,7 +1,7 @@
 \section{Profiling and Editing the Preceding Token's Value}\label{app:algorithm}
 Algorithm~\ref{alg:g} gives the cache-matched update for a fixed set of cue IDs. On a reference trace, a cue at $j$ identifies the cached value at $j-1$. During decoding, an emitted cue at $p$ identifies the value at $p-1$. The cue's own attention query can read the edit, so the first prediction that can change is for $x_{p+1}$. Let $\mathcal S$ be the IDs profiled offline, $\mathcal C\subseteq\mathcal S$ the active IDs at decoding, and $\mathcal L$ the selected layers. Here $U$ is the per-head rotation in Eqs.~\ref{eq:tangent}--\ref{eq:update}. Each layer $F_\ell$ adds the current token's key and value to its cache and computes attention over positions through $p$.
 
-\begin{procedure}[!tbp]
+\begin{procedure}[H]
 \caption{Learning an edit to the predecessor's value on reference traces and applying it at a sampled cue.}
 \label{alg:g}
 \fontsize{10}{12}\selectfont

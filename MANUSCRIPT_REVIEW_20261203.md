@@ -1,6 +1,6 @@
 # ACL 2027 审稿稿排版与论证核验
 
-核验对象为本仓库的匿名审稿版 [main.pdf](main.pdf)，PDF SHA-256 为 `887df9ceed0b6df8ac7b559d74da8491b7439972986efb14cfe87e8207f31db2`。样式文件与官方仓库提交 `d5adc823ff0f80f98c80405ca0ab66c68e684409` 的 `acl.sty`、`acl_natbib.bst` 逐字节一致。[官方模板](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409) · [ACL 2027 主会征稿说明](https://2027.aclweb.org/calls/main/) · [ARR 征稿说明](https://aclrollingreview.org/cfp)
+核验对象为本仓库的匿名审稿版 [main.pdf](main.pdf)，PDF SHA-256 为 `9ff8343afea27c554d1e5c8b8c07a9a67073c660b3200e2eeaa6a06030115bb4`。样式文件与官方仓库提交 `d5adc823ff0f80f98c80405ca0ab66c68e684409` 的 `acl.sty`、`acl_natbib.bst` 逐字节一致。[官方模板](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409) · [ACL 2027 主会征稿说明](https://2027.aclweb.org/calls/main/) · [ARR 征稿说明](https://aclrollingreview.org/cfp)
 
 ## 两处截图
 
@@ -21,8 +21,8 @@
 
 ## 最终实页检查
 
-全文 17 页 A4，Conclusion 最后一行在第 8 页右栏第 549 行，Limitations 随后开始。图 1、2 在第 2、4 页，三张主表在第 6、7、7 页。25 条参考文献均有排印条目；27 个字体对象全部嵌入，001–1084 审稿行号连续。附表 4–13 均有可点击的文字入口，逐一核对的 148 个内部跳转都到达有效目标。算法和对应公式在附录中可直接定位。另用 macOS 原生 Core Graphics 渲染了全部 17 页，以 PDFKit 提取两处截图位置；两种本地阅读引擎中引导句与缓存段的水平坐标相同。
+全文 17 页 A4，Conclusion 最后一行在第 8 页右栏第 549 行，Limitations 随后开始。图 1、2 在第 2、4 页，三张主表在第 6、7、7 页。25 条参考文献均有排印条目；27 个字体对象全部嵌入，001–1083 审稿行号连续。附表 4–13 均有可点击的文字入口，逐一核对的 148 个内部跳转都到达有效目标。附录 B 给出梯度推导和宽度对照。附录 C 的伪代码与引入它的标题、解释同在第 17 页。另用 macOS 原生 Core Graphics 渲染了全部 17 页，以 PDFKit 提取两处截图位置；两种本地阅读引擎中引导句与缓存段的水平坐标相同。
 
-官方 Pubcheck 在本地报告的 1,101 个边距项与 1,084 个审稿行号、17 个页码逐页对应。用同一个工具检查官方审稿样稿，同样会报告其行号和页码。人工检查未发现正文或图表越界。姓名检查会外传 PDF，匿名稿未调用该功能。[官方 Pubcheck](https://github.com/acl-org/aclpubcheck)
+官方 Pubcheck 在本地报告的 1,100 个边距项与 1,083 个审稿行号、17 个页码逐页对应。用同一个工具检查官方审稿样稿，同样会报告其行号和页码。人工检查未发现正文或图表越界。姓名检查会外传 PDF，匿名稿未调用该功能。[官方 Pubcheck](https://github.com/acl-org/aclpubcheck)
 
 提交前由作者核对 OpenReview 元数据及 Responsible NLP Checklist；ARR 要求如实说明写作和代码辅助的实际范围。这次核验针对稿件和可复现的编译结果。[ARR 写作及编码辅助说明](https://aclrollingreview.org/cfp#ai-writingcoding-assistance-policy)
