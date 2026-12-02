@@ -1,0 +1,20 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lllrrrrrr}\toprule
+Model & Task & Condition & Correct / draws & Mean tokens & Events / draw & Cap & Gain & Loss\\\midrule
+DS7 & MATH500 & Preceding V, every cue & 3,690/4,000 & 3,049.1 & 14.18 & 6 & 80 & 127\\
+ &  & Preceding V, first cue & 3,745/4,000 & 3,889.3 & 0.99 & 20 & 100 & 92\\
+ &  & Layer output, every cue & 3,724/4,000 & 3,811.6 & 22.55 & 19 & 85 & 98\\
+\midrule
+DS7 & AIME24 & Preceding V, every cue & 123/240 & 9,623.7 & 71.27 & 2 & 27 & 32\\
+ &  & Preceding V, first cue & 128/240 & 13,312.6 & 1.00 & 14 & 31 & 31\\
+ &  & Layer output, every cue & 132/240 & 11,935.4 & 108.71 & 7 & 30 & 26\\
+\midrule
+Qwen3-8B & MATH500 & Preceding V, every cue & 3,832/4,000 & 3,674.7 & 17.43 & 2 & 58 & 63\\
+ &  & Preceding V, first cue & 3,840/4,000 & 5,372.0 & 1.00 & 17 & 64 & 61\\
+ &  & Layer output, every cue & 3,846/4,000 & 5,215.5 & 33.66 & 19 & 63 & 54\\
+\midrule
+Qwen3-8B & AIME24 & Preceding V, every cue & 178/240 & 11,006.1 & 60.16 & 2 & 10 & 12\\
+ &  & Preceding V, first cue & 176/240 & 14,892.9 & 1.00 & 14 & 11 & 15\\
+ &  & Layer output, every cue & 183/240 & 14,676.0 & 94.63 & 13 & 17 & 14\\
+\bottomrule\end{tabular}
+\caption{Write frequency and direct layer-output controls. Events count logical cue positions and exclude physical reconstruction. Gain and loss count correctness flips relative to the paired baseline.}\label{tab:frequency-outcomes}\end{table*}
