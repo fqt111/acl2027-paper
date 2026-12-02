@@ -1,0 +1,13 @@
+\subsection{Recipient and direction: development pilot}
+\label{app:development-mechanism}
+This pilot used 64 MATH training questions, with four new draws per question in DS7 and Qwen3-8B (256 draws per model and arm; 2,048 outputs in total). The set contains twelve level-1 questions and thirteen at each of levels 2--5. Within each level we fixed the questions by a hash of their text. Screening excluded normalized-text matches and token-trigram Jaccard similarity of at least 0.75 against the registered comparison questions. The four arms shared each question, seed and physical H800. The full benchmark-scale comparison uses separate MATH500 and AIME24 draws.
+
+\paragraph{Matching the size of an edit.}
+We held the four trigger IDs and layer/head settings fixed. For each checkpoint, cue, layer and head we sampled one reproducible Gaussian vector $r$. For the current unit value $u$, the random control used the tangent direction $\operatorname{unit}(r-(r^\top u)u)$, scaled by $\|\tau\|_2$ from Eq.~\ref{eq:tangent} before applying Eq.~\ref{eq:update}. The learned and random updates thus have matching local rotation angles before BF16 rounding. Independent CPU comparisons over 528 head inputs recovered the intended angle within $8\times10^{-8}$ radians. Applying these updates on different continuations can still produce different sequences of events.
+
+\input{tables/d4-mechanism}
+
+\paragraph{Pilot outcomes.}
+At the predecessor, the learned direction saved 20.17\% of generated tokens on DS7 and 31.41\% on Qwen3-8B. The angle-matched random direction saved 1.79\% on DS7 and lengthened Qwen3-8B outputs by 0.73\% (Table~\ref{tab:mechanism}). The random arm encountered more cues on both models: 17.2 and 26.5 edits per response, compared with 10.0 and 12.8 under D4. Moving the learned edit from the cue's own value to its predecessor saved a further 278 and 375 tokens per response, at a cost of one and four correct draws, respectively. All four arms finished within the generation allowance (Table~\ref{tab:mechanism-endpoints}). These estimates describe this MATH training subset and this random bank.
+
+\input{tables/d4-mechanism-details}

@@ -53,7 +53,9 @@ AIME24 and AIME25 use 30 competition problems per year. Their question text and 
 
 \paragraph{Comparator implementations.}
 For NoWait, a word-boundary rule maps 17 keywords to 145 vocabulary IDs per checkpoint. We apply a logit bias of $-10^9$ to those IDs. For SEAL, our rebuilt checkpoint-specific directions operate at double-newline boundaries inside the thinking span, at layers 20/20/26/46 in checkpoint order. The final QwQ checkpoint differs from the published Preview model. For ReBalance we use the published directions for the two R1-Distill models and QwQ-32B. The shared runtime uses the benchmark sampler and its fused residual implementation. The reported numbers characterize this port. Qwen3-8B lacks a matching released direction. The released Qwen3-14B configuration is specific to that checkpoint.
-\paragraph{Recipient and direction ablations.}
-The 64 MATH training questions comprise twelve level-1 questions and thirteen at each of levels 2--5. Within level, we fixed questions by a hash of their text before generating outputs. Screening excluded normalized-text matches and token-trigram Jaccard similarity of at least 0.75 against the registered comparison questions. Each of the four arms used four new seeds per question and the same H800 as its paired baseline. The random bank uses one reproducible Gaussian vector per checkpoint, cue, layer and head. For unit value $u$ and a random vector $r$, its direction is $\operatorname{unit}(r-(r^\top u)u)$. We multiply by $\|\tau\|_2$ from Eq.~\ref{eq:tangent} at the same state, then use Eq.~\ref{eq:update}. Independent CPU comparisons over 528 head inputs recovered the intended rotation within $8\times10^{-8}$ radians before conversion to BF16. The angle match applies at each state. The generated continuations can encounter different numbers of cues (Table~\ref{tab:mechanism-endpoints}).
-\input{tables/d4-mechanism-details}
+\paragraph{Benchmark-scale ablation provenance.}
+The full recipient and direction study retains the physical device identifiers for B and each treatment. Its per-draw source records allow the paired results to be stratified by same-device and other-device execution within a host.
+\IfFileExists{tables/d4-formal-mechanism-outcomes.tex}{\input{tables/d4-formal-mechanism-outcomes}}{}
+
+\input{sections/development-pilot}
 \input{sections/algorithm}

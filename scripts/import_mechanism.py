@@ -83,7 +83,7 @@ def render():
         lines.append(name+' & '+' & '.join(cells)+r'\\')
     b=data['ds7']['B'];q=data['q8']['B']
     lines.extend([r'\bottomrule\end{tabular}',
-                  r'\caption{Value edits at the same four eligible cue IDs. Each model has 256 paired draws per arm. '+
+                  r'\caption{Development pilot on 64 MATH training questions, with four paired draws per question (256 per model and arm). '+
                   f"Unedited DS7 and Qwen3-8B answer {b['correct']} and {q['correct']} correctly and average {b['mean']:,.0f} and {q['mean']:,.0f} tokens, respectively. "+
                   r'$\Delta A$ is measured in points and $C$ in percent.}\label{tab:mechanism}\end{table}'])
     (PAPER/'tables/d4-mechanism.tex').write_text('\n'.join(lines)+'\n')
@@ -98,7 +98,7 @@ def render():
             v=data[model][arm]
             cells=[label if j==0 else '',names[arm],str(v['correct']),f"{v['mean']:,.1f}",str(v['caps']),str(v['gains']),str(v['losses']),f"{v['cues']/v['n']:.1f}",f"{v['edits']/v['n']:.1f}"]
             detail.append(' & '.join(cells)+r'\\')
-    detail.extend([r'\bottomrule\end{tabular}',r'\caption{Natural-generation mechanism study. Gain and loss count paired correctness flips relative to B. Counts of eligible cues and edits cover forwarded generated tokens. The cap is 32,768 new tokens.}\label{tab:mechanism-endpoints}\end{table*}'])
+    detail.extend([r'\bottomrule\end{tabular}',r'\caption{Development pilot endpoints on the same 64 MATH training questions. Gain and loss count paired correctness flips relative to B. Counts of eligible cues and edits cover forwarded generated tokens. The cap is 32,768 new tokens.}\label{tab:mechanism-endpoints}\end{table*}'])
     (PAPER/'tables/d4-mechanism-details.tex').write_text('\n'.join(detail)+'\n')
 if __name__=='__main__':
     if len(sys.argv)>1:ingest(Path(sys.argv[1]).resolve())

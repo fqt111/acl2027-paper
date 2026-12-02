@@ -9,14 +9,15 @@ Use the repository root as the project and select **main.tex** as the main docum
 ## Files
 
 - [Compiled paper](main.pdf), [LaTeX source](main.tex) and [sections](sections).
-- [Ablation priorities, design and results (Chinese)](ABLATION_DESIGN_FOR_REVIEW.md), [paired mechanism outcomes](data/d4-mechanism-pairs.json.gz) and [arm summaries](data/d4-mechanism.json). Run **python3 scripts/import_mechanism.py** to regenerate the two ablation tables.
+- [Ablation design and publication status (Chinese)](ABLATION_DESIGN_FOR_REVIEW.md). The completed 64-question, four-draw MATH **development pilot** is reported in the [appendix](sections/development-pilot.tex), with [paired outcomes](data/d4-mechanism-pairs.json.gz) and [arm summaries](data/d4-mechanism.json). Run **python3 scripts/import_mechanism.py** to regenerate its two pilot tables.
+- The [benchmark-scale recipient and direction ablation](sections/native-ablation.tex) covers full MATH500 and AIME24 on DS7 and Qwen3-8B with eight draws per question. Its [table layout](tables/d4-formal-mechanism-layout.tex) is enabled when all four verified result rows are available in `tables/d4-formal-mechanism-rows.tex`. The formal study uses its own within-setting paired baselines and has a separate conditional appendix table for verified outcomes.
 - [Location-matched 20-cell experiment and repaired Qwen3-8B ReBalance protocol (Chinese)](PRECACHE20_AND_RB_REPAIR.md).
 - [Profile/decode and ReBalance implementation audit (Chinese)](PROFILE_AND_REBALANCE_AUDIT.md).
-- [Earlier candidate baselines and datasets (deferred)](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
+- [Historical list of candidate baselines, datasets and ablations](PROPOSED_BENCHMARKS_AND_ABLATIONS.md).
 - [Historical comparison of the six-cue method across protocols (Chinese)](TOP6_HISTORY_AUDIT.md).
 - [Earlier evidence and benchmark scope (Chinese)](EXPERIMENT_REVIEW.md).
 - [Four-cue width study](data/selected-width.json), [selected paired D4 rows](data/d4-three-cell-replication.json) and [comparator counts](data/benchmark.json). Run **python3 scripts/results_table.py** to rebuild the table. Run **python3 scripts/preliminary_figure.py** to regenerate the insertion plots; **python3 scripts/method_figure.py** rebuilds the framework diagram. The vector figures are included for Overleaf.
-- [Evidence provenance](EVIDENCE.md). The mechanism study includes per-question and per-seed outcomes with provenance.
+- [Evidence provenance](EVIDENCE.md). The development pilot includes per-question and per-seed outcomes with provenance.
 
 D4, Lin-adaptive, NoWait and SEAL each cover 20 settings. ReBalance covers the 15 settings with published directions. Each method is compared with its own paired baseline. Every benchmark setting uses eight samples per question.
 

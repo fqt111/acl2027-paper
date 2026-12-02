@@ -24,6 +24,9 @@ Across 25,536 paired answers, the four-cue predecessor edit (D4) reduces mean re
 \section{What Makes the Edit Work?}
 \label{sec:ablation}
 \paragraph{Where should we estimate the direction?}
-Holding all six trigger IDs, the online recipient and the update fixed, we replace directions estimated at the cue (G6) with directions estimated through reads of its predecessor (D6). D6 generates shorter outputs in every model--task setting. Pooled compression rises from 23.17\% to 33.99\%, while accuracy falls relative to G6 in fifteen settings, ties in one, and improves in four. Learning at the address used for deployment gives stronger length control, with a measurable accuracy cost. Restricting which cues can trigger a write gives a second way to set the operating point. Appendix~\ref{app:width} compares two through five triggers on the same five development settings.
+Holding all six trigger IDs, the online recipient and the update fixed, we replace directions estimated at the cue (G6) with directions estimated through reads of its predecessor (D6). D6 generates shorter outputs in every model--task setting. Pooled compression rises from 23.17\% to 33.99\%, while accuracy falls relative to G6 in fifteen settings, ties in one, and improves in four. Learning at the address used for deployment gives stronger length control, with a measurable accuracy cost. Restricting which cues can trigger a write gives a second way to set the operating point.
+
+\paragraph{How many cues should trigger a write?}
+We kept the cache-matched directions fixed and enabled successively longer prefixes of the same cue ranking. Across the five settings used for width selection, D2, D3, D4 and D5 met both targets in two, one, four and three settings, respectively. No candidate met the accuracy target on Qwen3-8B/AIME25. We used one width, four, for all subsequent settings. Appendix~\ref{app:width} gives every candidate result and the selection rule.
 
 \input{sections/native-ablation}

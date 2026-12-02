@@ -1,0 +1,18 @@
+% Full benchmark-scale study only. The row file is emitted after all four settings are verified.
+% Row fields: model, task, n/arm, paired B correct, paired B mean tokens,
+% D4 delta pp, D4 compression %, current-learned delta pp, current-learned compression %,
+% previous-random delta pp, previous-random compression %. Use one row per model and task.
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
+% Use the primitive file input here: a LaTeX input hook after the final row would
+% separate its line break from booktabs' bottom rule.
+\makeatletter\let\formalmechanismrows\@@input\makeatother
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr r@{\,}r r@{\,}r r@{\,}r@{}}
+\toprule
+&&&\multicolumn{2}{c}{Paired B}&\multicolumn{2}{c}{Previous, learned (D4)}&\multicolumn{2}{c}{Current, learned}&\multicolumn{2}{c}{Previous, random}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Model & Task & $n$/arm & Correct & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\\midrule
+\formalmechanismrows tables/d4-formal-mechanism-rows.tex
+\bottomrule\end{tabular*}
+\caption{Benchmark-scale recipient and direction ablation. Each row uses eight matched draws per problem and the baseline from this study. B gives the correct count and mean generated tokens; treatment columns give accuracy change in percentage points ($\Delta A$) and token compression in percent ($C$). The random control matches the learned rotation angle at each state.}
+\label{tab:formal-mechanism}
+\end{table*}
