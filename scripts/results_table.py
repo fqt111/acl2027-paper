@@ -187,44 +187,45 @@ def main_table(rows, draws):
                           for r in group) / len(group)
         return [sign(float(round(accuracy, 2))), pct(float(round(compression, 2)))]
 
-    header = [r"\multicolumn{2}{c}{" + title + "}" for _, title in MODELS]
-    header.append(r"\multicolumn{2}{c}{Model mean}")
-    table = [
-        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{5}{rr}@{}}",
-        r"\toprule",
-        line(["", "", *header]),
-        r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}",
-        line(["Task", "Method", *["Accuracy", "Length"] * 5]),
-    ]
-    for task, label, n in TASKS:
-        table.append(r"\midrule")
-        cells = [label, "B (abs.)"]
-        baselines = [draws[f"{model}.{task}"]["comparator_B"] for model, _ in MODELS]
-        for base in baselines:
-            cells.extend([f"{100*base['correct']/n:.2f}", f"{base['total_tokens']/n:,.0f}"])
-        # Each checkpoint contributes the same number of draws within a task.
-        samples = n * len(baselines)
-        cells.extend([f"{100*sum(b['correct'] for b in baselines)/samples:.2f}",
-                      f"{sum(b['total_tokens'] for b in baselines)/samples:,.0f}"])
-        table.append(line(cells))
-
-        for method in METHODS:
-            cells = ["", "Lin-adaptive" if method == "Lin" else TITLES[method]]
-            covered = []
-            for model, _ in MODELS:
-                cell = f"{model}.{task}"
+    header = [r'\multicolumn{2}{c}{'+name+'}' for name in ('Ref. B','D4','Lin-adaptive','NoWait','SEAL','ReBalance')]
+    table = [r'\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{6}{rr}@{}}',
+             r'\toprule', line(['','',*header]),
+             r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}',
+             line(['Model','Task','Acc.','Tokens', *[r'$\Delta A$',r'$C$']*5])]
+    missing=r'\multicolumn{2}{c}{\emph{n/a}}'
+    for model, model_name in MODELS:
+        table.append(r'\midrule')
+        baselines=[]
+        groups={method:[] for method in METHODS}
+        for index,(task, task_name, n) in enumerate(TASKS):
+            cell=model+'.'+task
+            base=draws[cell]['comparator_B']
+            assert base['n']==n
+            baselines.append(base)
+            fields=[model_name if index==0 else '',task_name,f"{100*base['correct']/n:.2f}",f"{base['total_tokens']/n:,.0f}"]
+            for method in METHODS:
                 if method not in rows[cell]:
-                    assert method == "RB" and model == "q8"
-                    cells.append(r"\multicolumn{2}{c}{\emph{n/a}}")
+                    assert (method,model)==('RB','q8')
+                    fields.append(missing)
                     continue
-                row = rows[cell][method]
-                covered.append(row)
-                metric = measures(row)
-                cells.extend(score_pair(metric, bold=metric["passed"],
-                                        dagger=method == "D4" and cell in CHANGED))
-            assert len(covered) == (3 if method == "RB" else 4)
-            cells.extend(average(covered))
-            table.append(line(cells))
+                entry=rows[cell][method]
+                groups[method].append(entry)
+                metric=measures(entry)
+                fields+=score_pair(metric,bold=metric['passed'],dagger=method=='D4' and cell in CHANGED)
+            table.append(line(fields))
+        n_tasks=len(TASKS)
+        bacc=sum(Fraction(100*v['correct'],v['n']) for v in baselines)/n_tasks
+        btok=sum(Fraction(v['total_tokens'],v['n']) for v in baselines)/n_tasks
+        fields=['',r'\emph{Mean}',f'{float(round(bacc,2)):.2f}',f'{round(btok):,}']
+        for method in METHODS:
+            entries=groups[method]
+            if entries:
+                assert len(entries)==n_tasks
+                fields+=average(entries)
+            else:
+                assert (method,model)==('RB','q8')
+                fields.append(missing)
+        table.append(line(fields))
 
     q8 = rows["q8.aime25"]["D4"]
     qwq = rows["qwq32.amc"]["D4"]

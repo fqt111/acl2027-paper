@@ -11,7 +11,7 @@ For each method we report the accuracy difference $\Delta A$ in percentage point
 \begin{table*}[!t]
 \centering\fontsize{9.5}{10.6}\selectfont\setlength{\tabcolsep}{2pt}
 \input{tables/benchmark}
-\caption{Eight draws per question. B gives accuracy $A_B$ (\%) and mean generated tokens $L_B$. Other rows give paired accuracy change $\Delta A$ (points) and compression $C$ (\%). Bold pairs meet both targets. The last columns average available models equally. ReBalance has no released Qwen3-8B vector (n/a), so its mean uses three models. For the three D4 settings evaluated twice, we report the draw with higher D4 accuracy.}
+\caption{Eight draws per question. Ref. B gives accuracy (\%) and mean generated tokens. Each method gives its paired accuracy change $\Delta A$ (percentage points) and token compression $C$ (\%). Each model's Mean row weights its five tasks equally. ReBalance has no released direction for Qwen3-8B. Bold task entries meet both targets. The three D4 settings evaluated twice use the draw with higher D4 accuracy.}
 \label{tab:benchmark}
 \end{table*}
 
