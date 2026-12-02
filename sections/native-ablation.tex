@@ -1,10 +1,10 @@
-\paragraph{Which component of the edit controls length?}
-For D4 we test recipient and direction on all 500 MATH500 and 30 AIME24 questions with eight draws per question on DS7 and Qwen3-8B. We reuse the matched benchmark B and D4 outputs for questions assigned to the original H800 server; on the second server, each question has all four arms run on the same physical GPU. We calculate every contrast against the paired B for this ablation. D4 edits the predecessor with the learned direction. The recipient control applies the same bank to the cue's own value; the direction control edits the predecessor using a random tangent matched to the angle of the learned update at that state. All active arms use the same four cue IDs. As the continuations diverge, the number of later cue events can differ across arms.
+\paragraph{What makes repeated predecessor edits effective?}
+On full MATH500 and AIME24 we compare D4 with controls that vary the direction, recipient, frequency or persistence of a write. DS7 and Q8 each answer every question eight times per condition, with matched seeds and the same four eligible cue IDs. Two controls change the operation at a cue: apply the learned direction to the cue's own value, or rotate the predecessor by the same local angle in a random tangent direction. Table~\ref{tab:formal-mechanism} reports all contrasts against this ablation's paired baseline. Host and device pairing are detailed in Appendix~\ref{app:implementation}.
 
 \IfFileExists{tables/cue-frequency-readout.tex}{\input{tables/cue-frequency-readout}}{\input{tables/d4-formal-mechanism-layout}}
 \input{sections/d4-formal-mechanism-readout}
 Appendix~\ref{app:development-mechanism} documents the earlier four-draw development pilot.
 
-\paragraph{Frequency and persistence controls.}
-The first-cue control writes once per answer that reaches a cue. The changed value stays available for every subsequent read. The layer-output control acts at every cue in the same selected layers. It adds $W_O[\,a^u_{p,p-1}\Delta v^{h(u)}\,]_u$ directly to the current attention branch, leaving the stored entry intact. This matches D4's immediate cue-row effect in real arithmetic. Later tokens can still inherit changes through downstream states.
+\paragraph{Is the first cue enough? Does the edit need to persist?}
+First we allow just one write, at the first eligible cue. That entry stays in the cache for the rest of the response. Then we keep the recurrent schedule and change where the perturbation enters the model. At every cue, the layer-output control adds $W_O[\,a^u_{p,p-1}\Delta v^{h(u)}\,]_u$ to the current attention branch. In real arithmetic, this gives the cue the same immediate displacement as D4. A future query can still read the original predecessor value in this control.
 \InputIfFileExists{sections/cue-frequency-results}{}{}

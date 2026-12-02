@@ -1,12 +1,12 @@
 \section{Experiments}
-\paragraph{Protocol.}
-We evaluate R1-Distill-Qwen-1.5B and -7B, Qwen3-8B and QwQ-32B on AIME24 and AIME25 (30 questions each), AMC23 (40), MATH500 (500) and GPQA-Diamond (198) \citep{lightman2024verify,rein2024gpqa}. Each checkpoint receives the same instruction and question in its native chat template. The assistant thinking prefix is prefilled once. We draw eight answers per question at temperature 0.6 and top-$p=0.95$. Each draw can generate up to 32,768 tokens. We score every draw, including capped outputs, and count the entire response through its final answer.
+\paragraph{Paired generation.}
+Table~\ref{tab:benchmark} evaluates R1-Distill-Qwen-1.5B and -7B, Qwen3-8B and QwQ-32B on AIME24 and AIME25 (30 questions each), AMC23 (40), MATH500 (500) and GPQA-Diamond (198) \citep{lightman2024verify,rein2024gpqa}. Each intervention shares its baseline's question, prompt and sampling seed. We use the checkpoint's native chat template, prefill the assistant thinking prefix once, and draw eight answers per question at temperature 0.6 and top-$p=0.95$. We score every draw and count the entire response, including the final answer or any output that reaches the 32,768-token limit.
 
 \paragraph{Comparisons.}
-Each treatment is paired with unmodified decoding (B) on the same question, seed, model and sampling protocol. Lin-adaptive steers the residual stream according to estimated reasoning difficulty \citep{lin2025speed}. We use the authors' 7B direction and rebuild the other checkpoint-specific directions from paired MATH training trajectories. NoWait suppresses vocabulary IDs associated with reflection \citep{wang2025nowait}. SEAL steers at thought-chunk boundaries \citep{chen2025seal}. ReBalance adjusts its steering strength using recent confidence measurements \citep{li2026rebalance}. We include its vLLM port on the three evaluated checkpoints with author-released vectors. We select one common trigger width (Appendix~\ref{app:width}) and report one operating point per method under our common decoder protocol. Appendix~\ref{app:implementation} gives the implementation details.
+Each method is compared with unmodified decoding (B). Lin-adaptive scales a residual-stream edit with estimated difficulty \citep{lin2025speed}. We use the authors' 7B direction and rebuild the other checkpoint-specific directions from paired MATH training trajectories. NoWait suppresses reflection words before sampling \citep{wang2025nowait}. SEAL steers at thought-chunk boundaries using directions we rebuild for each checkpoint \citep{chen2025seal}. ReBalance scales its edit with recent confidence measurements \citep{li2026rebalance}. Its vLLM port covers the three checkpoints with released directions. Each method has one operating point under the shared decoder protocol. Our trigger width is shared across settings (Appendix~\ref{app:width}). Appendix~\ref{app:implementation} documents the ports.
 
 \paragraph{Metrics.}
-For each method we report the accuracy difference $\Delta A$ in percentage points and compression $C=100(1-L_m/L_B)$, where $L_m$ and $L_B$ are total generated tokens on the paired draws. A setting meets the operating target when $C\geq15\%$ and $\Delta A\geq-2$ points. Pooled means give each sampled answer equal weight. Equal-setting means give a 30-question AIME task the same weight as MATH500.
+For each checkpoint--task pair, $\Delta A$ is the accuracy change in percentage points and $C=100(1-L_m/L_B)$ is token compression, using the method and baseline token totals on matched draws. The operating targets are $C\geq15\%$ and $\Delta A\geq-2$ points. Table~\ref{tab:method-summary} pools correct counts and token totals before computing rates. Its equal-setting means instead average the rates, giving an AIME setting the same weight as MATH500.
 
 \begin{table*}[!t]
 \centering\fontsize{9.5}{10.6}\selectfont\setlength{\tabcolsep}{2pt}
@@ -19,18 +19,18 @@ For each method we report the accuracy difference $\Delta A$ in percentage point
 
 \IfFileExists{sections/width-global-results.tex}{\input{sections/width-global-results}}{%
 \paragraph{Cost and accuracy.}
-Across 25,536 paired answers, the four-cue predecessor edit (D4) reduces mean response length from 6,884 to 4,699 tokens, saving 2,185 tokens per answer (31.74\%). Accuracy changes by $-0.49$ points. All twenty settings clear the compression target, and eighteen meet the accuracy target as well. Both DeepSeek checkpoints meet both targets on all five tasks. The two accuracy misses occur on AIME25. Qwen3-8B answers 146 of 240 draws correctly against 162 for its paired baseline, despite saving 25.05\% of tokens. QwQ-32B answers 157 against 165 and saves 24.25\%. These cases show where a pooled average understates the cost of shorter continuations.
+Across 25,536 paired answers, D4 reduces mean length from 6,884 to 4,699 tokens (31.74\%) at a pooled accuracy cost of 0.49 points. All 20 settings clear the compression target and 18 meet both targets. Using only the original draws shared with the comparators gives 31.76\% compression, a 0.55-point accuracy loss and 17 settings meeting both targets. Both accuracy misses in Table~\ref{tab:benchmark} occur on AIME25. Qwen3-8B answers 146 of 240 draws correctly against 162 for B, saving 25.05\% of tokens. QwQ-32B answers 157 of 240 against 165, saving 24.25\%.
 }
 
 \IfFileExists{sections/width-global-comparisons.tex}{\input{sections/width-global-comparisons}}{\input{sections/comparison-readout}}
 \section{What Makes the Edit Work?}
 \label{sec:ablation}
 \paragraph{Where should we estimate the direction?}
-Holding all six trigger IDs, the online recipient and the update fixed, we replace directions estimated at the cue (G6) with directions estimated through reads of its predecessor (D6). D6 generates shorter outputs in every model--task setting. Pooled compression rises from 23.17\% to 33.99\%, while accuracy falls relative to G6 in fifteen settings, ties in one, and improves in four. Learning at the address used for deployment gives stronger length control, with a measurable accuracy cost. Restricting which cues can trigger a write gives a second way to set the operating point.
+Both six-cue methods write to the predecessor with the same update. G6 learns the direction at the cue. D6 differentiates later reads of the predecessor's cached value. This changes both the profiled tensor and the gradient paths through later layers. D6 shortens outputs relative to G6 in all 20 settings, raising pooled compression from 23.17\% to 33.99\%. Accuracy falls in 15 settings, ties in one and rises in four (Appendix~\ref{app:matched-profile}).
 
 \paragraph{How many cues should trigger a write?}
 \IfFileExists{sections/width-global-selection.tex}{\input{sections/width-global-selection}}{%
-We kept the cache-matched directions fixed and enabled successively longer prefixes of the same cue ranking. Across the five settings used for width selection, D2, D3, D4 and D5 met both targets in two, one, four and three settings, respectively. No candidate met the accuracy target on Qwen3-8B/AIME25. We used one width, four, for all subsequent settings. Appendix~\ref{app:width} gives every candidate result and the selection rule.
+We held the direction bank fixed and enabled successive prefixes of the cue ranking. Each added ID changes which word can trigger a write and how often writes occur. In the five settings used for selection, D2, D3, D4 and D5 met both targets in two, one, four and three settings, respectively. All four missed the accuracy target on Qwen3-8B/AIME25. We used D4 across all 20 settings, including these five. Appendix~\ref{app:width} gives the selection rule and its timing.
 }
 
 \input{sections/native-ablation}

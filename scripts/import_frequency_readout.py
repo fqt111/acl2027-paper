@@ -75,14 +75,18 @@ def render():
             detail.append(' & '.join(row)+r'\\')
     detail.extend([r'\bottomrule\end{tabular}',r'\caption{Write frequency and direct layer-output controls. Events count logical cue positions and exclude physical reconstruction. Gain and loss count correctness flips relative to the paired baseline.}\label{tab:frequency-outcomes}\end{table*}'])
     (PAPER/'tables/cue-frequency-outcomes.tex').write_text('\n'.join(detail)+'\n')
-    def gaps(a):return [cells[k]['arms']['D']['compression']-cells[k]['arms'][a]['compression'] for k in CELLS]
-    def span(v):return '$'+format(min(v),'+.2f')+'$ to $'+format(max(v),'+.2f')+'$'
     def events(a):return [cells[k]['arms'][a]['interventions']/cells[k]['arms'][a]['n'] for k in CELLS]
     d=events('D');f=events('F')
-    text=(f"The first-cue policy makes {min(f):.2f}--{max(f):.2f} edits per answer across settings, versus {min(d):.1f}--{max(d):.1f} for recurrent D4. "
-          f"Recurrent minus first-cue compression ranges from {span(gaps('F'))} percentage points. "
-          f"Recurrent D4 minus direct layer-output compression ranges from {span(gaps('H'))} points. "
-          r"Table~\ref{tab:frequency-outcomes} gives correct counts and paired flips.")
+    def compression_span(arm):
+        vals=[cells[k]['arms'][arm]['compression'] for k in CELLS]
+        return f"{min(vals):.2f}--{max(vals):.2f}"+r'\%'
+    more=[cells[k]['arms']['D']['compression']-cells[k]['arms']['H']['compression'] for k in CELLS]
+    lower=sum(cells[k]['arms']['D']['correct']<cells[k]['arms']['H']['correct'] for k in CELLS)
+    text=(f"The first-cue policy averages {min(f):.2f}--{max(f):.2f} writes per answer and saves {compression_span('F')} of tokens. "
+          f"D4 writes {min(d):.1f}--{max(d):.1f} times per answer and saves {compression_span('D')}. "
+          f"Applying the matched change to the layer output at every cue saves {compression_span('H')}. "
+          f"Storing the change in the predecessor therefore buys {min(more):.2f}--{max(more):.2f} additional percentage points of compression, at a cost in correct answers in {lower} of the four settings "
+          +r"(Table~\ref{tab:frequency-outcomes}).")
     (PAPER/'sections/cue-frequency-results.tex').write_text(text+'\n')
 if __name__=='__main__':
     if len(sys.argv)>1:ingest(Path(sys.argv[1]).resolve())
