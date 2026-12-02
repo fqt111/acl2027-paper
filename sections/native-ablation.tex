@@ -1,9 +1,6 @@
 \paragraph{Which component of the edit controls length?}
 The benchmark-scale recipient and direction comparison covers all 500 MATH500 and 30 AIME24 questions on DS7 and Qwen3-8B, with eight paired draws per question. We reuse the matched benchmark B and D4 outputs for questions assigned to the original H800 server; on the second server, each question has all four arms run on the same physical GPU. We calculate every contrast against the paired B for this ablation. D4 edits the predecessor with the learned direction. The recipient control applies the same bank to the cue's own value; the direction control edits the predecessor using a random tangent matched to the angle of the learned update at that state. All active arms use the same four cue IDs. As the continuations diverge, the number of later cue events can differ across arms.
 
-\IfFileExists{tables/d4-formal-mechanism-rows.tex}{%
-  \input{tables/d4-formal-mechanism-layout}%
-  \InputIfFileExists{sections/d4-formal-mechanism-readout.tex}{}{}%
-}{%
-  Results for this full protocol are pending. Appendix~\ref{app:development-mechanism} reports the separate four-draw development pilot on MATH training questions.%
-}
+\input{tables/d4-formal-mechanism-layout}
+\input{sections/d4-formal-mechanism-readout}
+Appendix~\ref{app:development-mechanism} documents the earlier four-draw development pilot.

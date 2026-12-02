@@ -93,17 +93,18 @@ def render():
             detail.append(' & '.join(cells)+r'\\')
     detail.extend([r'\bottomrule\end{tabular}',r'\caption{Full-task ablation. Gain and loss count correctness flips relative to the paired baseline on the same host. All capped outputs count toward both accuracy and generated length.}\label{tab:formal-mechanism-outcomes}\end{table*}'])
     (PAPER/'tables/d4-formal-mechanism-outcomes.tex').write_text('\n'.join(detail)+'\n')
-    d=[x['arms'] for x in data.values()]
-    def shorter(a):return sum(v['D']['total_tokens']<v[a]['total_tokens'] for v in d)
-    number=['zero','one','two','three','four']
-    def span(values):
-        return '$'+f'{min(values):+.2f}'+'$ to $'+f'{max(values):+.2f}'+'$'
-    differences=[v['D']['compression']-v['R']['compression'] for v in d]
-    text=[r'\paragraph{Direction at a fixed address.} With the predecessor fixed, the learned direction produces shorter answers than the angle-matched random direction in '+number[shorter('R')]+' of the four settings. The difference in token savings, measured against the paired baseline, ranges from '+span(differences)+' percentage points. This comparison uses one fixed random bank per checkpoint.']
-    ds=data['ds7.math500']['arms'];qw=data['q8.math500']['arms']
-    md=[x['D']['mean']-x['C']['mean'] for x in (ds,qw)];ac=[x['D']['correct']-x['C']['correct'] for x in (ds,qw)]
-    def delta_int(n):return '$'+f'{n:+,.0f}'+'$'
-    text.append(r'\paragraph{Receiver at a fixed direction.} The predecessor edit yields shorter outputs than the current-value edit in '+number[shorter('C')]+' of four settings. On MATH500, moving the write from the cue to its predecessor changes mean length by '+delta_int(md[0])+' tokens on DS7 and '+delta_int(md[1])+' on Qwen3-8B. The corresponding changes in correct answers are '+delta_int(ac[0])+' and '+delta_int(ac[1])+' out of 4,000. Table~\\ref{tab:formal-mechanism} gives both outcomes separately on AIME24, where one draw is 0.42 percentage points.')
+    arms=[x['arms'] for x in data.values()]
+    gap=lambda control:[v['D']['compression']-v[control]['compression'] for v in arms]
+    wr,rr=gap('C'),gap('R')
+    count=lambda control:sum(v['D']['total_tokens']<v[control]['total_tokens'] for v in arms)
+    wins=lambda n:'all four settings' if n==4 else str(n)+' of four settings'
+    qualified=lambda name:sum(v[name]['pass_both'] for v in arms)
+    text=[r'\paragraph{Direction at a fixed address.} At the predecessor, the learned direction saves more tokens than the angle-matched random direction in '+wins(count('R'))+f'. The difference in compression ranges from {min(rr):.2f} to {max(rr):.2f} percentage points. The random direction saves at most '+f"{max(v['R']['compression'] for v in arms):.2f}"+r'\% with the tested banks.']
+    same=[v['strata']['four_same_gpu'] for v in data.values()]
+    if all(z['D']['n'] and z['D']['total_tokens']<z['R']['total_tokens'] for z in same):
+        text[0]+=' Restricting each setting to samples for which all four arms ran on the same physical GPU preserves this ordering.'
+    ds=data['ds7.aime24']['arms'];qw=data['q8.math500']['arms']
+    text.append(r'\paragraph{Receiver at a fixed direction.} Writing to the predecessor gives stronger compression in '+wins(count('C'))+f', with differences of {min(wr):.2f} to {max(wr):.2f} points relative to writing to the cue. The current-value edit meets both operating targets in {qualified("C")}/4 settings and the predecessor edit in {qualified("D")}/4. On DS7/AIME24, the predecessor and current-value edits answer '+f"{ds['D']['correct']} and {ds['C']['correct']} of 240 draws correctly, against {ds['B']['correct']} for the paired baseline. On Qwen3-8B/MATH500, writing to the predecessor saves {qw['C']['mean']-qw['D']['mean']:,.0f} additional tokens per answer and changes the correct count from {qw['C']['correct']:,} to {qw['D']['correct']:,}.")
     (PAPER/'sections/d4-formal-mechanism-readout.tex').write_text('\n\n'.join(text)+'\n')
 if __name__=='__main__':
     if len(sys.argv)>1:ingest(Path(sys.argv[1]).resolve())
