@@ -1,7 +1,7 @@
 \section{Implementation and Evaluation Details}\label{app:implementation}
-\IfFileExists{tables/device-pairing.tex}{\input{tables/device-pairing}}{}
+\subsection{Inputs and checkpoint configuration}\label{app:inputs}
 \paragraph{Inputs and stopping.}
-The user message consists of the instruction \emph{Please reason step by step, and put your final answer within \textnormal{\texttt{\textbackslash boxed\{\}}}.}, one newline and the original problem. The native assistant prefix supplies \texttt{<think>} and one newline exactly once. The 40,960-token context accommodates up to 32,768 generated tokens. The GPQA scorer uses an explicit final option when available, otherwise the project grade after stripping terminal EOS. The 40 AMC23 problems comprise 22 items from AMC12A and 18 from AMC12B.
+The user message consists of the instruction \emph{Please reason step by step, and put your final answer within \textnormal{\texttt{\textbackslash boxed\{\}}}.}, one newline and the original problem. The native assistant prefix supplies \texttt{<think>} and one newline exactly once. The 40,960-token context accommodates up to 32,768 generated tokens. The 40 AMC23 problems comprise 22 items from AMC12A and 18 from AMC12B.
 
 \paragraph{Direction calibration.}
 The reference problems come from the training split of the MATH dataset \citep{hendrycks2021math}. The eleven retained questions each have a naturally closed trace in every checkpoint. For G, gradients are exported from BF16 leaves and accumulated in FP32. The denominator in Eq.~\ref{eq:objective} remains fixed across cue occurrences within a question; prediction positions before that occurrence have zero derivative with respect to its leaf.
@@ -14,10 +14,19 @@ R1-Distill 7B &13--21&4\\
 Qwen3-8B &16--27&8\\
 QwQ-32B &29--48&8\\\bottomrule
 \end{tabular}
-\caption{Zero-based layer indices for the cached-value update. Head dimension is 128 in all four checkpoints.}\end{table}
+\caption{Zero-based layer indices for the cached-value update. Head dimension is 128 in all four checkpoints.}\label{tab:cache-layers}\end{table}
 
+\paragraph{Cue vocabulary.}
+In descending frequency, the six IDs are 14190, 3983, 13824, 92014, 1988 and 88190. Per reasoning trace their mean counts were 35.99, 24.50, 14.64, 13.57, 8.91 and 3.02, averaging the eight model--task means equally. Variants with a leading space are distinct IDs. Only five of the 16,960 baseline traces contained all twelve candidates. Occurrence frequency and coverage are therefore different selection criteria.
+
+\paragraph{Profile and deployment checks.}
+Independent FP64 aggregation of the saved per-occurrence gradients reproduced all 300 cue--layer directions in the earlier six-ID G bank (maximum absolute component discrepancy below $4.0\times10^{-8}$). On one retained teacher prefix per DS7 and Q8, the cosine between the saved HF cue-site value and the unmodified vLLM projection at that cue exceeded 0.9998 in every selected layer. A fixed continuation including consecutive cues and a post-close cue tested the write address. In 84 event--layer checks, the unedited recipient matched the preceding token's own value projection bit for bit. Before the first event, baseline and intervention logits were identical on both controlled paths. Separately, enumerating eligible generated IDs across all 25,536 cue-site G6 outputs recovered all 1,171,173 logged logical events, including their predecessor IDs. Of these, 2,142 (0.183\%) occurred after the first thinking close. These checks establish the implemented address transfer. Appendix~\ref{app:matched-profile} verifies the estimator that differentiates the predecessor cache directly.
+
+\subsection{Matched continuations and cue-site controls}\label{app:text-probes}
 \paragraph{Location-matched continuations.}
 In the five-insertion experiment, the median absolute distance from the cue to the matched ordinary position was two tokens in both models. The corresponding distances to the newline were 26 and 28 tokens. Matching the downstream readout controls which predictions are scored; the comparison retains differences in boundary spacing. On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. Thus duration and address must be controlled separately.
+
+\paragraph{Probability scale of the development bridge.} On the shared suffix after five matched interventions on the 53 development problems, the twelve-cue probability masses for B, cue-position confirmation, and the predecessor cache edit were 0.7444\%, 0.6648\%, and 0.7270\% in DS7. The corresponding Q8 masses were 1.1683\%, 1.0570\%, and 1.1360\%. Figure~\ref{fig:confirmation}C reports their relative changes.
 
 \begin{table}[t]
 \centering\normalsize\setlength{\tabcolsep}{3.2pt}
@@ -35,12 +44,8 @@ On a separate set of 64 questions, recurrent confirmation and recurrent edits at
 
 A separate natural-generation control reversed each learned direction at the cue's own value. Across 128 responses per model, the positive direction retained the baseline counts of 122 and 125 correct. With the sign reversed, these fell to 102 and 19; 25 and 113 responses reached the token cap. This is evidence of sign sensitivity at the cue-site recipient. Testing whether each cue needs its own direction would require exchanging cue labels or comparing with a shared direction at the same edit strength.
 
-\paragraph{Cue vocabulary.}
-In descending frequency, the six IDs are 14190, 3983, 13824, 92014, 1988 and 88190. Per reasoning trace their mean counts were 35.99, 24.50, 14.64, 13.57, 8.91 and 3.02, averaging the eight model--task means equally. Variants with a leading space are distinct IDs. Only five of the 16,960 baseline traces contained all twelve candidates. Occurrence frequency and coverage are therefore different selection criteria.
-
-\paragraph{Profile and deployment checks.}
-Independent FP64 aggregation of the saved per-occurrence gradients reproduced all 300 cue--layer directions in the earlier six-ID G bank (maximum absolute component discrepancy below $4.0\times10^{-8}$). On one retained teacher prefix per DS7 and Q8, the cosine between the saved HF cue-site value and the unmodified vLLM projection at that cue exceeded 0.9998 in every selected layer. A fixed continuation including consecutive cues and a post-close cue tested the write address. In 84 event--layer checks, the unedited recipient matched the preceding token's own value projection bit for bit. Before the first event, baseline and intervention logits were identical on both controlled paths. Separately, enumerating eligible generated IDs across all 25,536 cue-site G6 outputs recovered all 1,171,173 logged logical events, including their predecessor IDs. Of these, 2,142 (0.183\%) occurred after the first thinking close. These checks establish the implemented address transfer. Appendix~\ref{app:matched-profile} verifies the estimator that differentiates the predecessor cache directly.
-
+\subsection{Benchmark execution and scoring}\label{app:evaluation}
+\IfFileExists{tables/device-pairing.tex}{\input{tables/device-pairing}}{}
 \paragraph{Runtime and pairing.}
 The full-task mechanism study reuses B and D4 for the questions assigned to the original host. On the second host each question's four initial conditions ran on the same physical GPU. The first-cue and direct layer-output conditions reused these question--host assignments and seeds.
 The benchmark uses vLLM with one independently seeded request per sample. A freed slot admits the next eligible request across questions and seeds, up to 32 active requests. Checkpoints of at most 8B parameters use one H800 per group; QwQ-32B uses two GPUs with tensor parallelism. Intervention state is tracked per logical request when the scheduler preempts and recomputes a prefix. Table~\ref{tab:device-pairing} breaks down D4 by whether the baseline and intervention used the same physical GPU group. For Q8 Lin, 4,336 pairs used the same physical GPU as their reported baseline and 2,048 used another H800 on the same host. On MATH500 those two subsets yielded 2.00\% and 1.51\% compression, with accuracy differences of $-0.26$ and $-0.90$ points, respectively. The subsets cover different questions; their difference is descriptive.
@@ -49,16 +54,19 @@ The benchmark uses vLLM with one independently seeded request per sample. A free
 Per method and checkpoint, AIME24, AIME25, AMC23, MATH500 and GPQA-Diamond contribute 240, 240, 320, 4,000 and 1,584 samples.
 
 
+\paragraph{Answer extraction.}
+The math grader first locates the final \texttt{\textbackslash boxed\{...\}} in the output and extracts it if its braces close. An incomplete last box scores zero. If no box appears, the grader accepts an unambiguous final-answer line or a standalone final expression such as a number. It compares the extracted answer with the gold answer after string normalization, then uses \texttt{math-verify} if the strings differ. An unparseable answer scores zero. The same rule applies at the length cap and when the thinking span never closes. For GPQA we use an explicit final option when one is identifiable, falling back to the same grader after removal of a terminal EOS.
+
 \paragraph{Benchmark provenance.}
 AIME24 and AIME25 use 30 competition problems per year. Their question text and gold answers, and those of the AMC23 subset, match the competition-data files distributed with ReBalance.\footnote{\url{https://github.com/yu-lin-li/ReBalance/tree/c7207ee1583e42170ac4f324c12345863b3d40f0/Data}} MATH500 uses the 500-question MATH test subset distributed with process-supervision research \citep{hendrycks2021math,lightman2024verify}. GPQA-Diamond uses the fixed 198 prompts and choice ordering distributed with the thinking-speed benchmark \citep{rein2024gpqa,lin2025speed}.
 
 \paragraph{Comparator implementations.}
 For NoWait, a word-boundary rule maps 17 keywords to 145 vocabulary IDs per checkpoint. We apply a logit bias of $-10^9$ to those IDs. For SEAL, our rebuilt checkpoint-specific directions operate at double-newline boundaries inside the thinking span, at layers 20/20/26/46 in checkpoint order. The final QwQ checkpoint differs from the published Preview model. For ReBalance we use the published directions for the two R1-Distill models and QwQ-32B. The shared runtime uses the benchmark sampler and its fused residual implementation. The reported numbers characterize this port. Qwen3-8B lacks a matching released direction. The released Qwen3-14B configuration is specific to that checkpoint.
 \paragraph{Benchmark-scale ablation provenance.}
-The full recipient and direction study retains the physical device identifiers for B and each treatment. Its per-draw source records allow the paired results to be stratified by same-device and other-device execution within a host.
+Table~\ref{tab:formal-mechanism-outcomes} reports the gains, losses and token-cap outcomes in the full recipient and direction study. Each paired baseline and treatment retains its physical device identifier. Its per-draw source records allow the paired results to be stratified by same-device and other-device execution within a host.
 \IfFileExists{tables/d4-formal-mechanism-outcomes.tex}{\input{tables/d4-formal-mechanism-outcomes}}{}
 
-\paragraph{Direct layer-output control.}
+\subsection{Direct layer-output control}\label{app:immediate}
 At an eligible cue, the control reads the actual rotated query, the complete causal key prefix and the predecessor value. At each selected layer it computes the counterfactual BF16 D4 change to that value, expands it to the query heads sharing the KV head, multiplies it by each head's attention weight, and applies the output projection. It adds the resulting vector to the current attention branch output. The control shares D4's trigger IDs, direction bank, rotation and target layers. It incurs extra work to reconstruct attention weights. The outcome comparisons measure generated tokens and accuracy. Separate BF16 rounding of the projection and addition permits small differences at the immediate read.
 
 We checked the immediate match at the vocabulary output on the eleven accepted reference traces per checkpoint. We fixed the prefix at its first eligible cue and supplied the same eight subsequent tokens in all conditions. Each condition intervened only at that cue. Before the cue, all three BF16 reference passes gave bitwise-identical logits. At the cue, D4 and the direct residual control agreed on the top token in all 22 traces. Their mean total variation distance between unfiltered softmax distributions was 0.005\% on DS7 and 0.060\% on Qwen3-8B. Averaging the next eight rows within each trace gave 2.80\% and 3.95\%. These controlled Hugging Face passes test how the two interventions diverge on a common continuation. The natural-generation comparisons use vLLM.
@@ -66,5 +74,3 @@ We checked the immediate match at the vocabulary output on the eleven accepted r
 \IfFileExists{tables/cue-frequency-outcomes.tex}{\input{tables/cue-frequency-outcomes}}{}
 \input{sections/development-pilot}
 \input{sections/algorithm}
-
-\paragraph{Probability scale of the development bridge.} On the shared suffix after five matched interventions on the 53 development problems, the twelve-cue probability masses for B, cue-position confirmation, and the predecessor cache edit were 0.7444\%, 0.6648\%, and 0.7270\% in DS7. The corresponding Q8 masses were 1.1683\%, 1.0570\%, and 1.1360\%. Figure~\ref{fig:confirmation}C reports their relative changes.

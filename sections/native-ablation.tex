@@ -1,9 +1,8 @@
-\paragraph{What makes repeated predecessor edits effective?}
-On full MATH500 and AIME24 we compare D4 with controls that vary the direction, recipient, frequency or persistence of a write. DS7 and Q8 each answer every question eight times per condition, with matched seeds and the same four eligible cue IDs. Two controls change the operation at a cue: apply the learned direction to the cue's own value, or rotate the predecessor by the same local angle in a random tangent direction. Table~\ref{tab:formal-mechanism} reports all contrasts against this ablation's paired baseline. Host and device pairing are detailed in Appendix~\ref{app:implementation}.
+For the controls in Table~\ref{tab:formal-mechanism}, DS7 and Q8 answer every MATH500 and AIME24 question eight times with the same four active IDs. One control moves the learned direction to the cue's own value. Another rotates the predecessor by the same local angle in a random tangent direction. Appendix~\ref{app:evaluation} documents the paired baselines and device assignments.
 
 \input{sections/d4-formal-mechanism-readout}
-Appendix~\ref{app:development-mechanism} documents the earlier four-draw development pilot.
+Appendix~\ref{app:development-mechanism} reports the earlier development pilot.
 
-\paragraph{Is the first cue enough? Does the edit need to persist?}
-First we allow just one write, at the first eligible cue. That entry stays in the cache for the rest of the response. Then we keep the recurrent schedule and change where the perturbation enters the model. At every cue, the layer-output control adds $W_O[\,a^u_{p,p-1}\Delta v^{h(u)}\,]_u$ to the current attention branch. In real arithmetic, this gives the cue the same immediate displacement as D4. A future query can still read the original predecessor value in this control.
+\paragraph{Frequency and persistence.}
+A first-cue control writes once if an eligible cue occurs. A layer-output control acts at every eligible cue but changes only the current attention output by the projected displacement in Eq.~\ref{eq:direct-read}. The immediate effect is matched for a given local state. Once the policies generate different continuations, each encounters its own cues.
 \InputIfFileExists{sections/cue-frequency-results}{}{}

@@ -67,3 +67,5 @@
 [全量插句复验和原始基线的覆盖](CONFIRMATION_FULL8.md) · [prefill 缓存消融待办](ABLATION_DESIGN_FOR_REVIEW.md)
 
 [梯度目标审计与配对实验](OBJECTIVE_ABLATION.md) · [Related Work 的分类与最近邻事实检查](RELATED_WORK_READING.md)
+
+[ACL 2027 版式、原件与整稿叙事核验](MANUSCRIPT_REVIEW_20261203.md)

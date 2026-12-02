@@ -240,7 +240,7 @@ def main_table(rows, draws, *, methods=METHODS, final_matrix=False):
     else:
         q8 = rows["q8.aime25"]["D4"]
         qwq = rows["qwq32.amc"]["D4"]
-        note = (r"$^{\dagger}$D4's selected draw uses its own B on Qwen3-8B/AIME25 "
+        note = (r"$^{\dagger}$The selected D4 run uses its own B on Qwen3-8B/AIME25 "
                 f"({q8['baseline_correct']}/{q8['n']} correct, {q8['baseline_tokens']/q8['n']:,.0f} tokens per answer) "
                 "and QwQ-32B/AMC23 "
                 f"({qwq['baseline_correct']}/{qwq['n']}, {qwq['baseline_tokens']/qwq['n']:,.0f})."

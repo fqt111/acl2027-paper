@@ -110,7 +110,7 @@ def publish(folder):
         for w in range(2,6):
             r=winner['cells'][c+'.D'+str(w)];vals.extend([f"{r['delta_pp']:+.2f}",f"{r['compression']:.2f}"])
         tex.append(' & '.join(vals)+r'\\')
-    tex.extend([r'\bottomrule\end{tabular}',r'\caption{Cache-matched trigger widths. Each entry compares eight paired samples per question with the common baseline. Accuracy change is in percentage points; compression is in percent. The resulting D'+str(k)+r' configuration is fixed for all twenty settings.}\end{table*}'])
+    tex.extend([r'\bottomrule\end{tabular}',r'\caption{Cache-matched trigger widths. Each entry compares eight paired samples per question with the common baseline. Accuracy change is in percentage points; compression is in percent. These five settings selected D'+str(k)+r' for the initial twenty-setting evaluation.}\label{tab:initial-width}\end{table*}'])
     (PAPER/'tables/width-ablation.tex').write_text('\n'.join(tex)+'\n')
 
 
