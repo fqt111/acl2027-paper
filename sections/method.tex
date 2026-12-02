@@ -1,55 +1,49 @@
-\section{Editing the Preceding Token's Cached Value}
+\section{Editing the Value Before a Reflection Cue}
 \label{sec:method}
-A cue at position $p$ plays two roles. Its identity selects a direction learned from occurrences of that cue. Its position identifies the token whose value to change, $p-1$. We learn the direction on completed traces, where we can follow the effect of a small change to that entry through the cue and the rest of its continuation (Figure~\ref{fig:framework}).
+When the decoder samples a cue $x_p$, its own value has yet to be computed. The most recent populated cache entry belongs to $x_{p-1}$. This gives us both an address and time to act: the cue selects a direction for the value at $p-1$, and its own query can read the change when the decoder processes $x_p$. The first prediction that can change is for $x_{p+1}$. We learn the direction at this same relative address on completed reference solutions (Figure~\ref{fig:framework}).
 
-\paragraph{What should a direction favor?}
-The confirmation study measured the probability of returning to one of twelve lexical cues. To learn a direction we also need an alternative to continuing. The native thinking-close token $c$ gives a concrete one. On a reference trace we score the logit margin of $c$ over the most competitive cue in the twelve-ID set $\mathcal R$. We began with twelve MATH training questions. Eleven yielded a naturally closed reasoning trace within the limit at every checkpoint. Each checkpoint uses its own traces for those eleven questions. None matches an evaluation question under normalized-text comparison.
+\subsection{Learning a direction from later predictions}
+We start with twelve MATH training problems. Eleven have a naturally closed reasoning trace within the token limit at every checkpoint. Each checkpoint uses its own solutions to those eleven problems, which are distinct from the evaluation questions under normalized-text matching.
 
-Let $s_i$ be the first generated thinking position, $T_i$ the position of the first \closetok, and $z_{it}(k)$ the logit of token $k$ after input position $t$. We average the margin over prediction rows through the one that predicts the close:
+The insertion study asks how much probability the model assigns to twelve reflection-cue IDs, $\mathcal R$. To specify a direction, we need an alternative to another cue. We use the checkpoint's own end-of-thinking token $c$. Let $z_{it}(k)$ be the logit of ID $k$ after processing token $t$ of solution $i$. If thinking starts at $s_i$ and first closes at $T_i$, we average the close--cue margin over the prediction rows through the one predicting that close:
 \begin{equation}
  J_i=\frac{1}{T_i-s_i}\sum_{t=s_i}^{T_i-1}
- \left[z_{it}(c)-\max_{r\in\mathcal R}z_{it}(r)\right].
+ \left[z_{it}(c)-\max_{r\in\mathcal R} z_{it}(r)\right].
  \label{eq:objective}
 \end{equation}
-The maximum is taken independently at each prediction row, before sampling filters. This is the smallest of the twelve pairwise margins between the thinking-close token and a cue. Increasing it favors closing against whichever cue is most competitive on that row. A cue such as \emph{Wait} identifies the cache entry where we estimate the gradient; a later row can assign its highest cue logit to \emph{Hmm}. Appendix~\ref{app:competitors} measures how often these identities agree. The cue-mass readout in Section~\ref{sec:prelim} sums probabilities after those filters. Free generation supplies the measures of length and correctness.
+The maximum is taken afresh at each row. A positive row margin places the close above all twelve cues. For a direction indexed by \emph{Wait}, the strongest rival on a later row can be \emph{Hmm} (Appendix~\ref{app:competitors}). This margin is an offline learning signal. Length and correctness are measured on free generations.
 
-\paragraph{Estimating a direction where the write will occur.}
-For a reference occurrence at $j$, process the prefix through $j-1$. At layer $\ell$, add a displacement $\delta$ to the cached value for $j-1$, concatenated across KV heads, while holding the rest of the prefix cache fixed. Teacher-force the cue and the original suffix. The direction in which the margin increases to first order is
+For a reference cue at $j$, first build the cache through $j-1$. At selected layer $\ell$, add a displacement $\delta$ to that predecessor's value, concatenated across KV heads. Hold the other prefix entries fixed. Supply the original cue and suffix. Write $J_i^{(j,\ell)}(\delta)$ for the margin in Eq.~\ref{eq:objective} evaluated with this modified cache. Its derivative at zero gives the direction
 \begin{equation}
- d_{i,j,\ell}=\left.\nabla_\delta J_i^{(j,\ell)}(\delta)\right|_{\delta=0},
+ d_{i,j,\ell}=\left.\nabla_{\delta}J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
  \label{eq:matched-direction}
 \end{equation}
-where $J_i^{(j,\ell)}$ denotes the margin under this perturbation. Equivalently, gradient descent on the loss $-J_i$ takes a first step along $d_{i,j,\ell}$. We evaluate this derivative once per profiled occurrence and keep the model weights frozen. Earlier rows have zero derivative. The cue's own query is the first that can read the change. We call this estimator D. The development estimator G differentiates the same margin at the cue's own projected value, with the selected layers' value projections treated as independent leaves. Both can supply directions to the same online predecessor edit. Appendix~\ref{app:matched-profile} derives D, checks it against direct prefix-cache differentiation and gives the gradient for G.
+Only prediction rows from $j$ onward contribute to this derivative. The denominator remains the original thinking length. Equivalently, $d_{i,j,\ell}$ gives a descent direction for the loss $-J_i$ with model weights frozen. Appendix~\ref{app:matched-profile} derives an efficient implementation and checks it against explicit differentiation through the prefix cache.
 
-For each cue ID $r$ and layer $\ell$, let $b_{i,j,\ell}$ denote the occurrence gradient from the chosen estimator. Average over occurrences $P_{ir}$ within each question, then give equal weight to the questions $i\in I_r$ containing $r$:
+Repeated use of a cue in one solution should not give that problem extra weight. Let $P_{ir}$ be the positions of cue ID $r$ on solution $i$, and $I_r$ the set of solutions containing it. We average gradients at these positions within each solution, sum those averages across solutions, and normalize:
 \begin{equation}
  \Gamma_{r,\ell}=\operatorname{unit}\!\left(
-  \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}} b_{i,j,\ell}
-  \right).
+  \sum_{i\in I_r}\frac{1}{|P_{ir}|}\sum_{j\in P_{ir}} d_{i,j,\ell}
+ \right).
  \label{eq:bank}
 \end{equation}
-Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. A trace with many repetitions therefore contributes one question average to the direction bank.
+Here $\operatorname{unit}(w)=w/\|w\|_2$ for nonzero $w$. We denote this predecessor-profiled estimator by D. The development estimator G uses a derivative at the cue's own projected value. Section~\ref{sec:ablation} compares them at the same online write address.
 
-\paragraph{When to write.}
-An eligible ID occurs at least twice in each of at least two reference questions at every checkpoint. We rank eligible IDs by baseline frequency, weighting the eight checkpoint--task means on MATH500 and AIME24 equally. Width is the number of IDs retained from the top of that common ranking. \IfFileExists{sections/width-global-method.tex}{\input{sections/width-global-method}}{D4 keeps \emph{Wait}, \emph{But}, space+\emph{Wait}, and \emph{Alternatively}.} Each checkpoint uses its own direction bank. The decoder samples $x_p$ as usual. If its ID is active, we change the preceding value before processing $x_p$ at each selected layer. The first prediction the write can affect is for $x_{p+1}$. This rule applies through the end of the response.
+\subsection{Applying the edit during decoding}
+We build directions once for the supported IDs. The \emph{width} sets how many IDs can trigger a write during decoding, with one active set shared across checkpoints and tasks. We require an ID to occur at least twice in each of at least two reference problems at every checkpoint. We rank eligible IDs by their baseline frequency, weighting the eight checkpoint--task means on MATH500 and AIME24 equally. \IfFileExists{sections/width-global-method.tex}{\input{sections/width-global-method}}{The four-ID policy (D4) retains \emph{Wait}, \emph{But}, space+\emph{Wait}, and \emph{Alternatively}.} Each checkpoint has its own learned directions. Inference uses a lookup at the sampled ID and requires no gradient computation.
 
-\paragraph{How to write.}
-For cue $r=x_p$, let $v=V_{\ell,h,p-1}$ be the predecessor's cached value at layer $\ell$ and KV head $h$, and let $g=\Gamma_{r,\ell,h}$ be that head's slice of the direction. Set $u=v/\|v\|_2$ and $\hat g=g/\|g\|_2$. We take the component of $\hat g$ tangent to the sphere at $u$, step along it, and restore the original radius:
+Whenever an active ID $r$ is sampled, we rotate the cached value immediately before it. At layer $\ell$ and KV head $h$, write $v=V_{\ell,h,p-1}$ and let $g$ be the corresponding slice of $\Gamma_{r,\ell}$. For $u=\operatorname{unit}(v)$ and $\hat g=\operatorname{unit}(g)$, the update is
 \begin{align}
  \tau &= \hat g-(u^\top\hat g)u, \label{eq:tangent}\\
- v' &= \|v\|_2\frac{u+\rho\tau}{\|u+\rho\tau\|_2},\qquad \rho=1. \label{eq:update}
+ v' &= \|v\|_2\,\operatorname{unit}(u+\rho\tau),\qquad \rho=1. \label{eq:update}
 \end{align}
-We replace $v$ by $v'$ and preserve its paired key. Degenerate heads retain $v$. In exact arithmetic $\|v'\|_2=\|v\|_2$ and the rotation angle is $\arctan(\rho\|\tau\|_2)$, at most $45^\circ$ here. The angle therefore depends on the head value and learned direction even at a common strength.
+The first step projects the learned direction onto the tangent plane at $u$. The second restores the original norm in exact arithmetic. The rotation is at most $45^\circ$ at this strength, with zero or degenerate heads left unchanged. The key stays fixed. We apply this rule throughout the generated response, including any eligible token in the final answer.
 
-\paragraph{What reaches a later token?}
-At layer $\ell$, query head $u$ reads from KV head $h(u)$. Let $i=p-1$ and $\Delta v_i=v'_i-v_i$. At any query row $t\ge p$, fix the query, keys and other values. In scaled dot-product attention \citep{vaswani2017attention}, the edited slot's weight and the change in head output are
-\begin{align}
- a^{u}_{t,i}&=\frac{\exp(q_t^u\!\cdot k_i^{h(u)}/\sqrt{d})}{\sum_{j\le t}\exp(q_t^u\!\cdot k_j^{h(u)}/\sqrt{d})},\nonumber\\
- \Delta o_t^u&=a^u_{t,i}\,\Delta v_i^{h(u)} .
+A stored edit can be read more than once. At a later query $t\ge p$, hold the query, keys and other values fixed. Let $\Delta V_{\ell,h,p-1}=v'-v$. For a query head $b$ that reads KV head $h(b)$, the direct change in head output is
+\begin{equation}
+ \Delta o_t^b=a^b_{t,p-1}\,\Delta V_{\ell,h(b),p-1},
  \label{eq:direct-read}
-\end{align}
-One DS7 head illustrates the scale of two reads (Figure~\ref{fig:framework}). The preceding period receives 14.36\% of this head's attention at \emph{Wait} and 3.57\% at the following comma. A single value displacement of norm 4.663 therefore contributes 0.670 and 0.166 in norm on these two fixed rows. In a running decoder, earlier edits can also change the queries and keys used downstream.
+\end{equation}
+where $a^b_{t,p-1}$ is the usual softmax attention weight on the predecessor \citep{vaswani2017attention}. In the trace in Figure~\ref{fig:framework}, the period receives 14.36\% of one head's attention at \emph{Wait} and 3.57\% at the following comma. Both queries read the same displacement with different weights. In free generation, earlier changes can also alter later queries and keys.
 
-Equation~\ref{eq:direct-read} suggests a control for the benefit of storing the edit. At each cue, we can instead add its immediate attention contribution to the current layer output, an activation that can itself affect later states \citep{rimsky2024steering}. A later query then reads the original predecessor value. With D4, both implementations agreed on the most likely next token at the first cue of all 22 reference traces (eleven per model). Their mean total variation distance there was 0.005\% in DS7 and 0.060\% in Q8. Over the next eight teacher-forced rows it rose to 2.80\% and 3.95\%. Section~\ref{sec:ablation} compares these two ways of writing the change under free generation.
-
-Algorithm~\ref{alg:g} gives the full procedure. If a request is preempted, the implementation rebuilds its cache by replaying retained tokens in causal order and counts each logical edit once. Appendix~\ref{app:implementation} lists the layers and runtime checks.
+This identity gives a control for persistence. At a cue we can instead add the same immediate contribution, after output projection, to the current layer output while leaving the cached value intact. On the first cue of all 22 fixed DS7 and Q8 reference traces, the two implementations gave the same most likely next token. The total variation distance between their distributions averaged 0.005\% at the cue and 2.80\% over the next eight reference rows for DS7. The corresponding Q8 means were 0.060\% and 3.95\% (Appendix~\ref{app:implementation}). Section~\ref{sec:ablation} tests the effect of that distinction on length and accuracy. Algorithm~\ref{alg:g} gives the procedure, including the order of sampling and writing.

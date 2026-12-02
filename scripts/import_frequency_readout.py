@@ -64,7 +64,7 @@ def render():
             for x in v:row.extend([pct(x['delta_pp'],True),pct(x['compression'])])
             row.extend([pct(sum(x['delta_pp'] for x in v)/2,True),pct(sum(x['compression'] for x in v)/2)])
             lines.append(' & '.join(row)+r'\\')
-    lines.extend([r'\bottomrule\end{tabular*}',r'\caption{Full-task ablations with eight draws per question. $\Delta A$ is paired accuracy change in points and $C$ is token compression in percent. Each task mean weights its two models equally. First cue allows zero or one write event per answer. Layer output applies the matched immediate displacement at each cue.}\label{tab:formal-mechanism}\end{table*}'])
+    lines.extend([r'\bottomrule\end{tabular*}',r'\caption{Full-task ablations with eight draws per question. Changes in accuracy $\Delta A$ (points) and tokens $C$ (percent saved) use the baseline paired in this ablation. Each task mean weights its two models equally. First cue allows zero or one write event per answer. At its own cues, the layer-output control matches the direct D4 contribution for the same local state.}\label{tab:formal-mechanism}\end{table*}'])
     (PAPER/'tables/cue-frequency-readout.tex').write_text('\n'.join(lines)+'\n')
     detail=[r'\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3.5pt}',r'\begin{tabular}{lllrrrrrr}\toprule',r'Model & Task & Condition & Correct / draws & Mean tokens & Events / draw & Cap & Gain & Loss\\\midrule']
     for i,k in enumerate(CELLS):
@@ -82,10 +82,11 @@ def render():
         return f"{min(vals):.2f}--{max(vals):.2f}"+r'\%'
     more=[cells[k]['arms']['D']['compression']-cells[k]['arms']['H']['compression'] for k in CELLS]
     lower=sum(cells[k]['arms']['D']['correct']<cells[k]['arms']['H']['correct'] for k in CELLS)
-    text=(f"The first-cue policy averages {min(f):.2f}--{max(f):.2f} writes per answer and saves {compression_span('F')} of tokens. "
-          f"D4 writes {min(d):.1f}--{max(d):.1f} times per answer and saves {compression_span('D')}. "
+    scope = 'all four settings' if lower == len(CELLS) else f'{lower} of the four settings'
+    text=(f"The first-cue policy averages {min(f):.2f}--{max(f):.2f} edited positions per answer and saves {compression_span('F')} of tokens. "
+          f"D4 edits {min(d):.1f}--{max(d):.1f} positions per answer and saves {compression_span('D')}. "
           f"Applying the matched change to the layer output at every cue saves {compression_span('H')}. "
-          f"Storing the change in the predecessor therefore buys {min(more):.2f}--{max(more):.2f} additional percentage points of compression, at a cost in correct answers in {lower} of the four settings "
+          f"Storing the change in the predecessor yields {min(more):.2f}--{max(more):.2f} additional percentage points of compression. The layer-output control retains more correct answers in {scope} "
           +r"(Table~\ref{tab:frequency-outcomes}).")
     (PAPER/'sections/cue-frequency-results.tex').write_text(text+'\n')
 if __name__=='__main__':

@@ -1,4 +1,11 @@
 \section{Experiments}
+\begin{table*}[!t]
+\centering\fontsize{10}{11.3}\selectfont\setlength{\tabcolsep}{2pt}
+\input{tables/benchmark}
+\caption{Eight draws per question. Ref. B gives accuracy (\%) and mean generated tokens. Each method gives its paired accuracy change $\Delta A$ (percentage points) and token compression $C$ (\%). Each model's Mean row weights its five tasks equally. ReBalance has no released direction for Qwen3-8B. Bold task entries meet both targets. \IfFileExists{tables/width-benchmark-macros.tex}{For the selected width, each setting uses the higher-accuracy treatment run and its paired B. Comparators use their benchmark run.}{For the three D4 settings evaluated twice, we retain the whole eight-seed run with higher D4 accuracy.}}
+\label{tab:benchmark}
+\end{table*}
+
 \paragraph{Paired generation.}
 Table~\ref{tab:benchmark} evaluates R1-Distill-Qwen-1.5B and -7B, Qwen3-8B and QwQ-32B on AIME24 and AIME25 (30 questions each), AMC23 (40), MATH500 (500) and GPQA-Diamond (198) \citep{lightman2024verify,rein2024gpqa}. Each intervention shares its baseline's question, prompt and sampling seed. We use the checkpoint's native chat template, prefill the assistant thinking prefix once, and draw eight answers per question at temperature 0.6 and top-$p=0.95$. We score every draw and count the entire response, including the final answer or any output that reaches the 32,768-token limit.
 
@@ -7,13 +14,6 @@ Each method is compared with unmodified decoding (B). Lin-adaptive scales a resi
 
 \paragraph{Metrics.}
 For each checkpoint--task pair, $\Delta A$ is the accuracy change in percentage points and $C=100(1-L_m/L_B)$ is token compression, using the method and baseline token totals on matched draws. The operating targets are $C\geq15\%$ and $\Delta A\geq-2$ points. Table~\ref{tab:method-summary} pools correct counts and token totals before computing rates. Its equal-setting means instead average the rates, giving an AIME setting the same weight as MATH500.
-
-\begin{table*}[!t]
-\centering\fontsize{9.5}{10.6}\selectfont\setlength{\tabcolsep}{2pt}
-\input{tables/benchmark}
-\caption{Eight draws per question. Ref. B gives accuracy (\%) and mean generated tokens. Each method gives its paired accuracy change $\Delta A$ (percentage points) and token compression $C$ (\%). Each model's Mean row weights its five tasks equally. ReBalance has no released direction for Qwen3-8B. Bold task entries meet both targets. \IfFileExists{tables/width-benchmark-macros.tex}{For the selected width, each setting uses the paired eight-draw round with higher treatment accuracy. Comparator methods use their benchmark draw.}{The three D4 settings evaluated twice use the draw with higher D4 accuracy.}}
-\label{tab:benchmark}
-\end{table*}
 
 \input{tables/method-summary}
 
@@ -25,8 +25,10 @@ Across 25,536 paired answers, D4 reduces mean length from 6,884 to 4,699 tokens 
 \IfFileExists{sections/width-global-comparisons.tex}{\input{sections/width-global-comparisons}}{\input{sections/comparison-readout}}
 \section{What Makes the Edit Work?}
 \label{sec:ablation}
+\IfFileExists{tables/cue-frequency-readout.tex}{\input{tables/cue-frequency-readout}}{\input{tables/d4-formal-mechanism-layout}}
+
 \paragraph{Where should we estimate the direction?}
-Both six-cue methods write to the predecessor with the same update. G6 learns the direction at the cue. D6 differentiates later reads of the predecessor's cached value. This changes both the profiled tensor and the gradient paths through later layers. D6 shortens outputs relative to G6 in all 20 settings, raising pooled compression from 23.17\% to 33.99\%. Accuracy falls in 15 settings, ties in one and rises in four (Appendix~\ref{app:matched-profile}).
+Both methods with the same six trigger IDs write to the predecessor with the same update. G6 learns the direction at the cue. D6 differentiates later reads of the predecessor's cached value. This changes both the profiled tensor and the gradient paths through later layers. D6 shortens outputs relative to G6 in all 20 settings, raising pooled compression from 23.17\% to 33.99\%. Accuracy falls in 15 settings, ties in one and rises in four (Appendix~\ref{app:matched-profile}).
 
 \paragraph{How many cues should trigger a write?}
 \IfFileExists{sections/width-global-selection.tex}{\input{sections/width-global-selection}}{%
