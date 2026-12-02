@@ -1,0 +1,10 @@
+\paragraph{Recipient and direction controls.}
+We compare four arms on 64 MATH training questions using DS7 and Qwen3-8B. All four arms share each question and seed. Starting from D4, we vary one component at a time: we apply the same bank to the cue's own projected value, or keep the predecessor address and substitute a random tangent direction. For the random control each head receives the rotation angle its learned direction would produce at that state, before BF16 rounding. Unmodified decoding supplies the paired baseline. The first contrast changes the recipient while holding the learned bank fixed. The second changes the direction at a matched local angle.
+
+\input{tables/d4-mechanism}
+
+\paragraph{Does a rotation of the same size suffice?}
+At the predecessor, the learned direction saves 20.17\% of tokens on DS7 and 31.41\% on Qwen3-8B. Replacing it with the angle-matched random direction saves 1.79\% on DS7 and lengthens Qwen3-8B outputs by 0.73\% (Table~\ref{tab:mechanism}). The random arm actually encounters more cues in both models: it makes 17.2 and 26.5 edits per response, compared with 10.0 and 12.8 for D4. Thus a perturbation of similar local size at these cues did little to shorten answers with this random bank.
+
+\paragraph{Does the recipient matter with the direction fixed?}
+Moving the learned edit from the cue's own value to its predecessor saves another 278 tokens per DS7 answer and 375 per Qwen3-8B answer. It also costs one and four correct draws, respectively, out of 256. The predecessor gives stronger length control in both models. The current value offers a milder operating point, particularly on Qwen3-8B, where it saves 23.24\% of tokens and gains four correct draws relative to baseline. All four arms finished within the generation allowance (Appendix Table~\ref{tab:mechanism-endpoints}).

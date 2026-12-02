@@ -1,0 +1,14 @@
+\begin{table*}[t]\centering\small
+\begin{tabular}{llrrrrrrr}\toprule
+Model & Condition & Correct / 256 & Mean tokens & Cap & Gain & Loss & Cues / draw & Edits / draw\\\midrule
+DS7 & Unedited & 240 & 3,208.4 & 0 & 0 & 0 & 18.3 & 0.0\\
+ & Previous, learned & 235 & 2,561.2 & 0 & 2 & 7 & 10.0 & 10.0\\
+ & Current, learned & 236 & 2,839.1 & 0 & 2 & 6 & 14.3 & 14.3\\
+ & Previous, random & 240 & 3,151.0 & 0 & 2 & 2 & 17.2 & 17.2\\
+\midrule
+Qwen3-8B & Unedited & 241 & 4,590.1 & 0 & 0 & 0 & 26.3 & 0.0\\
+ & Previous, learned & 241 & 3,148.6 & 0 & 1 & 1 & 12.8 & 12.8\\
+ & Current, learned & 245 & 3,523.4 & 0 & 4 & 0 & 15.5 & 15.5\\
+ & Previous, random & 245 & 4,623.5 & 0 & 5 & 1 & 26.5 & 26.5\\
+\bottomrule\end{tabular}
+\caption{Natural-generation mechanism study. Gain and loss count paired correctness flips relative to B. Counts of eligible cues and edits cover forwarded generated tokens. The cap is 32,768 new tokens.}\label{tab:mechanism-endpoints}\end{table*}

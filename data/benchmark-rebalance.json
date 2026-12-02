@@ -1,0 +1,118 @@
+{
+  "acceptance_sha256": "ebf5efbf5103a5e24d0f14c954e4d3f1dbd4299b08ab97ea93c0d3a8082a505c",
+  "excluded": "Qwen3-8B (separately reconstructed adaptation).",
+  "included_checkpoints": [
+    "ds15",
+    "ds7",
+    "qwq32"
+  ],
+  "rows": {
+    "ds15.aime24": {
+      "baseline_correct": 64,
+      "baseline_tokens": 4121378,
+      "correct": 64,
+      "n": 240,
+      "total_tokens": 3515905
+    },
+    "ds15.aime25": {
+      "baseline_correct": 56,
+      "baseline_tokens": 3756385,
+      "correct": 52,
+      "n": 240,
+      "total_tokens": 3155629
+    },
+    "ds15.amc": {
+      "baseline_correct": 233,
+      "baseline_tokens": 3159896,
+      "correct": 237,
+      "n": 320,
+      "total_tokens": 2232663
+    },
+    "ds15.gpqa": {
+      "baseline_correct": 492,
+      "baseline_tokens": 16088528,
+      "correct": 519,
+      "n": 1584,
+      "total_tokens": 14617197
+    },
+    "ds15.math500": {
+      "baseline_correct": 3366,
+      "baseline_tokens": 21507641,
+      "correct": 3387,
+      "n": 4000,
+      "total_tokens": 16772814
+    },
+    "ds7.aime24": {
+      "baseline_correct": 132,
+      "baseline_tokens": 3082169,
+      "correct": 121,
+      "n": 240,
+      "total_tokens": 3113473
+    },
+    "ds7.aime25": {
+      "baseline_correct": 94,
+      "baseline_tokens": 3459348,
+      "correct": 96,
+      "n": 240,
+      "total_tokens": 3366464
+    },
+    "ds7.amc": {
+      "baseline_correct": 282,
+      "baseline_tokens": 2083174,
+      "correct": 289,
+      "n": 320,
+      "total_tokens": 1828659
+    },
+    "ds7.gpqa": {
+      "baseline_correct": 746,
+      "baseline_tokens": 13929774,
+      "correct": 748,
+      "n": 1584,
+      "total_tokens": 12217049
+    },
+    "ds7.math500": {
+      "baseline_correct": 3737,
+      "baseline_tokens": 15865985,
+      "correct": 3727,
+      "n": 4000,
+      "total_tokens": 14470616
+    },
+    "qwq32.aime24": {
+      "baseline_correct": 189,
+      "baseline_tokens": 3258989,
+      "correct": 186,
+      "n": 240,
+      "total_tokens": 3086490
+    },
+    "qwq32.aime25": {
+      "baseline_correct": 165,
+      "baseline_tokens": 3742650,
+      "correct": 166,
+      "n": 240,
+      "total_tokens": 3612677
+    },
+    "qwq32.amc": {
+      "baseline_correct": 315,
+      "baseline_tokens": 2440251,
+      "correct": 310,
+      "n": 320,
+      "total_tokens": 2339712
+    },
+    "qwq32.gpqa": {
+      "baseline_correct": 1006,
+      "baseline_tokens": 14159786,
+      "correct": 995,
+      "n": 1584,
+      "total_tokens": 12684749
+    },
+    "qwq32.math500": {
+      "baseline_correct": 3884,
+      "baseline_tokens": 17211493,
+      "correct": 3875,
+      "n": 4000,
+      "total_tokens": 16494413
+    }
+  },
+  "scope": "Project evaluation using released ReBalance directions on these checkpoints.",
+  "source_table_sha256": "d0eb070281bb237a074dd2fc8f7758bbf05303bba9f5716d79a4a392713dec72"
+}

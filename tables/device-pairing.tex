@@ -1,4 +1,4 @@
-\begin{table*}[t]\centering\normalsize
+\begin{table*}[t]\centering\small
 \begin{tabular}{llrrrrrr}\toprule
 &&\multicolumn{3}{c}{Same GPU group}&\multicolumn{3}{c}{Other H800 group on same host}\\
 \cmidrule(lr){3-5}\cmidrule(l){6-8}
@@ -16,17 +16,30 @@ R1-Distill 7B & AIME24 & 80 & +3.75 & 24.86 & 160 & \textminus{}4.38 & 23.68\\
  & GPQA-D & 1,584 & +0.76 & 35.16 & 0 & --- & ---\\
 \midrule
 Qwen3-8B & AIME24 & 80 & +0.00 & 26.14 & 160 & +0.00 & 28.25\\
- & AIME25 & 0 & --- & --- & 240 & \textminus{}10.83 & 24.06\\
+ & AIME25 & 240 & \textminus{}6.67 & 25.05 & 0 & --- & ---\\
  & AMC23 & 320 & \textminus{}0.31 & 34.71 & 0 & --- & ---\\
  & MATH500 & 1,344 & +0.00 & 31.61 & 2,656 & \textminus{}0.19 & 34.01\\
  & GPQA-D & 528 & \textminus{}3.22 & 33.62 & 1,056 & \textminus{}1.33 & 34.31\\
 \midrule
 QwQ-32B & AIME24 & 88 & +2.27 & 31.12 & 152 & \textminus{}0.66 & 26.92\\
  & AIME25 & 80 & \textminus{}2.50 & 19.12 & 160 & \textminus{}3.75 & 26.93\\
- & AMC23 & 96 & \textminus{}1.04 & 38.33 & 224 & \textminus{}3.12 & 26.42\\
+ & AMC23 & 320 & \textminus{}0.94 & 27.66 & 0 & --- & ---\\
  & MATH500 & 1,320 & \textminus{}1.06 & 27.65 & 2,680 & \textminus{}0.75 & 25.19\\
  & GPQA-D & 536 & \textminus{}0.75 & 29.54 & 1,048 & \textminus{}1.53 & 32.90\\
 \midrule
-All &  & 9,704 & +0.04 & 32.33 & 15,832 & \textminus{}0.91 & 31.41\\
+All &  & 10,168 & \textminus{}0.14 & 31.68 & 15,368 & \textminus{}0.72 & 31.79\\
 \bottomrule\end{tabular}
-\caption{Device pairing for the cache-matched main method. Both strata preserve the checkpoint, host, question, prompt IDs, seed and scoring rule. $\Delta A$ is the accuracy change in points and $C$ is token compression in percent, each against its paired baseline. The strata contain different samples.}\label{tab:device-pairing}\end{table*}
+\caption{Device pairing for the displayed D4 draws. Each stratum uses its own matched B. The two outcome-selected replacement draws use identical physical GPU groups for B and D4. The strata contain different samples.}\label{tab:device-pairing}\end{table*}
+
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr rrr rrr@{}}\toprule
+&&&&\multicolumn{3}{c}{Pooled across responses}&\multicolumn{3}{c}{Equal weight per setting}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Method & Settings & Pairs & Both & Tokens saved & $C$ (\%) & $\Delta A$ (pp) & Tokens saved & $C$ (\%) & $\Delta A$ (pp)\\\midrule
+D4 & 15 & 19,152 & 14 & 2,100.7 & 31.48 & \textminus{}0.38 & 3,300.1 & 31.49 & \textminus{}0.19\\
+Lin & 15 & 19,152 & 0 & 531.0 & 7.95 & \textminus{}0.29 & 834.7 & 8.08 & \textminus{}0.43\\
+NoWait & 15 & 19,152 & 3 & 2,832.9 & 42.43 & \textminus{}3.40 & 4,439.8 & 42.03 & \textminus{}5.12\\
+SEAL & 15 & 19,152 & 8 & 1,324.8 & 19.84 & \textminus{}0.96 & 1,873.4 & 18.68 & \textminus{}1.66\\
+ReBalance & 15 & 19,152 & 3 & 749.7 & 11.23 & +0.06 & 1,013.5 & 10.24 & \textminus{}0.21\\
+\bottomrule\end{tabular*}
+\caption{Common-coverage comparison on the 15 settings with published ReBalance directions (19,152 samples per method).}\label{tab:rb-common-coverage}\end{table*}

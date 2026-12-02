@@ -1,70 +1,276 @@
-"""Render paired point estimates from verified counts."""
+"""Render the paired benchmark, its aggregation, and its device strata from verified counts."""
+import argparse
+import hashlib
 import json
 from pathlib import Path
-P=Path(__file__).resolve().parents[1]
-data=json.loads((P/'data/benchmark.json').read_text())['rows']
-selected_path=P/'data/selected-width.json'
-selected=json.loads(selected_path.read_text()) if selected_path.is_file() else None
-models=[('ds15','R1-Distill 1.5B'),('ds7','R1-Distill 7B'),('q8','Qwen3-8B'),('qwq32','QwQ-32B')]
-tasks=[('aime24','AIME24'),('aime25','AIME25'),('amc','AMC23'),('math500','MATH500'),('gpqa','GPQA-D')]
-s=[r'''\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
-\toprule
-&&\multicolumn{2}{c}{Baseline}&\multicolumn{2}{c}{G}&\multicolumn{2}{c}{Lin}&\multicolumn{2}{c}{NoWait}&\multicolumn{2}{c}{SEAL}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
-Model & Task & Acc. & Tokens & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\
-\midrule''']
-if selected:
-    s[0]=s[0].replace('{c}{G}', '{c}{D'+str(selected['width'])+'}')
-for ix,(m,name) in enumerate(models):
-    if ix:s.append(r'\midrule')
-    for j,(t,task) in enumerate(tasks):
-        row=data[m+'.'+t];b=row['B']
-        if t=='aime25' and m in ('ds7','q8'):task+=r'$^{*}$'
-        cols=[name if j==0 else '',task,f"{100*b['correct']/b['n']:.2f}",f"{b['total_tokens']/b['n']:,.0f}"]
-        for method in ('G','Lin','NoWait','SEAL'):
-            if method not in row:
-                cols.append(r'\multicolumn{2}{c}{---}');continue
-            x=selected['cells'][m+'.'+t] if selected and method=='G' else row[method];assert x['n']==b['n']
-            delta=100*(x['correct']-b['correct'])/x['n'];comp=100*(1-x['total_tokens']/b['total_tokens'])
-            better=100*(b['total_tokens']-x['total_tokens'])>=15*b['total_tokens'] and 100*(x['correct']-b['correct'])>=-2*x['n']
-            for value in (f'{delta:+.2f}',f'{comp:.2f}'):
-                shown=value.replace('-',r'\textminus{}')
-                cols.append(r'\textbf{'+shown+'}' if better else shown)
-        s.append(' & '.join(cols)+r'\\')
-s += [r'\bottomrule',r'\end{tabular*}']
-(P/'tables/benchmark.tex').write_text('\n'.join(s)+'\n')
 
-if selected:
-    # Keep the two device-pairing strata identifiable even when one cell has no such pairs.
-    device = [r'\begin{table*}[t]\centering\normalsize',
-              r'\begin{tabular}{llrrrrrr}\toprule',
-              r'&&\multicolumn{3}{c}{Same GPU group}&\multicolumn{3}{c}{Other H800 group on same host}\\',
-              r'\cmidrule(lr){3-5}\cmidrule(l){6-8}',
-              r'Checkpoint & Task & Pairs & $\Delta A$ & $C$ & Pairs & $\Delta A$ & $C$\\\midrule']
-    totals = {name: [0, 0, 0, 0] for name in ('same_gpu', 'other_gpu_same_host')}
+PAPER = Path(__file__).resolve().parents[1]
+DATA = PAPER / "data"
+TABLES = PAPER / "tables"
+MODELS = [("ds15", "R1-Distill 1.5B"), ("ds7", "R1-Distill 7B"),
+          ("q8", "Qwen3-8B"), ("qwq32", "QwQ-32B")]
+TASKS = [("aime24", "AIME24", 240), ("aime25", "AIME25", 240),
+         ("amc", "AMC23", 320), ("math500", "MATH500", 4000),
+         ("gpqa", "GPQA-D", 1584)]
+METHODS = ["D4", "Lin", "NoWait", "SEAL", "RB"]
+TITLES = {"D4": "D4", "Lin": "Lin", "NoWait": "NoWait", "SEAL": "SEAL", "RB": "ReBalance"}
+CELLS = {m + "." + t for m, _ in MODELS for t, _, _ in TASKS}
+RB_CELLS = {cell for cell in CELLS if not cell.startswith("q8.")}
+CHANGED = {"q8.aime25", "qwq32.amc"}
 
-    def device_metrics(n, correct_diff, tokens, base_tokens):
-        if not n:
-            return ['0', '---', '---']
-        return [f'{n:,}', f'{100*correct_diff/n:+.2f}'.replace('-', r'\textminus{}'),
-                f'{100*(1-tokens/base_tokens):.2f}'.replace('-', r'\textminus{}')]
 
-    for model, model_label in models:
-        for j,(task, task_label) in enumerate(tasks):
-            cell = selected['cells'][model+'.'+task]
-            columns = [model_label if j == 0 else '', task_label]
-            assert sum(s['n'] for s in cell['device_strata'].values()) == cell['n']
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write(path, contents):
+    if not path.exists() or path.read_text() != contents:
+        tmp = path.with_name("." + path.name + ".tmp")
+        tmp.write_text(contents)
+        tmp.replace(path)
+
+
+def write_json(path, value):
+    write(path, json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+
+
+def counts(row):
+    return {key: row[key] for key in ("n", "correct", "total_tokens")}
+
+
+def paired(method, baseline):
+    n = method["n"]
+    assert n == baseline["n"] and n > 0
+    assert all(isinstance(x, int) for x in (*counts(method).values(), *counts(baseline).values()))
+    assert 0 <= method["correct"] <= n and 0 <= baseline["correct"] <= n
+    assert 0 < method["total_tokens"] <= 32768*n and 0 < baseline["total_tokens"] <= 32768*n
+    return dict(n=n, correct=method["correct"], total_tokens=method["total_tokens"],
+                baseline_correct=baseline["correct"], baseline_tokens=baseline["total_tokens"])
+
+
+def measures(row):
+    n = row["n"]
+    saved = row["baseline_tokens"] - row["total_tokens"]
+    correct_diff = row["correct"] - row["baseline_correct"]
+    return dict(tokens_saved_per_response=saved/n, compression=100*saved/row["baseline_tokens"],
+                delta_pp=100*correct_diff/n,
+                passed=(100*saved >= 15*row["baseline_tokens"] and 100*correct_diff >= -2*n),
+                method_mean=row["total_tokens"]/n, baseline_mean=row["baseline_tokens"]/n,
+                method_accuracy=100*row["correct"]/n, baseline_accuracy=100*row["baseline_correct"]/n)
+
+
+def import_rebalance(folder):
+    source = folder / "TABLE_SOURCE.json"
+    acceptance = folder / "FINAL_ACCEPTANCE.json"
+    accepted, evidence = read(acceptance), read(source)
+    master = read(DATA / "benchmark.json")
+    assert accepted["method_cells"] == 80 and accepted["outputs"] == 102144
+    assert accepted["sources_sha"] == digest(source) == master["active_control_table_sha256"]
+    assert set(evidence["rows"]) == CELLS
+    rows = {}
+    for cell, entries in evidence["rows"].items():
+        baseline, obs = entries["B"], entries["RB"]
+        assert counts(baseline) == counts(master["rows"][cell]["B"])
+        assert obs["reconstructed"] == (cell not in RB_CELLS)
+        if cell in RB_CELLS:
+            row = paired(obs, baseline)
+            metric = measures(row)
+            for k in ("compression", "delta_pp"):
+                assert abs(metric[k]-obs[k]) < 1e-9
+            assert metric["passed"] == obs["passed"]
+            rows[cell] = row
+    assert set(rows) == RB_CELLS and sum(r["n"] for r in rows.values()) == 19152
+    write_json(DATA / "benchmark-rebalance.json",
+               dict(source_table_sha256=digest(source), acceptance_sha256=digest(acceptance),
+                    included_checkpoints=["ds15", "ds7", "qwq32"],
+                    scope="Project evaluation using released ReBalance directions on these checkpoints.",
+                    excluded="Qwen3-8B (separately reconstructed adaptation).", rows=rows))
+
+
+def collect():
+    benchmark = read(DATA / "benchmark.json")
+    original = read(DATA / "selected-width.json")
+    rep = read(DATA / "d4-three-cell-replication.json")
+    rb = read(DATA / "benchmark-rebalance.json")
+    assert original["width"] == 4 and set(rb["rows"]) == RB_CELLS
+    assert rb["source_table_sha256"] == benchmark["active_control_table_sha256"]
+    chosen = rep["outcome_selected_twenty_cells"]
+    assert set(benchmark["rows"]) == set(original["cells"]) == set(chosen) == CELLS
+    assert {k for k, r in chosen.items() if r["draw"] == 2} == CHANGED
+    assert {k for k, r in chosen.items() if r["was_repeated"]} == set(rep["cells"])
+    all_rows, draws, device = {}, {}, {}
+    for model, _ in MODELS:
+        for task, _, n in TASKS:
+            cell = model + "." + task
+            source = benchmark["rows"][cell]
+            base = counts(source["B"])
+            raw = original["cells"][cell]
+            chosen_row = chosen[cell]
+            if cell in rep["cells"]:
+                record = rep["cells"][cell]
+                assert chosen_row["draw"] == record["selected_round"]
+                latest = record["round" + str(chosen_row["draw"])]
+            else:
+                assert chosen_row["draw"] == 1
+                latest = raw
+            row = {k: chosen_row[k] for k in ("n","correct","total_tokens","baseline_correct","baseline_tokens")}
+            assert row == {k: latest[k] for k in row} and row["n"] == n
+            assert base["n"] == n and raw["baseline_correct"] == base["correct"] and raw["baseline_tokens"] == base["total_tokens"]
+            assert measures(row)["passed"] == chosen_row["pass_both"]
+            if cell in CHANGED:
+                assert latest["same_device_pairs"] == n
+                device[cell] = {"same_gpu": row}
+            else:
+                assert (row["baseline_correct"],row["baseline_tokens"]) == (base["correct"],base["total_tokens"])
+                device[cell] = {name:{k:v[k] for k in row} for name,v in raw["device_strata"].items()}
+            assert set(device[cell]) <= {"same_gpu","other_gpu_same_host"}
+            assert all(sum(st[k] for st in device[cell].values()) == row[k] for k in row)
+            all_rows[cell] = {"D4": row}
+            for method in ("Lin", "NoWait", "SEAL"):
+                all_rows[cell][method] = paired(source[method],base)
+            if cell in RB_CELLS:
+                rb_row=rb["rows"][cell]
+                assert (rb_row["n"],rb_row["baseline_correct"],rb_row["baseline_tokens"]) == (base["n"],base["correct"],base["total_tokens"])
+                all_rows[cell]["RB"] = rb_row
+            draws[cell] = dict(d4_draw=chosen_row["draw"],repeated=chosen_row["was_repeated"],
+                               comparator_B=base, different_paired_B=(cell in CHANGED))
+    agg = summarize([r["D4"] for r in all_rows.values()])
+    expected = rep["twenty_cell_summaries"]["best_of_two"]
+    assert agg["n"] == expected["n"] and agg["joint"] == expected["joint"]
+    assert agg["correct"] == expected["correct"] and agg["baseline_correct"] == expected["baseline_correct"]
+    assert abs(agg["pooled"]["delta_pp"]-expected["delta_pp"])<1e-10
+    assert abs(agg["pooled"]["compression"]-expected["compression"])<1e-10
+    return all_rows,draws,device
+
+
+def summarize(rows):
+    assert rows
+    totals={k:sum(row[k] for row in rows) for k in ("n","correct","total_tokens","baseline_correct","baseline_tokens")}
+    each=[measures(r) for r in rows]
+    keys=("tokens_saved_per_response","compression","delta_pp","baseline_mean","method_mean",
+          "baseline_accuracy","method_accuracy")
+    pooled=measures(totals)
+    return dict(settings=len(rows),joint=sum(m["passed"] for m in each),**totals,
+                pooled={k:pooled[k] for k in keys},macro={k:sum(m[k] for m in each)/len(each) for k in keys})
+
+
+def sign(value):
+    return f"{value:+.2f}".replace("-",r"\textminus{}")
+
+
+def pct(value):
+    return f"{value:.2f}".replace("-",r"\textminus{}")
+
+
+def main_table(rows,draws):
+    s=[r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr*{5}{r@{\,}r}@{}}",
+       r"\toprule", r"&&\multicolumn{2}{c}{Ref. B}&" +
+       " & ".join(r"\multicolumn{2}{c}{" + TITLES[a] + "}" for a in METHODS) + r"\\",
+       r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}",
+       r"Model & Task & Acc. & Tokens & "+" & ".join([r"$\Delta A$ & $C$"]*len(METHODS))+r"\\\midrule"]
+    for i,(m,title) in enumerate(MODELS):
+        if i:s.append(r"\midrule")
+        for j,(t,label,n) in enumerate(TASKS):
+            cell=m+"."+t;base=draws[cell]["comparator_B"]
+            # Such rows display the comparator baseline; the D4 baseline override is printed below.
+            c=[title if j==0 else "",label,f"{100*base['correct']/n:.2f}",f"{base['total_tokens']/n:,.0f}"]
+            for a in METHODS:
+                if a not in rows[cell]:
+                    c.append(r"\multicolumn{2}{c}{---}");continue
+                metric=measures(rows[cell][a])
+                pair=[sign(metric["delta_pp"]),pct(metric["compression"])]
+                if metric["passed"]:pair=[r"\textbf{"+v+"}" for v in pair]
+                if a=="D4" and cell in CHANGED:pair[-1]+=r"$^{\dagger}$"
+                c.extend(pair)
+            s.append(" & ".join(c)+r"\\")
+    qb,qa=rows["q8.aime25"]["D4"],rows["qwq32.amc"]["D4"]
+    s += [r"\bottomrule\end{tabular*}",
+          r"\par\smallskip\parbox{\textwidth}{\footnotesize\raggedright "+
+          r"$^{\dagger}$The D4 baseline has "+
+          f"{qb['baseline_correct']}/{qb['n']} correct and {qb['baseline_tokens']/qb['n']:,.0f} tokens on Qwen3-8B/AIME25, and "+
+          f"{qa['baseline_correct']}/{qa['n']} and {qa['baseline_tokens']/qa['n']:,.0f} on QwQ-32B/AMC23. "+
+          r"Other methods use the displayed reference B. A dash marks the Qwen3-8B ReBalance adaptation omitted from this comparison.}"]
+    write(TABLES/"benchmark.tex","\n".join(s)+"\n")
+
+
+def summary_table(summary,common):
+    rows=[r"\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}",
+          r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr rrr rrr@{}}\toprule",
+          r"&&&&\multicolumn{3}{c}{Pooled across responses}&\multicolumn{3}{c}{Equal weight per setting}\\",
+          r"\cmidrule(lr){5-7}\cmidrule(l){8-10}",
+          r"Method & Settings & Pairs & Both & Tokens saved & $C$ (\%) & $\Delta A$ (pp) & Tokens saved & $C$ (\%) & $\Delta A$ (pp)\\\midrule"]
+    for a in METHODS:
+        m=summary[a];c=[TITLES[a],str(m["settings"]),f"{m['n']:,}",str(m["joint"])]
+        for typ in ("pooled","macro"):
+            v=m[typ];c.extend([f"{v['tokens_saved_per_response']:,.1f}".replace("-",r"\textminus{}"),pct(v["compression"]),sign(v["delta_pp"])])
+        rows.append(" & ".join(c)+r"\\")
+    rows.append(r"\bottomrule\end{tabular*}")
+    if common:
+        rows.append(r"\caption{Common-coverage comparison on the 15 settings with published ReBalance directions (19,152 samples per method).}"+
+                    r"\label{tab:rb-common-coverage}\end{table*}")
+    else:
+        rows.append(r"\caption{Savings in generated tokens per response relative to each method's paired baseline. "+
+            r"Columns give token compression ($C$) and accuracy change ($\Delta A$, percentage points). "+
+            r"The \emph{Both} column counts settings meeting both targets. ReBalance covers three checkpoints; "+
+            r"Table~\ref{tab:rb-common-coverage} restricts all methods to its 15 settings.}"+
+            r"\label{tab:method-summary}\end{table*}")
+    return "\n".join(rows)+"\n"
+
+
+def device_table(grouped):
+    rows=[r"\begin{table*}[t]\centering\small",r"\begin{tabular}{llrrrrrr}\toprule",
+          r"&&\multicolumn{3}{c}{Same GPU group}&\multicolumn{3}{c}{Other H800 group on same host}\\",
+          r"\cmidrule(lr){3-5}\cmidrule(l){6-8}",r"Checkpoint & Task & Pairs & $\Delta A$ & $C$ & Pairs & $\Delta A$ & $C$\\\midrule"]
+    totals={"same_gpu":[],"other_gpu_same_host":[]}
+    def fields(xs):
+        if not xs:return ["0","---","---"]
+        value=summarize(xs);return [f"{value['n']:,}",sign(value["pooled"]["delta_pp"]),pct(value["pooled"]["compression"])]
+    for i,(m,title) in enumerate(MODELS):
+        if i:rows.append(r"\midrule")
+        for j,(t,label,_) in enumerate(TASKS):
+            cell=m+"."+t;c=[title if j==0 else "",label]
             for name in totals:
-                st = cell['device_strata'].get(name)
-                counts = ([st['n'],st['correct']-st['baseline_correct'],st['total_tokens'],st['baseline_tokens']]
-                          if st else [0,0,0,0])
-                columns.extend(device_metrics(*counts))
-                totals[name] = [a+b for a,b in zip(totals[name],counts)]
-            device.append(' & '.join(columns)+r'\\')
-        device.append(r'\midrule')
-    pooled = ['All', '']
-    for counts in totals.values():
-        pooled.extend(device_metrics(*counts))
-    device.extend([' & '.join(pooled)+r'\\',r'\bottomrule\end{tabular}',
-                   r'\caption{Device pairing for the cache-matched main method. Both strata preserve the checkpoint, host, question, prompt IDs, seed and scoring rule. $\Delta A$ is the accuracy change in points and $C$ is token compression in percent, each against its paired baseline. The strata contain different samples.}\label{tab:device-pairing}\end{table*}'])
-    (P/'tables/device-pairing.tex').write_text('\n'.join(device)+'\n')
+                v=grouped[cell].get(name)
+                if v:totals[name].append(v)
+                c.extend(fields([v] if v else []))
+            rows.append(" & ".join(c)+r"\\")
+    c=["All",""]
+    for name in totals:c.extend(fields(totals[name]))
+    rows.extend([r"\midrule"," & ".join(c)+r"\\",r"\bottomrule\end{tabular}",
+                 r"\caption{Device pairing for the displayed D4 draws. Each stratum uses its own matched B. "+
+                 r"The two outcome-selected replacement draws use identical physical GPU groups for B and D4. "+
+                 r"The strata contain different samples.}\label{tab:device-pairing}\end{table*}"])
+    return "\n".join(rows)+"\n"
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--import-rebalance", type=Path, help="Verified replacement-aware B/G/Lin/ReBalance source folder")
+    args=parser.parse_args()
+    if args.import_rebalance:import_rebalance(args.import_rebalance)
+    rows,draws,device=collect()
+    summary={a:summarize([v[a] for v in rows.values() if a in v]) for a in METHODS}
+    common={a:summarize([v[a] for k,v in rows.items() if k in RB_CELLS]) for a in METHODS}
+    assert all(v["n"]==19152 and v["settings"]==15 for v in common.values())
+    assert all(v["n"]==(19152 if a=="RB" else 25536) for a,v in summary.items())
+    provenance={f:digest(DATA/f) for f in ("benchmark.json","selected-width.json","d4-three-cell-replication.json","benchmark-rebalance.json")}
+    write_json(DATA/"benchmark-method-summary.json",dict(
+        definitions=dict(pooled_savings="(sum baseline tokens - sum method tokens) / sum pairs",
+                         macro_savings="unweighted mean across model-task cells of paired mean token savings",
+                         pooled_compression="100 * (1 - sum method tokens / sum matched baseline tokens)",
+                         macro_compression="unweighted mean of within-setting compression percentages",
+                         pooled_accuracy_change="100 * sum of correct count differences / sum pairs",
+                         macro_accuracy_change="unweighted mean of within-setting accuracy differences, in percentage points"),
+        coverage=summary,common_15=common,common_15_settings=sorted(RB_CELLS),sources_sha256=provenance,
+        d4_draws=draws,method_specific_paired_rows=rows))
+    main_table(rows,draws)
+    write(TABLES/"method-summary.tex",summary_table(summary,False))
+    write(TABLES/"device-pairing.tex",device_table(device)+"\n"+summary_table(common,True))
+
+
+if __name__=="__main__":
+    main()

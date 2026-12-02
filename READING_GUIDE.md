@@ -1,6 +1,6 @@
 # 论文叙事与选型的作者阅读索引
 
-主会组取 ACL 2025 七篇、ACL 2026 九篇长文；机制与对照组二十篇，含其他同行评议场合及作者预印本。两组按标题和原文去重，共三十六篇。对照方法维持 NoWait、SEAL 和 Lin-adaptive。
+主会组取 ACL 2025 七篇、ACL 2026 九篇长文；机制与对照组二十篇，含其他同行评议场合及作者预印本。两组按标题和原文去重，共三十六篇。主表比较 NoWait、SEAL、Lin-adaptive，以及三个有发布向量的检查点上的 ReBalance。
 
 ## 采纳到稿件的修改
 
@@ -53,3 +53,11 @@
 - [Prune to Probe: Causal Decision-Stability Probes for Efficient Reasoning](https://arxiv.org/pdf/2611.11034)，arXiv 2026。
 - [Adaptive Entropy-Sparing for Efficient Reasoning](https://arxiv.org/pdf/2611.11901)，arXiv 2026。
 - [Fewer Tokens, Smaller Cache: Reward-Coordinated Efficient Reasoning](https://arxiv.org/pdf/2608.04771)，arXiv 2026。
+
+## 这轮复读具体改变了什么
+
+本轮回到六篇 ACL 主会正文及附表（CoT-Valve、TLDR、MTI、DTSR、ETR、Whisper），以及 Lin-adaptive、ReBalance、SEAL 和 NoWait 的原始实验协议。以下三处改动直接影响论文所能支持的结论。
+
+1. **引言先区分采样和读取。** DTSR 用反思表达触发“是否已经能作答”的判断。我们的额外自由度发生在词已选定之后：前一缓存仍可改变当前查询的读取。这个差异落实到 Figure 1、预备研究与方法中的同一个解码时刻。[DTSR，第 3 页](https://aclanthology.org/2026.acl-long.1080.pdf#page=3)
+2. **用同强度反例检验机制。** CoT-Valve 的实验把“最佳准确率”和“最短输出”分开；TLDR 在相近压缩水平下给出对照。这促使我们比较每头旋转角匹配的随机切向方向，并保留其精度和输出长度。如果随机方向也压缩，自然生成比较必须说明学习方向在哪些读数上还能提供额外收益。[CoT-Valve，表 7–8](https://aclanthology.org/2025.acl-long.300.pdf#page=8) · [TLDR，表 2](https://aclanthology.org/2026.acl-long.1856.pdf#page=7)
+3. **让比较方法拥有自己的适用条件。** SEAL 的采样附表比其贪心主表更接近本文的生成条件。ReBalance 按三个有发布方向的评测检查点报告，并给 D4 在同一范围上的读数。正文比较的是当前工作点的 token 和正确率；端到端延迟以及等压缩预算的比较是不同的问题。[SEAL，附表 10](https://arxiv.org/html/2504.07986) · [ReBalance 作者仓库](https://github.com/yu-lin-li/ReBalance)

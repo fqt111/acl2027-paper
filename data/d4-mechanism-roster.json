@@ -1,0 +1,519 @@
+{
+  "input_roster_sha": "0a8c5c0606ffcee26155f847dd8c3bed3d35d8ed3ae417bab43686227c024b39",
+  "members": [
+    {
+      "level": "Level 5",
+      "ordinal": 0,
+      "problem_sha256": "d10e6f5307191cb9e7c31ca39d86ee5d6759d80a279be8682f1762b9c2cf0633",
+      "solution_sha256": "62776d7f84f8269e3ce955dfd907eed1e920756f7cfbd1a47e28038675db9356",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/886",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 1,
+      "problem_sha256": "fe4a2c37de78a0be32c516b7f413a002111846faf54b90d1ffdde84278af2c13",
+      "solution_sha256": "efe71a0f1bcaefe721406a1d293a6e46f2cdef878bfcfc3edee39693927fccdc",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/1131",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 2,
+      "problem_sha256": "77084a7a99a75182af075bb3edd995512b7ffa530b02cc51d753eda5b21ff8bc",
+      "solution_sha256": "d7b664395e7372bab034d228977e1ac7cdaa1886a11077e0204ca33ff701b942",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/271",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 3,
+      "problem_sha256": "70ac81560f5aa0b261f57e8ab9c186627842c9450d1314508b6c92bb8425ccf3",
+      "solution_sha256": "035d174b17a49b638cc26b1be1839a3650410da584618ad995bfca2841eded78",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/geometry/train/683",
+      "subject": "Geometry"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 4,
+      "problem_sha256": "4172253be3c790683c7ce4158dfd6061d60c99576bf3eb39083d922f3c76e655",
+      "solution_sha256": "b46529a4f4652464d42ca58a1ef7a1d8a386fceedcd5c8958b49cd86bf2c24bf",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/925",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 5,
+      "problem_sha256": "7d347b03f016e2272a5c5f1a164b96f14897a644f39a57be0429b11851fbf881",
+      "solution_sha256": "74a8f124aef3fce6a79c08e45335a48f4afe9fb0a57c27002dc5f46c7b0a8bfc",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/433",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 6,
+      "problem_sha256": "f5e0cfce807bfaa5d482cae6b93d523c5ba4e3c254a54c4be3565e04871b9c55",
+      "solution_sha256": "cc1fd4e9ba21adde10a0099678cd81dbe760cd3fe0ffa6c14889a374db855e57",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/1169",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 7,
+      "problem_sha256": "108a51fd9fe4ea3c0354a5e5e89b3c851664b620a7928ac449ae3b823edd8770",
+      "solution_sha256": "13a34dcaaaf2fb71aef629f1f7aee86fb45b8780de153709e805689ffa7e2413",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/386",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 8,
+      "problem_sha256": "4f4e725ee13e9894016bab305b1220472e31b40eb89ba0e192ce68cb4f045ca9",
+      "solution_sha256": "1fdad99a1c5b93112d6ccdb7f247f271dd47fdb55aba5b847277d63e8469abfc",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/geometry/train/818",
+      "subject": "Geometry"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 9,
+      "problem_sha256": "59f19a2467550e577d447447301c6946f3a37bc1d749a4c70689cbcacef3460c",
+      "solution_sha256": "341d8facff2553c67d4559dfcb066634dad2e5252e96751382dd18294fa0487e",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/141",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 10,
+      "problem_sha256": "c161b02a9f54f7aa7d684f56dba364f7dc502e81709d5e30c6aa45ce036e79d3",
+      "solution_sha256": "a9e88671d3372070ad5784252359e88dabdf5c2902b27f0de56c5e68d5d2e45e",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/638",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 11,
+      "problem_sha256": "3af89ca1f510308ed5effae55adc15c544712d641c56e6f765fb270d8e7df555",
+      "solution_sha256": "68e8d64ba84adf22acfda413074cbd261938e37f358ac9529247ee758e2ae988",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/821",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 12,
+      "problem_sha256": "d25999a418fe4b2c333382609eaa44c44fde324e007e7adc89306db9bc49ba9a",
+      "solution_sha256": "26af07f5072009e57e08297e364aef5606d0d1d14d564adb5ea14b025e2e1dbb",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/703",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 13,
+      "problem_sha256": "8bd11b65ccaa372e11ee734ea29dfa5c855a67ce8db1df5e60c215100829a22d",
+      "solution_sha256": "d86d45f14cce32c9da822b0062d748a615d6bc56f6bd0cd71af6ec80e2854097",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/577",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 14,
+      "problem_sha256": "c3306daf78d0a9a4cc73258668591411add271d3203d99d691505ab2a678571b",
+      "solution_sha256": "c38e9eba0d2adbc8b6e053a97ee66cc2fffb0c605d933b9ecbe779c9d36d4a0b",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/456",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 15,
+      "problem_sha256": "57526cdbda58a51062b40c8258b0bcc75aad516e80b5e16a98cf59d06eeb2957",
+      "solution_sha256": "12c651f4e4572f2ed228efe29a11afad37e1a3d9254acc5bca3629623ff60cfe",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/geometry/train/510",
+      "subject": "Geometry"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 16,
+      "problem_sha256": "a9f658a7838665eba8c6dd81fa904cf8b5bf1d962aa5e4c4074214af20a7da4d",
+      "solution_sha256": "37487d344ccabfc263e4cd3052df65d7cc4912e9cb6f8a780a700b51fe09bac3",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/92",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 17,
+      "problem_sha256": "836addb19e916e4ee579baf286fd92a00cc8fd8c49e377629cd0591b72f24745",
+      "solution_sha256": "d3adfe1c6fe696aa466530f870c9df6c0ebde7de280eb7d499a51b6e0361fd8c",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/1411",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 18,
+      "problem_sha256": "aa61407a5f753d1d4b8e3321bc5c339fecbe3a1f5a9d6fc5a0f947b6e50483c8",
+      "solution_sha256": "886a866915ddc2e49cad6f135d62cdb24c0b5508812af3f926258b1b347ef562",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/659",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 19,
+      "problem_sha256": "c0a38eab4d9571ac54f84b48991ad16ba24fb8a481eb77d18bf687849373f74c",
+      "solution_sha256": "4287ccfcae6b50d3dc66ca4606d06e5e571ac4eb5fc741fe6995f24bbe492294",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/440",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 20,
+      "problem_sha256": "d3999e9a9ba875ca1767786c36ec087f8e587b87302f5f6916063a1f54eeb008",
+      "solution_sha256": "5735098ba5d2a19e5de2970fc2c04f0678f89d2df572abb160e361a16d38668a",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/143",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 21,
+      "problem_sha256": "a88612abb27207ce83b9d7795f2c4cf26b98e94206253cff58429b36651f1cfa",
+      "solution_sha256": "ea7c530c2b7bccfd27bb206f3f3acb0e72461eba2928aba6017809aa69abc1cf",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/905",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 22,
+      "problem_sha256": "b2b9a71baa064090db7a1ba4e27eaa61fc8f3fa80c278e5a3cdb151e23ae87ff",
+      "solution_sha256": "b163c75c517b24228410120f3f377921ec742cb26f226f932d6fb7e18f55736d",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/439",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 23,
+      "problem_sha256": "7d32e2ce0c316565aff88243d4676eaef5b7fa05936fe94204168da7dfb0f7c2",
+      "solution_sha256": "0f5c20fb96829e11a71d6f59e97384fccbebe62cf49560c8dab84aced4bf3f5c",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/696",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 24,
+      "problem_sha256": "a541578e8265faaf32c0cee40388c8a9a0c3e1f387e92d2996bbea6352a6d17c",
+      "solution_sha256": "1477a2e24140a5098197d5cc4cbc25c249e0760772b00ce73a22f42a3018a85f",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/1081",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 25,
+      "problem_sha256": "ba26b7ec065a13d0190100d9a286510e0c4ead2aeddebcce58a45a651f2ed007",
+      "solution_sha256": "322eb33947231b7c37112778cf27aa70199c34189119d9aa272583001876ceed",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/624",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 26,
+      "problem_sha256": "b2102554c4819be03c8a985bf78e5b7534658a4883a8a2b00d223ba05dd1bf23",
+      "solution_sha256": "86e14641b200271398f63801a98095caff1a16b1aacc33323df06245b090113c",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/362",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 27,
+      "problem_sha256": "bb315ca40ffe6081b5ba05182eb2f32df93ba93d6fd45d34afe28e190e188bef",
+      "solution_sha256": "b898395d06b488e9878a485bd5e346682249ad615fb57c6703062280f814ac67",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/363",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 28,
+      "problem_sha256": "9f2732b768a90ac9d4e34fe0414c1a3222cfb09556dae557f28346a6b48320a0",
+      "solution_sha256": "ed969481d352772619b4bc268a7fe68088c9d37e5ad868f5bbc672660f49b80b",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/565",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 29,
+      "problem_sha256": "2ea24e6b0620fe0980928c895945387d6ce75b8721523df47fd37d59c5d12772",
+      "solution_sha256": "fa48d2344e7b62affa7740390a11f71b9448c1ad6f6f7d27d24076c0c46e8ffa",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/414",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 30,
+      "problem_sha256": "28239e4f9e829b5fbe0998feb91948094f5a8b6c35f7dfaf7fbd3c89e7a472c3",
+      "solution_sha256": "7c18663fa612e74ab5af0eb311eaa55c45d3d6f4b27fa145d2a05c43c26a2621",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/531",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 31,
+      "problem_sha256": "24381089b27bc78006c2311f86cfd8050b2f9e7c56861b8221b4ad244627cf0b",
+      "solution_sha256": "7a9b6ae710bcb77148c50a83a12827ffcd8d9e3a378316747f9f38f77ee21e16",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/609",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 32,
+      "problem_sha256": "51d2045068881248fcd2378e9d0b18c1e362231cbfc36f2dd707a8a928c856b7",
+      "solution_sha256": "03b1f96c14f87aed16ad0fb9fb544de7f8c84cac8e4130a063bba5487c6866b2",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/335",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 5",
+      "ordinal": 33,
+      "problem_sha256": "8bd69b4b6440c2f9e0fe5e48f29a2c1678da8f4beae320af02efc22761fa02af",
+      "solution_sha256": "98880786270ae0114f1c7d3c0f32f4b5f2d1f959f783d6242f6f592365063759",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/623",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 34,
+      "problem_sha256": "72819fb4ba7ffdcd6d7899593a2f2e98a270d00fc32df6fb2c146310127de8cf",
+      "solution_sha256": "3b805671cb64538c3fd173f0afc9864c367fd3315ed6d522d2becc5bdb06f5f3",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/711",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 35,
+      "problem_sha256": "b6224791357663632059519289befe9f7986202f2ae635e07b9642dfa1ca826c",
+      "solution_sha256": "f83afec0bef54c60151bcea923de13ad85091e5707a459ed5d720a872fcece4a",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/741",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 36,
+      "problem_sha256": "0d8683dd154072c9e3ca66e429885f94c7bd3b168b7e7d67dbae6a3ca66daa65",
+      "solution_sha256": "ec0a2f21fc1ddb1bc79e7bd78dc0bbfd616854d74ce4cd2df19c5e0bd0824376",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/654",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 37,
+      "problem_sha256": "bdf558b34e2563ce67e377f8cf65c97f13f608770165fd7f2b38e090a2f899bf",
+      "solution_sha256": "4759131b4af7f571a36f7f542f7c576cdff9234129a6cf7a53ebfb5990c66eea",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/1034",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 38,
+      "problem_sha256": "89f291a9a6b63040317c5e40082b2101ec58509d3530488078a42ce1d3cc28d6",
+      "solution_sha256": "0db9c7ff7a2b2c8b429866517ca9976691f759cd5bfd728aa642c83be53dc677",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/1125",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 39,
+      "problem_sha256": "7d4400e476e1255b46eeeb1c79ebccc13844cf2a4cbea703cbd8057ac99e692b",
+      "solution_sha256": "868f3a03c01965f6bf16b6399241a826a01920151a035dde5b63788d126abeb7",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/658",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 40,
+      "problem_sha256": "9c0ecdd564013a828f2ab403dfa0f36eb64eb54add73407f1d9dd0386e3630ad",
+      "solution_sha256": "6747cf43f7c4efb8982eee32e42e3fe5981bb5a5df723711c084b6e383091ef7",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/356",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 41,
+      "problem_sha256": "4040cf32b3c4a099a80a9f9a523072203c37c9ab9783d0169779579aaf31dbb8",
+      "solution_sha256": "dd8cae98e5666582d52ef6ae5815ca30df4bfa228c1310ec358dc6c23d23ee74",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/1645",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 42,
+      "problem_sha256": "edc4964f4a94cb4ad9ff6c95095173079d9bb12e25c6ae43022b280b5dbf565c",
+      "solution_sha256": "6aa07ec54bac2126ab4fee91914561f862bcd13238afd249f6250533cfcd0532",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/216",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 43,
+      "problem_sha256": "8766899d92b384c24ed10cce2f91ab4ced92f63c83cc0b063a4e98d3d438a040",
+      "solution_sha256": "864fe77632534df592ec42a1912be59f9f3c251ccbd1001a8f9127d635a51d11",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/1737",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 44,
+      "problem_sha256": "a9ad6dd3ce5b6816f98843b12d4ecd64b414402444a0bee42cdd449e9a909718",
+      "solution_sha256": "984397fd469dac256f8401725bd2ea469c4a9b00848f22d18dd110107de22ef8",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/257",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 45,
+      "problem_sha256": "2f42ef5c94eae634784a7d72fceec7d7b8ac72d55a5a50d3e5a9eebeecc10259",
+      "solution_sha256": "618153bdec3cc0001b3af1a5d58680d80baa598169334f801f3f12bc2e2382f9",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/338",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 46,
+      "problem_sha256": "4bfd9674946280989ab718d58e4aad0db6ed1ad88c0a75353f556abcd4dcbd5d",
+      "solution_sha256": "31cf209a5ccd3d6eab6d4d020532a36842e1a16ece05735a6c9c9bdd1d04eec4",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/192",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 47,
+      "problem_sha256": "c93ef863dfeed1931c1a461e9e69fd812f29ad08fca932b8b1f363b86e0b53d2",
+      "solution_sha256": "c472554281034539d89caff611b3b433a549cbef91a33eb1343714401e945a6c",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/739",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 2",
+      "ordinal": 48,
+      "problem_sha256": "1ca88f5ae42fd8d58499f02f4ab02bdd915b619ebfadc549ca51af63f040f1ad",
+      "solution_sha256": "a805d2de44ae1d0b2e779f8a4b924ec0289cd3a722fb81b69b51a4960b9c889d",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/630",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 49,
+      "problem_sha256": "67eec8bf19c501e99494774e66db1919c9c52c8a37122830953735a8547e0d63",
+      "solution_sha256": "87a2513d3a4b7e418f5cdcaa60a805d54015278e253a1ac0a3b34f88f8ff596d",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/494",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 50,
+      "problem_sha256": "8b9e62c2bda8a446c6c5c97e1b688090705316c1f48d9690631878526535cbd3",
+      "solution_sha256": "f336a5e0b1f16e5abf71f3adcc624bc99200663a9e64ad45290f49a1196be6a2",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/483",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 51,
+      "problem_sha256": "9ef31bd3cd8c397c7de18ba26789d35f353af2fd022ee1c434810e60650ca6d2",
+      "solution_sha256": "2ae10d403f30b13d8f5fd620cad493656f09caa90a66de423ebe6c3745862b63",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/precalculus/train/691",
+      "subject": "Precalculus"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 52,
+      "problem_sha256": "4535728215d18e76bde30f429d191ee3ff752f083a4e6453ec337a7e9c23fe10",
+      "solution_sha256": "8c0499e05e1dd10f5056273090c6ae7ae7f4f2975ff9d26f7947ee159b5416d4",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/654",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 53,
+      "problem_sha256": "dc6e9f2ab3509829e28ce631f79a82cc24404f0f9a8de4df7f32ae4444f30165",
+      "solution_sha256": "3c3be9209d1666d8923bf1284da3d77bf62363c3f6576b73880d26c0882543c3",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/38",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 54,
+      "problem_sha256": "38ecefb8a4bed10c8c9a5e6de1e1a5d3e33ea7f1c00ed0357ad47e1255c0c18a",
+      "solution_sha256": "553d31ea1ec828a05e64a64bf826fa7e8103accbef7884bb2689ab5d7c2edfaa",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/911",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 3",
+      "ordinal": 55,
+      "problem_sha256": "e32f8808d336be285baec60778a0fbf5781b3a6c108e4aa33a1d24f404335582",
+      "solution_sha256": "df8f6e4069438ec475de0b00d81040fa8d26b5ca34f7f725d67a6448875cc229",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/390",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 56,
+      "problem_sha256": "fd67c981b61bb3e43a06a6d59cfb3cdfb47761e6a6b53b4b2c171a75c023b22f",
+      "solution_sha256": "693a829e2fbebca6cd8ef549c5a6188f127a9c51309b4e8897c5a23aa3af5794",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/566",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 57,
+      "problem_sha256": "48abb46c826dcf48d940dec903bc878cc11026dbf62ed112cfd4e1f9045d6525",
+      "solution_sha256": "08dac07bd4ce9cfc7dc6bce0b4cd395cc0580c133b21efc695ab4095e44ca7d4",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/prealgebra/train/1131",
+      "subject": "Prealgebra"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 58,
+      "problem_sha256": "b33c624a366339dbe1de5898fc7820cf52947deca77e11ee28c4426cb2b242f8",
+      "solution_sha256": "bcf8bba1f9cbcda11ef0e3bef3b17c6f4f932209ece3ce6196872373f85f705f",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/number_theory/train/382",
+      "subject": "Number Theory"
+    },
+    {
+      "level": "Level 4",
+      "ordinal": 59,
+      "problem_sha256": "bf60ebc3a9f9b950916b4772ac16d2968927d2a5bd4516a30c50413060f153e3",
+      "solution_sha256": "84ebdefb459fb396059f2b661951c15839d3a7c7f3a64a94899c1616ee0757a8",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/331",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 60,
+      "problem_sha256": "afdee2b01a2561d7b879edd93cc8d7fc7e146f4a0a81a1cedf66aea24fa987bf",
+      "solution_sha256": "dc8223ad5c9c6a9e7c5943cb0bcaa576f965f2217a32dbcb52e409e00c882b9b",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/intermediate_algebra/train/128",
+      "subject": "Intermediate Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 61,
+      "problem_sha256": "2b5b582908d11c74098dfc46cd289b6a7655aecd9d483b006b78f8d5367ba097",
+      "solution_sha256": "8f97ff5ae06a0b572cbe776fc0619050f9482be63696a4f52d59dab135eacd95",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/algebra/train/770",
+      "subject": "Algebra"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 62,
+      "problem_sha256": "da2756ef717ced7f5005d3ae1d57ccbe8209e15e3b9141f5aa03f489e01982bc",
+      "solution_sha256": "cff0211bb08322929c29ff7fc672ac3c43db7b90986857624fd4dca316007c9d",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/506",
+      "subject": "Counting & Probability"
+    },
+    {
+      "level": "Level 1",
+      "ordinal": 63,
+      "problem_sha256": "03ed0ff49434387f281edd7a1d32d71f286dbacd900e1f3eaf0d578693dc63f1",
+      "solution_sha256": "cd8e323552c402660bf7a4b168e327804a5f413277f2a748f3dcb84162916dbc",
+      "source": "EleutherAI/hendrycks_math@21a5633873b6a120296cce3e2df9d5550074f4a3/counting_and_probability/train/488",
+      "subject": "Counting & Probability"
+    }
+  ],
+  "selection_rule": "Within difficulty level, ascending SHA256(mechanism64-dec2-v1/problem_sha); exclude exact normalized text and >=0.75 token-trigram Jaccard against listed formal/profile/development sources and accepted questions.",
+  "source_revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+}

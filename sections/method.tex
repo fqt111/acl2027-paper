@@ -11,7 +11,7 @@ We start with twelve MATH training questions and retain the eleven for which eac
 \end{equation}
 The final row predicts the close boundary. This margin is an offline objective on a fixed trace. Section~\ref{sec:prelim} measures a different quantity, the sum of twelve probabilities after sampling filters. At deployment the trigger IDs only select the time and direction of a cache edit.
 
-\paragraph{Two ways to estimate the same lookup entry.}
+\paragraph{Estimating a direction at the cache address.}
 For a cue at reference position $j$, the cache-matched estimator D reproduces the moment of the online write. We process the prefix through $j-1$, add a displacement $\delta$ to the concatenated cached values at $(\ell,j-1)$, and teacher-force the cue and the remaining suffix. All other prefix states stay fixed. Denote the resulting objective by $J_i^{(j,\ell)}(\delta)$. The occurrence direction is
 \begin{equation}
  d_{i,j,\ell}=\left.\nabla_\delta J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
@@ -19,7 +19,7 @@ For a cue at reference position $j$, the cache-matched estimator D reproduces th
 \end{equation}
 In Figure~\ref{fig:framework}A, the prediction that produced the highlighted cue has already been made. The query at $j$ and later queries can read the displaced entry; their effects propagate through subsequent layers. A read that puts more attention on that position gives its gradient with respect to the head output more weight in the cache derivative. Appendix~\ref{app:matched-profile} derives this gradient and checks it against direct differentiation through the prefix cache.
 
-The transfer estimator G uses the same trace and margin. Its differentiated variable is the projected value at the cue itself, $v_{i,j,\ell}$, with the value outputs at the selected layers detached as independent leaves:
+\paragraph{Cue-site comparison.} An alternative estimator G uses the same trace and margin. Its differentiated variable is the projected value at the cue itself, $v_{i,j,\ell}$, with the value outputs at the selected layers detached as independent leaves:
 \begin{equation}
  g_{i,j,\ell}=\partial_{\rm leaf} J_i/\partial v_{i,j,\ell}.
  \label{eq:occurrence}
