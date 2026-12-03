@@ -24,7 +24,7 @@ For a reference cue at $j$, first build the cache through $j-1$. At selected lay
  d_{i,j,\ell}=\left.\nabla_{\delta}J_i^{(j,\ell)}(\delta)\right|_{\delta=0}.
  \label{eq:matched-direction}
 \end{equation}
-Only prediction rows from $j$ onward contribute to this derivative. The denominator remains the full thinking length $T_i-s_i$. Averaging only the remaining rows would multiply the same gradient by $(T_i-s_i)/(T_i-j)$ and thereby give late cues a different scale. We use $d_{i,j,\ell}$ as a descent direction for $-J_i$ and keep the model weights frozen. Appendix~\ref{app:matched-profile} derives an efficient implementation and checks it against explicit differentiation through the prefix cache.
+Only rows from $j$ onward contribute to the derivative. Retaining $T_i-s_i$ avoids upweighting late cues. The edit follows the gradient to increase the margin, with model weights frozen. Appendix~\ref{app:matched-profile} derives the efficient gradient and compares it with explicit cache differentiation.
 
 Repeated use of a cue in one solution should not give that problem extra weight. Let $P_{ir}$ be the positions of cue ID $r$ on solution $i$, and $I_r$ the set of solutions containing it. We average gradients at these positions within each solution, sum those averages across solutions, and normalize:
 \begin{equation}
@@ -45,13 +45,16 @@ Whenever an active ID $r$ is sampled, we rotate the cached value immediately bef
 \end{align}
 The first step projects the learned direction onto the tangent plane at $u$. The second restores the original norm in exact arithmetic. The rotation is at most $45^\circ$ at this strength, with zero or degenerate heads left unchanged. The key stays fixed. We apply this rule throughout the generated response, including any eligible token in the final answer.
 
+\paragraph{Returning to the confirmation probe.}
+On 41 of the 53 development problems, both models had five D4-eligible cues and a later matched boundary. All five conditions retained the first five cues and scored identical subsequent tokens. Both confirmation and D4 reduced later boundary cue probability. The factual sentence gave a smaller reduction than confirmation. With the write address fixed, the predecessor-profiled bank lowered boundary cue mass more than the cue-profiled bank in both models (Table~\ref{tab:five-deployed}).
+
+\input{tables/boundary-five-deployed}
+
 A stored edit can be read more than once. At a later query $t\ge p$, hold the query, keys and other values fixed. Let $\Delta V_{\ell,h,p-1}=v'-v$. For a query head $b$ that reads KV head $h(b)$, the direct change in head output is
 \begin{equation}
  \Delta o_t^b=a^b_{t,p-1}\,\Delta V_{\ell,h(b),p-1},
  \label{eq:direct-read}
 \end{equation}
-where $a^b_{t,p-1}$ is the usual softmax attention weight on the predecessor \citep{vaswani2017attention}. In the trace in Figure~\ref{fig:framework}, the period receives 14.36\% of one head's attention at \emph{Wait} and 3.57\% at the following comma. Both queries read the same displacement with different weights. In free generation, earlier changes can also alter later queries and keys.
+where $a^b_{t,p-1}$ is the attention weight on the predecessor \citep{vaswani2017attention}. The two queries in Figure~\ref{fig:framework} read the same displacement with different weights. In free generation, later queries and keys can also change.
 
-On 106 fixed traces, a transient edit matched the stored edit at its first cue. The stored edit lowered cue probability at later matched boundaries by a further 1.01 points in DS7 and 2.18 in Q8 (Appendix~\ref{app:boundary}).
-
-This identity gives a control for persistence. At a cue we can instead add the same immediate contribution, after output projection, to the current layer output while leaving the cached value intact. On the first cue of all 22 fixed DS7 and Q8 reference traces, the two implementations gave the same most likely next token. Mean total variation distance at the cue was 0.005\% in DS7 and 0.060\% in Q8. Over the next eight fixed rows it averaged 2.80\% and 3.95\%, respectively (Appendix~\ref{app:immediate}). Section~\ref{sec:ablation} tests the effect of that distinction on length and accuracy. Algorithm~\ref{alg:g} gives the procedure, including the order of sampling and writing.
+In a separate one-edit probe on 53 traces per model, we substituted the edited attention output only while processing the first D4-eligible cue. This transient read and the stored edit gave the same twelve-cue mass for the following prediction. At later matched boundaries the stored edit lowered that mass by a further 1.01 points in DS7 and 2.18 in Q8 (Appendix~\ref{app:boundary}). The free-generation control applies the projected change to the layer output. We checked its immediate match on 22 reference traces (Appendix~\ref{app:immediate}) before comparing lengths and accuracy (Section~\ref{sec:ablation}). Algorithm~\ref{alg:g} gives the full procedure.

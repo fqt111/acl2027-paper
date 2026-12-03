@@ -41,3 +41,5 @@ The opening observation and matched-boundary comparisons can be rebuilt from the
     python3 scripts/boundary_probe_figure.py
 
 The eight draws in the opening plot are ranked within each problem. The main benchmark still uses its paired seed and first-grade records.
+
+[中文前置研究与完整分母说明](PRELIMINARY_BOUNDARY_STUDY_ZH.md) 包含同题八答观察图、插句位置图、注意力对照和五个相同入口的确认与前驱 D4 比较。

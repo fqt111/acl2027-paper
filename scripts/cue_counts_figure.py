@@ -31,5 +31,6 @@ def render():
     handles, labels=axes[0].get_legend_handles_labels()
     fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.53,1.04),ncol=2,frameon=False,fontsize=8.4,handlelength=2.1,columnspacing=1.1)
     fig.savefig(ROOT/'figures/cue-count-length.pdf',metadata={'CreationDate':None,'ModDate':None})
+    fig.savefig(ROOT/'figures/cue-count-length.png', dpi=220, facecolor='white')
     plt.close(fig)
 if __name__=='__main__':render()

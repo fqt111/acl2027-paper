@@ -1,0 +1,36 @@
+--- five_positions_worker.py
++++ matched_g_worker.py
+@@ -29,5 +29,5 @@
+         own=weights[:,:,address];controls=weights[:,:,[t if t is not None else 0 for t in matches]].mean(0)
+         active['read'].append(own.mean(0));active['comparison'].append(controls)
+-        if active['arm']=='D':
++        if active['arm']=='G':
+             # Compare the actual five stored writes with reverting those five vectors at this head read only.
+             displacements=torch.stack(active['displacements'][layer],dim=1).repeat_interleave(heads//kv,dim=0)
+@@ -50,5 +50,5 @@
+                 seq=item['ids'];ev=item['events'];assert len(set(ev))==len(ev)==5
+                 logical=sorted({t for trip in item['triplets'] for t in trip[1:]});measurements={};base_pre=None
+-                for arm in ('B','C','F','D'):
++                for arm in ('G',):
+                     inp=[];mapping=[]
+                     for i,token in enumerate(seq):
+@@ -73,5 +73,5 @@
+                             if arm=='B':base_pre=last
+                             else:assert torch.equal(base_pre,last)
+-                        if arm=='D':
++                        if arm=='G':
+                             assert addrs[z]==cut-1
+                             for l in plan['layers']:
+@@ -87,10 +87,10 @@
+                     assert torch.isfinite(mass).all() and all(min(qs)>addr for addr in addrs)
+                     measurements[arm]=dict(mass=mass.tolist(),read=torch.stack(active['read']).mean(0).tolist(),comparison=torch.stack(active['comparison']).mean(0).tolist(),
+-                        direct_norm=torch.stack(active['norm']).mean(0).tolist() if arm=='D' else None)
++                        direct_norm=torch.stack(active['norm']).mean(0).tolist() if arm=='G' else None)
+                 record=dict(key=item['key'],events=ev,control=item['control'],triplets=item['triplets'],logical=logical,start=item['start'],classes=item['classes'],arms=measurements)
+                 with Path('trace_'+str(idx)+'.json.gz').open('xb') as f:f.write(gzip.compress(json.dumps(record,separators=(',',':')).encode()))
+                 records.append(record)
+     finally:ALL_ATTENTION_FUNCTIONS.register('sdpa',original)
+-    data=dict(traces=len(records),conditions=4*len(records),forward_chunks=calls,gen=0,grade=0,checks=checks,records=records)
++    data=dict(traces=len(records),conditions=len(records),forward_chunks=calls,gen=0,grade=0,checks=checks,records=records)
+     tmp=destination.with_suffix('.part')
+     with tmp.open('xb') as f:f.write(gzip.compress(json.dumps(data,separators=(',',':')).encode()));f.flush();os.fsync(f.fileno())

@@ -78,7 +78,59 @@ def check():
         expected = report['dev_fixed'][model]['bins'][label][arm]
         near(np.mean([100*b['sum'][1]/b['n'] for b in usable]), expected['mean'])
         assert sum(b['n'] for b in usable) == expected['rows'] and len(usable) == expected['questions']
-    print(f"Verified {len(draws['cells'])} free-generation conditions and {len(grouped)} fixed-suffix summaries.")
+    attention = unpack('cue-boundary-attention.json.gz')
+    for m in ('ds7','q8'):
+        full = attention[m+'.four_conditions']['rows']
+        control = attention[m+'.transient']['rows']
+        assert len(full)==len(control)==53
+        read_diff=[]
+        persistence=[]
+        for orig,transient in zip(full,control):
+            assert orig['key']==transient['key'] and orig['logical']==transient['logical']
+            ix={q:i for i,q in enumerate(orig['logical'])}
+            triples=np.asarray([[ix[t],ix[l],ix[r]] for _,t,l,r in orig['triplets']])
+            weights=np.asarray(orig['arms']['B']['read'])[:,:,0].mean(axis=0)*100
+            read_diff.append(weights[triples[:,0]].mean()-weights[triples[:,1:]].mean())
+            D=np.asarray(orig['arms']['D']['mass'])
+            H=np.asarray(transient['arms']['H']['mass'])
+            assert D[ix[orig['j']]] == H[ix[orig['j']]]
+            persistence.append(100*np.mean((D-H)[triples[:,0]]))
+        near(np.mean(read_diff),report['attention'][m]['groups']['boundary']['B.original_read.contrast']['mean'])
+        near(np.mean(persistence),report['one_read'][m]['boundary']['persistent_minus_transient_boundary_pp']['mean'])
+    if 'five_positions' in report:
+        five=unpack('cue-boundary-five.json.gz')
+        for model, study in five.items():
+            assert len(study['records'])==41
+            for arm in ('B','C','F','D'):
+                per_question=[]
+                for r in study['records']:
+                    mask=np.isin(r['classes'],[1,2])
+                    v=np.asarray(r['arms'][arm]['mass'])
+                    assert v.shape==mask.shape and mask.any()
+                    per_question.append(np.mean(v[mask]))
+                near(100*np.mean(per_question),report['five_positions'][model]['statistics'][arm+'.next_cue.boundary']['mean'])
+    if 'matched_banks' in report:
+        old_bank=unpack('cue-boundary-matched-bank.json.gz')
+        five=unpack('cue-boundary-five.json.gz')
+        for model, study in old_bank.items():
+            g_means=[]
+            d_means=[]
+            for ref,old in zip(five[model]['records'],study['records']):
+                for field in ('key','events','triplets','classes','logical'):
+                    assert ref[field]==old[field]
+                boundary=np.isin(ref['classes'],[1,2])
+                g_means.append(100*np.asarray(old['arms']['G']['mass'])[boundary].mean())
+                d_means.append(100*np.asarray(ref['arms']['D']['mass'])[boundary].mean())
+            expected=report['matched_banks'][model]['boundary']
+            near(np.mean(g_means),expected['means']['G'])
+            near(np.mean(np.subtract(d_means,g_means)),expected['D_minus_G']['mean'])
+    message = (f"Verified {len(draws['cells'])} free-generation conditions, "
+               f"{len(grouped)} fixed-suffix summaries and 106 one-read controls.")
+    print(message)
+    if 'five_positions' in report:
+        print("Verified all 82 five-event reference traces across both checkpoints.")
+    if 'matched_banks' in report:
+        print("Verified the legacy and predecessor-profiled banks on the same 82 traces.")
 
 if __name__ == '__main__':
     check()

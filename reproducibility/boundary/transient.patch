@@ -1,0 +1,29 @@
+--- attention_worker.py
++++ transient_worker.py
+@@ -24,10 +24,10 @@
+         pos=event['pos'];addr=event['addr'];qs=event['qs'];nkv=v.shape[1];hd=v.shape[-1]
+         assert q.shape[2]==k.shape[2]==v.shape[2] and q.shape[0]==1 and not kw.get('sliding_window') and not kw.get('dropout',0)
+-        if event['arm']=='D':
++        if event['arm']=='H':
+             assert addr==pos-1
+             old=v[0,:,addr];upd=kv_value_tangent(old.reshape(1,-1),directions[event['cue'],l],num_heads=nkv,head_size=hd,rho=1.).reshape_as(old)
+             alt=v.clone();alt[0,:,addr,:]=upd
+             after,_=saved(module,q,k,alt,attention_mask,**kw)
+-            out=torch.cat((out[:,:pos],after[:,pos:]),dim=1)
++            out=torch.cat((out[:,:pos],after[:,pos:pos+1],out[:,pos+1:]),dim=1)
+         # HF already applied RoPE, normalization, and GQA head indexing at this hook.
+         # Compute just the selected causal query rows, never a full attention matrix.
+@@ -56,5 +56,5 @@
+                 result={};base_pre=None
+                 logical=sorted(set([j]+[q for entry in row['triplets'] for q in entry[1:]]))
+-                for arm in ('B','C','F','D'):
++                for arm in ('H',):
+                     ins=p['insertions'].get(arm,[]);inp=tokens[:j]+ins+tokens[j:];pos=j+len(ins);qs=[q+len(ins) for q in logical]
+                     event.update(pos=pos,addr=j-1,arm=arm,cue=cue,qs=qs,layers=[],verify=idx==0)
+@@ -73,5 +73,5 @@
+                 with Path('trace_'+str(idx)+'.json.gz').open('xb') as fp:fp.write(gzip.compress(json.dumps(record,separators=(',',':')).encode()))
+                 records.append(record)
+-        return dict(rows=records,checks=checks,device=dev,loads=1,forwards=len(records)*4,gen=0)
++        return dict(rows=records,checks=checks,device=dev,loads=1,forwards=len(records),gen=0)
+     finally:ALL_ATTENTION_FUNCTIONS.register('sdpa',saved)
+ if __name__=='__main__':

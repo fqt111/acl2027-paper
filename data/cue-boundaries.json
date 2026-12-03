@@ -1632,6 +1632,4397 @@
       }
     }
   },
+  "count_shape": {
+    "ds7.aime24": {
+      "linear": {
+        "r2_raw": 0.6807033461421852,
+        "r2_bounded": 0.7074632262883813,
+        "mae_bounded": 3568.603375428172,
+        "n_outside_range": 6,
+        "fold_coefficients": [
+          [
+            49.60890531657462,
+            5900.533807533389
+          ],
+          [
+            48.55548798500631,
+            5013.108306959669
+          ],
+          [
+            54.57673351872297,
+            5200.093586077926
+          ],
+          [
+            52.934289125934725,
+            5332.279451951749
+          ],
+          [
+            50.16046329658566,
+            5556.01932646536
+          ]
+        ]
+      },
+      "log_count": {
+        "r2_raw": 0.7049133264196101,
+        "r2_bounded": 0.7218381898243384,
+        "mae_bounded": 3801.531032303262,
+        "n_outside_range": 19,
+        "fold_coefficients": [
+          [
+            6419.089274727568,
+            -14839.583098117957
+          ],
+          [
+            5981.528782655704,
+            -13641.630100164362
+          ],
+          [
+            6558.872555435072,
+            -15764.952756373681
+          ],
+          [
+            6654.100309664338,
+            -16441.33734430644
+          ],
+          [
+            6223.5590453341265,
+            -14405.853007552503
+          ]
+        ]
+      }
+    },
+    "ds7.math500": {
+      "linear": {
+        "r2_raw": 0.5516154101123677,
+        "r2_bounded": 0.7042561998932326,
+        "mae_bounded": 1482.981633013615,
+        "n_outside_range": 7,
+        "fold_coefficients": [
+          [
+            38.43467236159603,
+            2694.519477194234
+          ],
+          [
+            44.72643314903205,
+            2449.2227333785677
+          ],
+          [
+            37.116051493773384,
+            2701.02217036187
+          ],
+          [
+            42.88727385837208,
+            2540.84300730253
+          ],
+          [
+            37.45716838877508,
+            2703.140056340503
+          ]
+        ]
+      },
+      "log_count": {
+        "r2_raw": 0.6546549732958495,
+        "r2_bounded": 0.6725637255353737,
+        "mae_bounded": 1642.5369010720417,
+        "n_outside_range": 280,
+        "fold_coefficients": [
+          [
+            3417.871730205591,
+            -5494.183145438745
+          ],
+          [
+            3363.8257228900306,
+            -5374.9347823824
+          ],
+          [
+            3392.6782810990303,
+            -5422.254846053203
+          ],
+          [
+            3436.527411427887,
+            -5494.757619128967
+          ],
+          [
+            3454.419365211524,
+            -5471.54622871675
+          ]
+        ]
+      }
+    },
+    "q8.aime24": {
+      "linear": {
+        "r2_raw": 0.7457047952557327,
+        "r2_bounded": 0.7628596045303465,
+        "mae_bounded": 3003.4586951456627,
+        "n_outside_range": 5,
+        "fold_coefficients": [
+          [
+            78.58459371014456,
+            3942.1889496073877
+          ],
+          [
+            74.64439182471433,
+            3758.6986733521576
+          ],
+          [
+            76.76620172895201,
+            3758.6951548016395
+          ],
+          [
+            85.59921106032994,
+            2604.0780057380925
+          ],
+          [
+            73.72431889238736,
+            3992.56539144712
+          ]
+        ]
+      },
+      "log_count": {
+        "r2_raw": 0.6511533967150733,
+        "r2_bounded": 0.7029397889227362,
+        "mae_bounded": 3710.9382767596126,
+        "n_outside_range": 8,
+        "fold_coefficients": [
+          [
+            9367.259866065824,
+            -28886.49051502398
+          ],
+          [
+            9079.589687860098,
+            -28174.262093006633
+          ],
+          [
+            8985.36945469628,
+            -27688.080364153884
+          ],
+          [
+            10955.755248564361,
+            -37341.85062894788
+          ],
+          [
+            8986.462789874722,
+            -27750.998978576707
+          ]
+        ]
+      }
+    },
+    "q8.math500": {
+      "linear": {
+        "r2_raw": 0.1336032332684305,
+        "r2_bounded": 0.33156546130064135,
+        "mae_bounded": 2763.8693643576726,
+        "n_outside_range": 8,
+        "fold_coefficients": [
+          [
+            21.902641924801603,
+            4309.823620937542
+          ],
+          [
+            14.140384778914656,
+            4754.8240198532685
+          ],
+          [
+            13.714177159208248,
+            4714.696675215892
+          ],
+          [
+            12.799921196206324,
+            4709.846259277458
+          ],
+          [
+            12.803880400993679,
+            4703.138970895064
+          ]
+        ]
+      },
+      "log_count": {
+        "r2_raw": 0.6491858462193636,
+        "r2_bounded": 0.6687078771899237,
+        "mae_bounded": 1843.1142933746999,
+        "n_outside_range": 302,
+        "fold_coefficients": [
+          [
+            4041.089435781271,
+            -8425.256461210061
+          ],
+          [
+            4050.2127586441675,
+            -8507.89347553649
+          ],
+          [
+            3974.4505120669064,
+            -8260.337661950223
+          ],
+          [
+            4034.66992834547,
+            -8422.356709374686
+          ],
+          [
+            3985.937295247659,
+            -8241.511596198652
+          ]
+        ]
+      }
+    }
+  },
+  "cue_inventory": {
+    "ds7.aime24.B": {
+      "active4": {
+        "mean": 140.65,
+        "per_1k": 10.912949218383774,
+        "any": 240,
+        "n": 240
+      },
+      "other8": {
+        "mean": 16.133333333333333,
+        "per_1k": 1.2517756657655519,
+        "any": 234,
+        "n": 240
+      },
+      "words": {
+        " But": 1951,
+        "But": 11481,
+        " However": 116,
+        "However": 39,
+        " Wait": 1504,
+        "Wait": 17399,
+        " Actually": 17,
+        " Alternatively": 208,
+        "Actually": 12,
+        "Hmm": 795,
+        " Hmm": 734,
+        "Alternatively": 3372
+      }
+    },
+    "ds7.math500.B": {
+      "active4": {
+        "mean": 28.78425,
+        "per_1k": 7.907878846820725,
+        "any": 3963,
+        "n": 4000
+      },
+      "other8": {
+        "mean": 6.6355,
+        "per_1k": 1.8229667296552428,
+        "any": 3977,
+        "n": 4000
+      },
+      "words": {
+        " But": 10178,
+        "But": 33641,
+        " However": 543,
+        "However": 54,
+        " Wait": 9806,
+        "Wait": 55234,
+        " Actually": 86,
+        " Alternatively": 1216,
+        "Actually": 66,
+        "Hmm": 4546,
+        " Hmm": 9853,
+        "Alternatively": 16456
+      }
+    },
+    "q8.aime24.B": {
+      "active4": {
+        "mean": 104.65833333333333,
+        "per_1k": 7.492790746859832,
+        "any": 240,
+        "n": 240
+      },
+      "other8": {
+        "mean": 42.55,
+        "per_1k": 3.0462767380735967,
+        "any": 240,
+        "n": 240
+      },
+      "words": {
+        " But": 5417,
+        "But": 6839,
+        " However": 3461,
+        "However": 374,
+        " Wait": 8917,
+        "Wait": 4692,
+        " Actually": 26,
+        " Alternatively": 501,
+        "Actually": 90,
+        "Hmm": 179,
+        " Hmm": 164,
+        "Alternatively": 4670
+      }
+    },
+    "q8.math500.B": {
+      "active4": {
+        "mean": 43.23475,
+        "per_1k": 8.927138047471754,
+        "any": 4000,
+        "n": 4000
+      },
+      "other8": {
+        "mean": 14.3235,
+        "per_1k": 2.957525181086086,
+        "any": 3928,
+        "n": 4000
+      },
+      "words": {
+        " But": 34037,
+        "But": 38091,
+        " However": 14225,
+        "However": 611,
+        " Wait": 72318,
+        "Wait": 28583,
+        " Actually": 107,
+        " Alternatively": 3241,
+        "Actually": 308,
+        "Hmm": 1436,
+        " Hmm": 3329,
+        "Alternatively": 33947
+      }
+    },
+    "ds7.math500.D4": {
+      "active4": {
+        "mean": 14.1715,
+        "per_1k": 5.350531249250788,
+        "any": 3968,
+        "n": 4000
+      },
+      "other8": {
+        "mean": 5.2565,
+        "per_1k": 1.9846217769245857,
+        "any": 3959,
+        "n": 4000
+      },
+      "words": {
+        " But": 7096,
+        "But": 16415,
+        " However": 390,
+        "However": 59,
+        " Wait": 4590,
+        "Wait": 27361,
+        " Actually": 49,
+        " Alternatively": 811,
+        "Actually": 56,
+        "Hmm": 4218,
+        " Hmm": 8347,
+        "Alternatively": 8320
+      }
+    },
+    "ds7.aime24.D4": {
+      "active4": {
+        "mean": 71.26666666666667,
+        "per_1k": 7.860958831077628,
+        "any": 240,
+        "n": 240
+      },
+      "other8": {
+        "mean": 12.775,
+        "per_1k": 1.4091265070208143,
+        "any": 234,
+        "n": 240
+      },
+      "words": {
+        " But": 1330,
+        "But": 6077,
+        " However": 102,
+        "However": 32,
+        " Wait": 1003,
+        "Wait": 8127,
+        " Actually": 6,
+        " Alternatively": 123,
+        "Actually": 12,
+        "Hmm": 863,
+        " Hmm": 598,
+        "Alternatively": 1897
+      }
+    },
+    "q8.math500.D4": {
+      "active4": {
+        "mean": 17.357,
+        "per_1k": 5.7457238310243435,
+        "any": 4000,
+        "n": 4000
+      },
+      "other8": {
+        "mean": 7.1015,
+        "per_1k": 2.350824323674562,
+        "any": 3783,
+        "n": 4000
+      },
+      "words": {
+        " But": 15802,
+        "But": 19710,
+        " However": 6326,
+        "However": 334,
+        " Wait": 18868,
+        "Wait": 17228,
+        " Actually": 18,
+        " Alternatively": 1355,
+        "Actually": 160,
+        "Hmm": 1345,
+        " Hmm": 3066,
+        "Alternatively": 13622
+      }
+    },
+    "q8.aime24.D4": {
+      "active4": {
+        "mean": 59.920833333333334,
+        "per_1k": 6.069192423068418,
+        "any": 240,
+        "n": 240
+      },
+      "other8": {
+        "mean": 24.7625,
+        "per_1k": 2.50811560880993,
+        "any": 240,
+        "n": 240
+      },
+      "words": {
+        " But": 3172,
+        "But": 4342,
+        " However": 1807,
+        "However": 309,
+        " Wait": 4188,
+        "Wait": 3192,
+        " Actually": 3,
+        " Alternatively": 269,
+        "Actually": 51,
+        "Hmm": 194,
+        " Hmm": 138,
+        "Alternatively": 2659
+      }
+    }
+  },
+  "five_positions": {
+    "ds7": {
+      "n": 41,
+      "forward_chunks": 1140,
+      "population": 53,
+      "denominators": {
+        "rows.all": 5226,
+        "rows.boundary": 310,
+        "rows.line": 141,
+        "rows.punct": 169,
+        "rows.body": 4916,
+        "queries.boundary": 203,
+        "queries.line": 91,
+        "queries.punct": 112
+      },
+      "match_histogram": {
+        "4": 9,
+        "3": 10,
+        "5": 3,
+        "2": 7,
+        "1": 10,
+        "0": 2
+      },
+      "identity_checks": [
+        [
+          9.540979117872439e-17,
+          1.4596044331516289e-08
+        ]
+      ],
+      "statistics": {
+        "B.next_cue.all": {
+          "n_questions": 41,
+          "mean": 0.9916281150611634,
+          "positive": 36,
+          "percentiles_95": [
+            0.72670358979872,
+            1.281081347549285
+          ]
+        },
+        "C.next_cue.all": {
+          "n_questions": 41,
+          "mean": 0.839566683323944,
+          "positive": 35,
+          "percentiles_95": [
+            0.6068371108920383,
+            1.0888855210059025
+          ]
+        },
+        "F.next_cue.all": {
+          "n_questions": 41,
+          "mean": 0.9149576677713956,
+          "positive": 36,
+          "percentiles_95": [
+            0.6743339380817616,
+            1.1725330722597058
+          ]
+        },
+        "D.next_cue.all": {
+          "n_questions": 41,
+          "mean": 0.9004020088163979,
+          "positive": 35,
+          "percentiles_95": [
+            0.6448523235143866,
+            1.1785421556910287
+          ]
+        },
+        "B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 18.831012066774598,
+          "positive": 36,
+          "percentiles_95": [
+            13.374882561779389,
+            25.123675295329235
+          ]
+        },
+        "C.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 16.11906624150541,
+          "positive": 35,
+          "percentiles_95": [
+            11.280211383102605,
+            21.518238612558772
+          ]
+        },
+        "F.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 17.58995123072721,
+          "positive": 36,
+          "percentiles_95": [
+            12.619247956546012,
+            23.198786378698244
+          ]
+        },
+        "D.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 17.268436483331715,
+          "positive": 35,
+          "percentiles_95": [
+            11.920568858456365,
+            23.424439312814314
+          ]
+        },
+        "B.next_cue.line": {
+          "n_questions": 41,
+          "mean": 33.32983722491828,
+          "positive": 34,
+          "percentiles_95": [
+            23.62265131765281,
+            43.741711882910344
+          ]
+        },
+        "C.next_cue.line": {
+          "n_questions": 41,
+          "mean": 28.78481913066753,
+          "positive": 33,
+          "percentiles_95": [
+            19.927514428389333,
+            38.28718338849132
+          ]
+        },
+        "F.next_cue.line": {
+          "n_questions": 41,
+          "mean": 32.27728542481803,
+          "positive": 34,
+          "percentiles_95": [
+            23.070983111516767,
+            42.15045943184386
+          ]
+        },
+        "D.next_cue.line": {
+          "n_questions": 41,
+          "mean": 29.80755085144468,
+          "positive": 32,
+          "percentiles_95": [
+            20.25801527838177,
+            40.00886706328787
+          ]
+        },
+        "B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "F.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "D.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.4662580232306703,
+          "positive": 41,
+          "percentiles_95": [
+            1.26597717193429,
+            1.6718007824675294
+          ]
+        },
+        "B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.0413469720654225,
+          "positive": 41,
+          "percentiles_95": [
+            0.8953424094394998,
+            1.187322029260922
+          ]
+        },
+        "B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.4249110511652481,
+          "positive": 41,
+          "percentiles_95": [
+            0.34084080174260156,
+            0.5140409987686305
+          ]
+        },
+        "B.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.09112225377137832,
+          "positive": 26,
+          "percentiles_95": [
+            0.022000830607378414,
+            0.20339056081337842
+          ]
+        },
+        "B.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.06908512196077367,
+          "positive": 26,
+          "percentiles_95": [
+            0.016231063260026764,
+            0.15573010421539052
+          ]
+        },
+        "B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.02203713181060465,
+          "positive": 26,
+          "percentiles_95": [
+            0.0011218997275436087,
+            0.049648057964404545
+          ]
+        },
+        "C.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.1535916004386657,
+          "positive": 41,
+          "percentiles_95": [
+            0.9904826219799857,
+            1.320686722638653
+          ]
+        },
+        "C.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.8320103653892288,
+          "positive": 41,
+          "percentiles_95": [
+            0.709408042738696,
+            0.957709847289001
+          ]
+        },
+        "C.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.32158123504943686,
+          "positive": 40,
+          "percentiles_95": [
+            0.2561974990599831,
+            0.39090881682362416
+          ]
+        },
+        "C.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.06575079536853987,
+          "positive": 25,
+          "percentiles_95": [
+            0.007049253032928032,
+            0.16131989689077392
+          ]
+        },
+        "C.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.05182754538399809,
+          "positive": 25,
+          "percentiles_95": [
+            0.0060308061928995155,
+            0.12764471358603888
+          ]
+        },
+        "C.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.013923249984541775,
+          "positive": 22,
+          "percentiles_95": [
+            -0.002477561014000168,
+            0.03523822366351552
+          ]
+        },
+        "F.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.2350387608201092,
+          "positive": 41,
+          "percentiles_95": [
+            1.0604055188149932,
+            1.4143424086057899
+          ]
+        },
+        "F.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.8938257119051805,
+          "positive": 41,
+          "percentiles_95": [
+            0.7631156898180476,
+            1.024543326900361
+          ]
+        },
+        "F.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.3412130489149288,
+          "positive": 40,
+          "percentiles_95": [
+            0.27027743622631417,
+            0.41827073420249444
+          ]
+        },
+        "F.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.07180472084750242,
+          "positive": 24,
+          "percentiles_95": [
+            0.011906184294627769,
+            0.16885917791057803
+          ]
+        },
+        "F.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.05718387000658755,
+          "positive": 25,
+          "percentiles_95": [
+            0.010262624438632946,
+            0.1343152965705839
+          ]
+        },
+        "F.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.014620850840914872,
+          "positive": 22,
+          "percentiles_95": [
+            -0.0029335950632395883,
+            0.036627335776156046
+          ]
+        },
+        "D.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.49261532120851,
+          "positive": 41,
+          "percentiles_95": [
+            1.2863690077680905,
+            1.7039041220509008
+          ]
+        },
+        "D.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.0532684136493355,
+          "positive": 41,
+          "percentiles_95": [
+            0.9046136908494712,
+            1.201442508536178
+          ]
+        },
+        "D.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.43934690755917466,
+          "positive": 41,
+          "percentiles_95": [
+            0.351021453550251,
+            0.5324098389743708
+          ]
+        },
+        "D.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.09628575775675613,
+          "positive": 28,
+          "percentiles_95": [
+            0.02461826345932624,
+            0.21265162842370447
+          ]
+        },
+        "D.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.07199984022624713,
+          "positive": 26,
+          "percentiles_95": [
+            0.017561241371496263,
+            0.16111691616744464
+          ]
+        },
+        "D.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.02428591753050902,
+          "positive": 27,
+          "percentiles_95": [
+            0.0023693863713619184,
+            0.05339590485853129
+          ]
+        },
+        "D.boundary.direct_norm.center": {
+          "n_questions": 41,
+          "mean": 0.10234398240511254,
+          "positive": 41,
+          "percentiles_95": [
+            0.08704148063459678,
+            0.11781044207286316
+          ]
+        },
+        "D.boundary.direct_norm.body": {
+          "n_questions": 41,
+          "mean": 0.07231087046991774,
+          "positive": 41,
+          "percentiles_95": [
+            0.06113380270771929,
+            0.08366082298445056
+          ]
+        },
+        "D.boundary.direct_norm.difference": {
+          "n_questions": 41,
+          "mean": 0.030033111935194787,
+          "positive": 41,
+          "percentiles_95": [
+            0.02404406176734111,
+            0.03618565130416757
+          ]
+        },
+        "B.line.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.738649663511899,
+          "positive": 41,
+          "percentiles_95": [
+            1.461255797419291,
+            2.0216859598707284
+          ]
+        },
+        "B.line.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.167681416182208,
+          "positive": 41,
+          "percentiles_95": [
+            0.9848041218901048,
+            1.3524749866977903
+          ]
+        },
+        "B.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.5709682473296908,
+          "positive": 40,
+          "percentiles_95": [
+            0.4391214775843656,
+            0.7139441062375133
+          ]
+        },
+        "B.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.07972994056278324,
+          "positive": 29,
+          "percentiles_95": [
+            0.027713996104854158,
+            0.14708007828887573
+          ]
+        },
+        "B.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.05878018351467631,
+          "positive": 26,
+          "percentiles_95": [
+            0.014064162956339374,
+            0.11757917506653268
+          ]
+        },
+        "B.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.020949757048106938,
+          "positive": 26,
+          "percentiles_95": [
+            0.000917620926310143,
+            0.04080687296462224
+          ]
+        },
+        "C.line.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.3180627841238008,
+          "positive": 41,
+          "percentiles_95": [
+            1.108960547775814,
+            1.5308342622666913
+          ]
+        },
+        "C.line.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.9008942796547087,
+          "positive": 41,
+          "percentiles_95": [
+            0.7649205933126738,
+            1.0395071836709449
+          ]
+        },
+        "C.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.41716850446909215,
+          "positive": 40,
+          "percentiles_95": [
+            0.3173956921206284,
+            0.5257651239539735
+          ]
+        },
+        "C.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.05098132143669439,
+          "positive": 25,
+          "percentiles_95": [
+            0.010661818488341026,
+            0.10388243565080367
+          ]
+        },
+        "C.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.04151170076524938,
+          "positive": 25,
+          "percentiles_95": [
+            0.005862734906727989,
+            0.09077911567624936
+          ]
+        },
+        "C.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.009469620671445016,
+          "positive": 20,
+          "percentiles_95": [
+            -0.004661493736520056,
+            0.024070997761967503
+          ]
+        },
+        "F.line.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.4373619226443395,
+          "positive": 41,
+          "percentiles_95": [
+            1.2047946117300905,
+            1.6749630289458715
+          ]
+        },
+        "F.line.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.9897424852528557,
+          "positive": 41,
+          "percentiles_95": [
+            0.8339619104826557,
+            1.1449528487107117
+          ]
+        },
+        "F.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.4476194373914839,
+          "positive": 39,
+          "percentiles_95": [
+            0.33815463115686034,
+            0.566880198702058
+          ]
+        },
+        "F.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.05861733529375611,
+          "positive": 27,
+          "percentiles_95": [
+            0.0152407506537168,
+            0.11482507494140569
+          ]
+        },
+        "F.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.048551515907967996,
+          "positive": 27,
+          "percentiles_95": [
+            0.009053269920506611,
+            0.10069470755847588
+          ]
+        },
+        "F.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.010065819385788105,
+          "positive": 23,
+          "percentiles_95": [
+            -0.007960817788513779,
+            0.026184398475542804
+          ]
+        },
+        "D.line.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.7779330607452246,
+          "positive": 41,
+          "percentiles_95": [
+            1.4907922359090136,
+            2.073352394024158
+          ]
+        },
+        "D.line.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.181870566157395,
+          "positive": 41,
+          "percentiles_95": [
+            0.9949010179836358,
+            1.3706769510649497
+          ]
+        },
+        "D.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.5960624945878296,
+          "positive": 40,
+          "percentiles_95": [
+            0.45669196571341714,
+            0.7478300232334392
+          ]
+        },
+        "D.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.08528255840407509,
+          "positive": 29,
+          "percentiles_95": [
+            0.031221820917326264,
+            0.1547108293032513
+          ]
+        },
+        "D.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.0621305441957746,
+          "positive": 26,
+          "percentiles_95": [
+            0.015617702991596519,
+            0.12345510558204219
+          ]
+        },
+        "D.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.023152014208300476,
+          "positive": 26,
+          "percentiles_95": [
+            0.0020600486185642685,
+            0.04398274484398022
+          ]
+        },
+        "D.line.direct_norm.center": {
+          "n_questions": 41,
+          "mean": 0.11972585441998958,
+          "positive": 41,
+          "percentiles_95": [
+            0.1000157295328724,
+            0.14001800352338384
+          ]
+        },
+        "D.line.direct_norm.body": {
+          "n_questions": 41,
+          "mean": 0.08006629279182421,
+          "positive": 41,
+          "percentiles_95": [
+            0.06699677451887089,
+            0.09320893948216262
+          ]
+        },
+        "D.line.direct_norm.difference": {
+          "n_questions": 41,
+          "mean": 0.03965956162816534,
+          "positive": 40,
+          "percentiles_95": [
+            0.030076004014865355,
+            0.04997036808927077
+          ]
+        },
+        "C-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.15206143173721937,
+          "positive": 8,
+          "percentiles_95": [
+            -0.22176015856084955,
+            -0.09214404216925656
+          ]
+        },
+        "C-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -2.7119458252691846,
+          "positive": 8,
+          "percentiles_95": [
+            -4.049026467153346,
+            -1.566871157574101
+          ]
+        },
+        "C-minus-B.next_cue.line": {
+          "n_questions": 41,
+          "mean": -4.545018094250751,
+          "positive": 7,
+          "percentiles_95": [
+            -7.815682024481422,
+            -1.5102989545230965
+          ]
+        },
+        "C-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.3126664227920047,
+          "positive": 1,
+          "percentiles_95": [
+            -0.3721778304612972,
+            -0.2569282659469695
+          ]
+        },
+        "C-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.20933660667619344,
+          "positive": 0,
+          "percentiles_95": [
+            -0.25016854161802765,
+            -0.17231913037886668
+          ]
+        },
+        "C-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.10332981611581124,
+          "positive": 3,
+          "percentiles_95": [
+            -0.13119694239903223,
+            -0.07593491283906542
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.025371458402838436,
+          "positive": 8,
+          "percentiles_95": [
+            -0.04365343486750337,
+            -0.010042316750195762
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.017257576576775565,
+          "positive": 7,
+          "percentiles_95": [
+            -0.029303438820596165,
+            -0.007174736677172704
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.00811388182606287,
+          "positive": 13,
+          "percentiles_95": [
+            -0.016154343936270868,
+            -0.0012069722056752524
+          ]
+        },
+        "C-minus-B.line.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.4205868793880979,
+          "positive": 1,
+          "percentiles_95": [
+            -0.5195529693988218,
+            -0.3292606342173291
+          ]
+        },
+        "C-minus-B.line.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.26678713652749936,
+          "positive": 1,
+          "percentiles_95": [
+            -0.3340210726620916,
+            -0.2053426496148752
+          ]
+        },
+        "C-minus-B.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.1537997428605986,
+          "positive": 7,
+          "percentiles_95": [
+            -0.208695208111051,
+            -0.1043441237331722
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.028748619126088826,
+          "positive": 8,
+          "percentiles_95": [
+            -0.04968500327340035,
+            -0.00924665601392338
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.017268482749426915,
+          "positive": 7,
+          "percentiles_95": [
+            -0.03202396239268046,
+            -0.005116861975503974
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.011480136376661917,
+          "positive": 14,
+          "percentiles_95": [
+            -0.02301825506237101,
+            -0.0006303200238176837
+          ]
+        },
+        "F-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.07667044728976798,
+          "positive": 12,
+          "percentiles_95": [
+            -0.1295970000002018,
+            -0.031695757822673865
+          ]
+        },
+        "F-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -1.241060836047389,
+          "positive": 12,
+          "percentiles_95": [
+            -2.3585848039312434,
+            -0.27692892547749265
+          ]
+        },
+        "F-minus-B.next_cue.line": {
+          "n_questions": 41,
+          "mean": -1.0525518001002512,
+          "positive": 10,
+          "percentiles_95": [
+            -3.5193434531927115,
+            1.6448775205521906
+          ]
+        },
+        "F-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "F-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.23121926241056107,
+          "positive": 1,
+          "percentiles_95": [
+            -0.26967673954974797,
+            -0.19305768357545666
+          ]
+        },
+        "F-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.14752126016024178,
+          "positive": 0,
+          "percentiles_95": [
+            -0.1720770990170195,
+            -0.12488412895708094
+          ]
+        },
+        "F-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.08369800225031927,
+          "positive": 3,
+          "percentiles_95": [
+            -0.10458156424580407,
+            -0.062496995243175334
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.01931753292387589,
+          "positive": 9,
+          "percentiles_95": [
+            -0.03550539114046883,
+            -0.0069951453060734595
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.011901251954186114,
+          "positive": 11,
+          "percentiles_95": [
+            -0.021664687384169212,
+            -0.004615120087307738
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.007416280969689777,
+          "positive": 11,
+          "percentiles_95": [
+            -0.014363159686829084,
+            -0.0017371177306340765
+          ]
+        },
+        "F-minus-B.line.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.3012877408675594,
+          "positive": 1,
+          "percentiles_95": [
+            -0.36471663357222095,
+            -0.24088418659434457
+          ]
+        },
+        "F-minus-B.line.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.17793893092935256,
+          "positive": 0,
+          "percentiles_95": [
+            -0.21578520088221148,
+            -0.14313319524016302
+          ]
+        },
+        "F-minus-B.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.12334880993820681,
+          "positive": 5,
+          "percentiles_95": [
+            -0.1619590248052289,
+            -0.08715474012556268
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.021112605269027127,
+          "positive": 9,
+          "percentiles_95": [
+            -0.035092901377899,
+            -0.00844429991220873
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.010228667606708298,
+          "positive": 13,
+          "percentiles_95": [
+            -0.01797665101915705,
+            -0.0034241989527991163
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.01088393766231883,
+          "positive": 10,
+          "percentiles_95": [
+            -0.01883785481938943,
+            -0.003679890106812082
+          ]
+        },
+        "D-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.09122610624476565,
+          "positive": 9,
+          "percentiles_95": [
+            -0.1281244244814954,
+            -0.057031180831250916
+          ]
+        },
+        "D-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -1.5625755834428792,
+          "positive": 9,
+          "percentiles_95": [
+            -2.245839078815053,
+            -0.9439621076463024
+          ]
+        },
+        "D-minus-B.next_cue.line": {
+          "n_questions": 41,
+          "mean": -3.522286373473595,
+          "positive": 4,
+          "percentiles_95": [
+            -5.03815573800458,
+            -2.1300638732359274
+          ]
+        },
+        "D-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "D-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 0.026357297977839526,
+          "positive": 35,
+          "percentiles_95": [
+            0.017279933249125204,
+            0.03624559631507077
+          ]
+        },
+        "D-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.011921441583913027,
+          "positive": 33,
+          "percentiles_95": [
+            0.007696354725872457,
+            0.01633939838808778
+          ]
+        },
+        "D-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.014435856393926503,
+          "positive": 31,
+          "percentiles_95": [
+            0.008023323026695513,
+            0.021791256271272607
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.005163503985377829,
+          "positive": 28,
+          "percentiles_95": [
+            0.0021555031042301423,
+            0.00959069130760191
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.00291471826547346,
+          "positive": 29,
+          "percentiles_95": [
+            0.0010712971721106306,
+            0.005659670156370399
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.0022487857199043693,
+          "positive": 25,
+          "percentiles_95": [
+            0.0007464273277854458,
+            0.0041314566096099905
+          ]
+        },
+        "D-minus-B.line.read_five.center": {
+          "n_questions": 41,
+          "mean": 0.039283397233325884,
+          "positive": 34,
+          "percentiles_95": [
+            0.024320906202837368,
+            0.05664459528073099
+          ]
+        },
+        "D-minus-B.line.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.014189149975186971,
+          "positive": 33,
+          "percentiles_95": [
+            0.008253949958332932,
+            0.020561181883885542
+          ]
+        },
+        "D-minus-B.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.025094247258138917,
+          "positive": 29,
+          "percentiles_95": [
+            0.012651904400305605,
+            0.03969056328227396
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": 0.005552617841291856,
+          "positive": 29,
+          "percentiles_95": [
+            0.0025967871656530543,
+            0.008654680746233101
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": 0.003350360681098309,
+          "positive": 28,
+          "percentiles_95": [
+            0.00110348641949854,
+            0.006247520027317606
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": 0.0022022571601935464,
+          "positive": 25,
+          "percentiles_95": [
+            2.6621728361183142e-05,
+            0.004581016629497837
+          ]
+        },
+        "C-minus-F.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.07539098444745139,
+          "positive": 8,
+          "percentiles_95": [
+            -0.114509368355613,
+            -0.04078279122817657
+          ]
+        },
+        "C-minus-F.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -1.4708849892217957,
+          "positive": 8,
+          "percentiles_95": [
+            -2.1828555735445243,
+            -0.8177139453441646
+          ]
+        },
+        "C-minus-F.next_cue.line": {
+          "n_questions": 41,
+          "mean": -3.492466294150499,
+          "positive": 7,
+          "percentiles_95": [
+            -5.414078283043746,
+            -1.8229255013567782
+          ]
+        },
+        "C-minus-F.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-minus-F.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.08144716038144366,
+          "positive": 4,
+          "percentiles_95": [
+            -0.10942098181646218,
+            -0.0575111570080933
+          ]
+        },
+        "C-minus-F.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.061815346515951684,
+          "positive": 3,
+          "percentiles_95": [
+            -0.08252051306441945,
+            -0.04337332658981974
+          ]
+        },
+        "C-minus-F.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.019631813865491964,
+          "positive": 13,
+          "percentiles_95": [
+            -0.03268602574532799,
+            -0.007622303898357792
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.006053925478962545,
+          "positive": 8,
+          "percentiles_95": [
+            -0.010513105337623525,
+            -0.0016007634619066317
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.0053563246225894505,
+          "positive": 11,
+          "percentiles_95": [
+            -0.00997134887955904,
+            -0.0012590857305264332
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.0006976008563730946,
+          "positive": 16,
+          "percentiles_95": [
+            -0.003171761589069504,
+            0.002131146744698979
+          ]
+        },
+        "C-minus-F.line.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.11929913852053858,
+          "positive": 2,
+          "percentiles_95": [
+            -0.16330714590777662,
+            -0.08132723827915972
+          ]
+        },
+        "C-minus-F.line.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.08884820559814682,
+          "positive": 5,
+          "percentiles_95": [
+            -0.12328530442513459,
+            -0.057683321884988474
+          ]
+        },
+        "C-minus-F.line.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.030450932922391757,
+          "positive": 12,
+          "percentiles_95": [
+            -0.053672051513320024,
+            -0.009354283964212966
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.center": {
+          "n_questions": 39,
+          "mean": -0.007636013857061703,
+          "positive": 9,
+          "percentiles_95": [
+            -0.016188590066195684,
+            0.001150570650525405
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.body": {
+          "n_questions": 39,
+          "mean": -0.007039815142718615,
+          "positive": 12,
+          "percentiles_95": [
+            -0.016327485716417612,
+            0.0001567949806503465
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.difference": {
+          "n_questions": 39,
+          "mean": -0.0005961987143430885,
+          "positive": 13,
+          "percentiles_95": [
+            -0.006781298264955469,
+            0.006258252506771495
+          ]
+        },
+        "B.next_cue.punct": {
+          "n_questions": 38,
+          "mean": 16.100816691270836,
+          "positive": 26,
+          "percentiles_95": [
+            9.559495960620318,
+            23.710524481569188
+          ]
+        },
+        "C.next_cue.punct": {
+          "n_questions": 38,
+          "mean": 14.139334809177306,
+          "positive": 23,
+          "percentiles_95": [
+            8.156052649881829,
+            21.3418545761704
+          ]
+        },
+        "F.next_cue.punct": {
+          "n_questions": 38,
+          "mean": 14.564904182727545,
+          "positive": 26,
+          "percentiles_95": [
+            8.643465686302088,
+            21.547136409065896
+          ]
+        },
+        "D.next_cue.punct": {
+          "n_questions": 38,
+          "mean": 15.79807399012276,
+          "positive": 24,
+          "percentiles_95": [
+            9.310036390813147,
+            23.443216666616184
+          ]
+        },
+        "B.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": 1.3258825372080887,
+          "positive": 38,
+          "percentiles_95": [
+            1.0925926630568583,
+            1.5768541823358384
+          ]
+        },
+        "B.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": 0.9515220267843958,
+          "positive": 38,
+          "percentiles_95": [
+            0.7864203135115756,
+            1.126655687742555
+          ]
+        },
+        "B.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": 0.3743605104236929,
+          "positive": 33,
+          "percentiles_95": [
+            0.2765816731140865,
+            0.4808365710765148
+          ]
+        },
+        "B.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.11021950543469874,
+          "positive": 24,
+          "percentiles_95": [
+            0.009764069371814068,
+            0.2801729751351278
+          ]
+        },
+        "B.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.08099630432420458,
+          "positive": 24,
+          "percentiles_95": [
+            0.008038121152410838,
+            0.20706911662068556
+          ]
+        },
+        "B.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.029223201110494163,
+          "positive": 20,
+          "percentiles_95": [
+            -0.0022679928248902762,
+            0.07557285943495319
+          ]
+        },
+        "C.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": 1.079541278634104,
+          "positive": 38,
+          "percentiles_95": [
+            0.8765756870212725,
+            1.293942903908088
+          ]
+        },
+        "C.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": 0.7753009357234157,
+          "positive": 38,
+          "percentiles_95": [
+            0.6315345313229952,
+            0.9270177259745432
+          ]
+        },
+        "C.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": 0.30424034291068863,
+          "positive": 32,
+          "percentiles_95": [
+            0.2176618413192213,
+            0.39970156751099184
+          ]
+        },
+        "C.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.08736995055660429,
+          "positive": 23,
+          "percentiles_95": [
+            -0.004170157050501295,
+            0.23851635409192445
+          ]
+        },
+        "C.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.06266131292091114,
+          "positive": 22,
+          "percentiles_95": [
+            -0.0022495749802498148,
+            0.17537470256154983
+          ]
+        },
+        "C.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.024708637635693143,
+          "positive": 20,
+          "percentiles_95": [
+            -0.004049914202046208,
+            0.06499952307173539
+          ]
+        },
+        "F.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": 1.1372557450298253,
+          "positive": 38,
+          "percentiles_95": [
+            0.926239520299223,
+            1.3608561832286303
+          ]
+        },
+        "F.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": 0.8250580684136223,
+          "positive": 38,
+          "percentiles_95": [
+            0.6740597379743164,
+            0.9847375610912458
+          ]
+        },
+        "F.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": 0.312197676616203,
+          "positive": 33,
+          "percentiles_95": [
+            0.22277976849935793,
+            0.4117388612163863
+          ]
+        },
+        "F.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.092562682773812,
+          "positive": 22,
+          "percentiles_95": [
+            0.0020568307709065013,
+            0.24343785895103445
+          ]
+        },
+        "F.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.06805936134118562,
+          "positive": 24,
+          "percentiles_95": [
+            0.002243953215031665,
+            0.18208796704780167
+          ]
+        },
+        "F.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.02450332143262636,
+          "positive": 19,
+          "percentiles_95": [
+            -0.0025894261127737735,
+            0.06299422485722957
+          ]
+        },
+        "D.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": 1.340154324518887,
+          "positive": 38,
+          "percentiles_95": [
+            1.1030350697444846,
+            1.59374111887917
+          ]
+        },
+        "D.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": 0.9602673027366267,
+          "positive": 38,
+          "percentiles_95": [
+            0.7923838472069982,
+            1.1388676482209006
+          ]
+        },
+        "D.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": 0.37988702178226,
+          "positive": 33,
+          "percentiles_95": [
+            0.2811927369140022,
+            0.48801231410622176
+          ]
+        },
+        "D.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.11526113968761398,
+          "positive": 23,
+          "percentiles_95": [
+            0.011119844393303635,
+            0.2917215959033183
+          ]
+        },
+        "D.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.08338741430465624,
+          "positive": 24,
+          "percentiles_95": [
+            0.00873036356578025,
+            0.212483281637066
+          ]
+        },
+        "D.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.03187372538295775,
+          "positive": 20,
+          "percentiles_95": [
+            -0.0013671412091861557,
+            0.08200999298896022
+          ]
+        },
+        "D.punct.direct_norm.center": {
+          "n_questions": 38,
+          "mean": 0.09228924337137294,
+          "positive": 38,
+          "percentiles_95": [
+            0.07407328310170365,
+            0.11225196094805649
+          ]
+        },
+        "D.punct.direct_norm.body": {
+          "n_questions": 38,
+          "mean": 0.06545558292367659,
+          "positive": 38,
+          "percentiles_95": [
+            0.05267933792533688,
+            0.07950381923127632
+          ]
+        },
+        "D.punct.direct_norm.difference": {
+          "n_questions": 38,
+          "mean": 0.026833660447696358,
+          "positive": 33,
+          "percentiles_95": [
+            0.01973454921153781,
+            0.03458237756714337
+          ]
+        },
+        "C-minus-B.next_cue.punct": {
+          "n_questions": 38,
+          "mean": -1.9614818820935256,
+          "positive": 5,
+          "percentiles_95": [
+            -3.246619703853853,
+            -0.8411177354955227
+          ]
+        },
+        "C-minus-B.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": -0.24634125857398445,
+          "positive": 1,
+          "percentiles_95": [
+            -0.29771769394982495,
+            -0.19198312278568236
+          ]
+        },
+        "C-minus-B.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": -0.1762210910609802,
+          "positive": 0,
+          "percentiles_95": [
+            -0.21107139981839046,
+            -0.14254197458653978
+          ]
+        },
+        "C-minus-B.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": -0.07012016751300428,
+          "positive": 4,
+          "percentiles_95": [
+            -0.09587948570414115,
+            -0.039354161151829437
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.022849554878094463,
+          "positive": 9,
+          "percentiles_95": [
+            -0.0454907680346786,
+            -0.006438964618711627
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.018334991403293435,
+          "positive": 9,
+          "percentiles_95": [
+            -0.03397814298942031,
+            -0.007000025421981954
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": -0.0045145634748010215,
+          "positive": 17,
+          "percentiles_95": [
+            -0.012821616590074298,
+            0.003374454077813564
+          ]
+        },
+        "F-minus-B.next_cue.punct": {
+          "n_questions": 38,
+          "mean": -1.535912508543289,
+          "positive": 6,
+          "percentiles_95": [
+            -2.61091442454659,
+            -0.6079151041456279
+          ]
+        },
+        "F-minus-B.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": -0.18862679217826347,
+          "positive": 1,
+          "percentiles_95": [
+            -0.22880403081961034,
+            -0.14587158567754469
+          ]
+        },
+        "F-minus-B.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": -0.12646395837077365,
+          "positive": 0,
+          "percentiles_95": [
+            -0.1494621116104187,
+            -0.10365270456154556
+          ]
+        },
+        "F-minus-B.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": -0.06216283380748982,
+          "positive": 3,
+          "percentiles_95": [
+            -0.08367142770116455,
+            -0.03651163538755623
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.017656822660886765,
+          "positive": 12,
+          "percentiles_95": [
+            -0.03934038143192112,
+            -0.0032444008381728707
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.012936942983018958,
+          "positive": 9,
+          "percentiles_95": [
+            -0.02652004910937766,
+            -0.003717319020736473
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": -0.004719879677867805,
+          "positive": 17,
+          "percentiles_95": [
+            -0.013623890633460091,
+            0.0018829507126807753
+          ]
+        },
+        "D-minus-B.next_cue.punct": {
+          "n_questions": 38,
+          "mean": -0.30274270114807583,
+          "positive": 9,
+          "percentiles_95": [
+            -0.8103494396817578,
+            0.1879405360815807
+          ]
+        },
+        "D-minus-B.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": 0.014271787310798057,
+          "positive": 29,
+          "percentiles_95": [
+            0.006679870972318412,
+            0.02300831648416569
+          ]
+        },
+        "D-minus-B.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": 0.008745275952230904,
+          "positive": 28,
+          "percentiles_95": [
+            0.004672940968990388,
+            0.013364152203333198
+          ]
+        },
+        "D-minus-B.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": 0.005526511358567154,
+          "positive": 26,
+          "percentiles_95": [
+            0.0011248222251661988,
+            0.010556271539534248
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.005041634252915238,
+          "positive": 25,
+          "percentiles_95": [
+            0.0010125262014380036,
+            0.01206803052878058
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.002391109980451655,
+          "positive": 25,
+          "percentiles_95": [
+            0.00042991715111578615,
+            0.005574829734933121
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.002650524272463584,
+          "positive": 26,
+          "percentiles_95": [
+            0.0003170172334214264,
+            0.006719879803226036
+          ]
+        },
+        "C-minus-F.next_cue.punct": {
+          "n_questions": 38,
+          "mean": -0.42556937355023644,
+          "positive": 9,
+          "percentiles_95": [
+            -1.306517369278626,
+            0.3675505311854464
+          ]
+        },
+        "C-minus-F.punct.read_five.center": {
+          "n_questions": 38,
+          "mean": -0.057714466395721,
+          "positive": 7,
+          "percentiles_95": [
+            -0.08061353331686803,
+            -0.0378857665967652
+          ]
+        },
+        "C-minus-F.punct.read_five.body": {
+          "n_questions": 38,
+          "mean": -0.04975713269020655,
+          "positive": 4,
+          "percentiles_95": [
+            -0.06751820740800084,
+            -0.03432259154733862
+          ]
+        },
+        "C-minus-F.punct.read_five.difference": {
+          "n_questions": 38,
+          "mean": -0.00795733370551445,
+          "positive": 16,
+          "percentiles_95": [
+            -0.018348757592898328,
+            0.0019250637061212572
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.005192732217207698,
+          "positive": 12,
+          "percentiles_95": [
+            -0.010023244140434694,
+            -0.0007047048116810211
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.005398048420274481,
+          "positive": 9,
+          "percentiles_95": [
+            -0.00868702512808354,
+            -0.0023173777706982654
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.0002053162030667819,
+          "positive": 16,
+          "percentiles_95": [
+            -0.003410551324527946,
+            0.004211851126482745
+          ]
+        }
+      }
+    },
+    "q8": {
+      "n": 41,
+      "forward_chunks": 1060,
+      "population": 53,
+      "denominators": {
+        "rows.all": 5248,
+        "rows.boundary": 372,
+        "rows.line": 102,
+        "rows.punct": 270,
+        "rows.body": 4876,
+        "queries.boundary": 216,
+        "queries.punct": 139,
+        "queries.line": 77
+      },
+      "match_histogram": {
+        "1": 6,
+        "2": 11,
+        "3": 15,
+        "4": 8,
+        "5": 1
+      },
+      "identity_checks": [
+        [
+          6.581107186987012e-17,
+          1.411994255458987e-09
+        ]
+      ],
+      "statistics": {
+        "B.next_cue.all": {
+          "n_questions": 41,
+          "mean": 1.6685206921864868,
+          "positive": 35,
+          "percentiles_95": [
+            1.3107462565410348,
+            2.050801345808062
+          ]
+        },
+        "C.next_cue.all": {
+          "n_questions": 41,
+          "mean": 1.3574531367872047,
+          "positive": 35,
+          "percentiles_95": [
+            1.013427807975393,
+            1.7218969097604446
+          ]
+        },
+        "F.next_cue.all": {
+          "n_questions": 41,
+          "mean": 1.4915606739544651,
+          "positive": 36,
+          "percentiles_95": [
+            1.1306231611418232,
+            1.8750019324109348
+          ]
+        },
+        "D.next_cue.all": {
+          "n_questions": 41,
+          "mean": 1.3157967680343994,
+          "positive": 33,
+          "percentiles_95": [
+            0.9868178047025407,
+            1.6568058354601904
+          ]
+        },
+        "B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 27.074045598923576,
+          "positive": 35,
+          "percentiles_95": [
+            20.68104332668562,
+            33.680481139861385
+          ]
+        },
+        "C.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 21.544185365796814,
+          "positive": 35,
+          "percentiles_95": [
+            15.880394357745095,
+            27.720583005718957
+          ]
+        },
+        "F.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 23.76527948160853,
+          "positive": 36,
+          "percentiles_95": [
+            17.77419720607041,
+            30.05181517508242
+          ]
+        },
+        "D.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": 20.822191517004796,
+          "positive": 33,
+          "percentiles_95": [
+            15.252153442660461,
+            26.792605872478468
+          ]
+        },
+        "B.next_cue.punct": {
+          "n_questions": 40,
+          "mean": 21.52702357318003,
+          "positive": 27,
+          "percentiles_95": [
+            14.548712073539486,
+            28.957367132046432
+          ]
+        },
+        "C.next_cue.punct": {
+          "n_questions": 40,
+          "mean": 15.993184515762042,
+          "positive": 26,
+          "percentiles_95": [
+            10.494382967660643,
+            21.680844623605616
+          ]
+        },
+        "F.next_cue.punct": {
+          "n_questions": 40,
+          "mean": 17.543166529193353,
+          "positive": 28,
+          "percentiles_95": [
+            11.928628254811318,
+            23.35308408633735
+          ]
+        },
+        "D.next_cue.punct": {
+          "n_questions": 40,
+          "mean": 16.710520303457912,
+          "positive": 25,
+          "percentiles_95": [
+            10.524718690209555,
+            23.372568317526618
+          ]
+        },
+        "B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "F.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "D.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.638768509333727,
+          "positive": 41,
+          "percentiles_95": [
+            1.4457744192890938,
+            1.828353626546069
+          ]
+        },
+        "B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.1140997795184744,
+          "positive": 41,
+          "percentiles_95": [
+            0.986175470872247,
+            1.2413589451496947
+          ]
+        },
+        "B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.5246687298152524,
+          "positive": 39,
+          "percentiles_95": [
+            0.4281194921734435,
+            0.6246539426723575
+          ]
+        },
+        "B.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": 0.04810881655989481,
+          "positive": 31,
+          "percentiles_95": [
+            0.016298183618544643,
+            0.07990204549065602
+          ]
+        },
+        "B.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": 0.027000725425025837,
+          "positive": 30,
+          "percentiles_95": [
+            0.003802987514503594,
+            0.04993047227471487
+          ]
+        },
+        "B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": 0.02110809113486897,
+          "positive": 29,
+          "percentiles_95": [
+            0.006305065111729917,
+            0.03629311318726068
+          ]
+        },
+        "C.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.2943818535348202,
+          "positive": 41,
+          "percentiles_95": [
+            1.1437649231546505,
+            1.443946387857354
+          ]
+        },
+        "C.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.9005411262686067,
+          "positive": 41,
+          "percentiles_95": [
+            0.7927190539432317,
+            1.0058046873513
+          ]
+        },
+        "C.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.39384072726621366,
+          "positive": 39,
+          "percentiles_95": [
+            0.31978158034384285,
+            0.4701636424588689
+          ]
+        },
+        "C.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": 0.02349299027582771,
+          "positive": 25,
+          "percentiles_95": [
+            -0.002136237032384005,
+            0.04893723261254233
+          ]
+        },
+        "C.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": 0.014317839282820294,
+          "positive": 26,
+          "percentiles_95": [
+            -0.00588327753614886,
+            0.0340879559810683
+          ]
+        },
+        "C.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": 0.009175150993007416,
+          "positive": 24,
+          "percentiles_95": [
+            -0.003225649639110709,
+            0.021810916282048374
+          ]
+        },
+        "F.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.350885311548958,
+          "positive": 41,
+          "percentiles_95": [
+            1.1900023345294337,
+            1.5077701652042264
+          ]
+        },
+        "F.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.9309548473589355,
+          "positive": 41,
+          "percentiles_95": [
+            0.821454170442975,
+            1.0409282900431622
+          ]
+        },
+        "F.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.4199304641900227,
+          "positive": 39,
+          "percentiles_95": [
+            0.33964612683133066,
+            0.5036186496583646
+          ]
+        },
+        "F.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": 0.031025697965323656,
+          "positive": 28,
+          "percentiles_95": [
+            0.0036550012033477043,
+            0.05805115772035682
+          ]
+        },
+        "F.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": 0.017507314207817096,
+          "positive": 27,
+          "percentiles_95": [
+            -0.0031461626196779453,
+            0.037033828124671854
+          ]
+        },
+        "F.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": 0.013518383757506561,
+          "positive": 27,
+          "percentiles_95": [
+            -0.0003013413735497741,
+            0.02755122799850671
+          ]
+        },
+        "D.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 1.656674239559926,
+          "positive": 41,
+          "percentiles_95": [
+            1.4598989010511199,
+            1.8506567935971598
+          ]
+        },
+        "D.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 1.1277342511898025,
+          "positive": 41,
+          "percentiles_95": [
+            0.9974162118034166,
+            1.256901312504248
+          ]
+        },
+        "D.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.5289399883701232,
+          "positive": 39,
+          "percentiles_95": [
+            0.43110007107777615,
+            0.6288060019628392
+          ]
+        },
+        "D.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": 0.04731330022732148,
+          "positive": 31,
+          "percentiles_95": [
+            0.015637262142062538,
+            0.07931038439441172
+          ]
+        },
+        "D.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": 0.0261391311105422,
+          "positive": 30,
+          "percentiles_95": [
+            0.0031350296673486973,
+            0.04885296543819907
+          ]
+        },
+        "D.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": 0.02117416911677927,
+          "positive": 30,
+          "percentiles_95": [
+            0.006075851531178069,
+            0.036785295368415266
+          ]
+        },
+        "D.boundary.direct_norm.center": {
+          "n_questions": 41,
+          "mean": 0.08936528669452266,
+          "positive": 41,
+          "percentiles_95": [
+            0.07920255353153398,
+            0.09934635792733289
+          ]
+        },
+        "D.boundary.direct_norm.body": {
+          "n_questions": 41,
+          "mean": 0.06090438490579095,
+          "positive": 41,
+          "percentiles_95": [
+            0.05410362669076419,
+            0.06763511228200243
+          ]
+        },
+        "D.boundary.direct_norm.difference": {
+          "n_questions": 41,
+          "mean": 0.028460901788731716,
+          "positive": 39,
+          "percentiles_95": [
+            0.023010137256583185,
+            0.03400718714963623
+          ]
+        },
+        "B.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": 1.5551986781750315,
+          "positive": 40,
+          "percentiles_95": [
+            1.344621158471746,
+            1.760692565183907
+          ]
+        },
+        "B.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": 1.0802988642267053,
+          "positive": 40,
+          "percentiles_95": [
+            0.9347267545425904,
+            1.2248135033929395
+          ]
+        },
+        "B.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": 0.47489981394832625,
+          "positive": 38,
+          "percentiles_95": [
+            0.38645312443072893,
+            0.5620900776414371
+          ]
+        },
+        "B.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": 0.04056607813032147,
+          "positive": 31,
+          "percentiles_95": [
+            0.013939987052869066,
+            0.06671609748606787
+          ]
+        },
+        "B.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": 0.023336248056782496,
+          "positive": 29,
+          "percentiles_95": [
+            0.002576663684033937,
+            0.04450394292419438
+          ]
+        },
+        "B.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": 0.017229830073538975,
+          "positive": 28,
+          "percentiles_95": [
+            0.004797737362624422,
+            0.03038303908785325
+          ]
+        },
+        "C.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": 1.240257432507216,
+          "positive": 40,
+          "percentiles_95": [
+            1.0734920390611316,
+            1.403668073041937
+          ]
+        },
+        "C.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": 0.8687739722470649,
+          "positive": 40,
+          "percentiles_95": [
+            0.7496832737304828,
+            0.9864808104218904
+          ]
+        },
+        "C.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": 0.37148346026015133,
+          "positive": 38,
+          "percentiles_95": [
+            0.2978226547557673,
+            0.4456444460976171
+          ]
+        },
+        "C.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": 0.017571754181607467,
+          "positive": 27,
+          "percentiles_95": [
+            -0.006671939465597435,
+            0.04019402199520269
+          ]
+        },
+        "C.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": 0.010471604157558545,
+          "positive": 25,
+          "percentiles_95": [
+            -0.008146769108173716,
+            0.029441623242843166
+          ]
+        },
+        "C.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": 0.0071001500240489195,
+          "positive": 28,
+          "percentiles_95": [
+            -0.004701007334751416,
+            0.01855934158844579
+          ]
+        },
+        "F.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": 1.2837862037476573,
+          "positive": 40,
+          "percentiles_95": [
+            1.1118134081290236,
+            1.4512488041940892
+          ]
+        },
+        "F.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": 0.8981873370158648,
+          "positive": 40,
+          "percentiles_95": [
+            0.7763737497358416,
+            1.0178119724252095
+          ]
+        },
+        "F.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": 0.38559886673179256,
+          "positive": 38,
+          "percentiles_95": [
+            0.30904871736878664,
+            0.46276537354833164
+          ]
+        },
+        "F.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": 0.02442664512527968,
+          "positive": 29,
+          "percentiles_95": [
+            -0.00010273399417997248,
+            0.04728689709208665
+          ]
+        },
+        "F.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": 0.01381471966726898,
+          "positive": 25,
+          "percentiles_95": [
+            -0.004844985742019511,
+            0.032205330462662045
+          ]
+        },
+        "F.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": 0.010611925458010695,
+          "positive": 26,
+          "percentiles_95": [
+            -0.0015963582733999403,
+            0.022750936775732835
+          ]
+        },
+        "D.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": 1.5760290508035268,
+          "positive": 40,
+          "percentiles_95": [
+            1.3609899143396074,
+            1.7862361097922606
+          ]
+        },
+        "D.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": 1.095991975073408,
+          "positive": 40,
+          "percentiles_95": [
+            0.947100665677155,
+            1.2436131172678817
+          ]
+        },
+        "D.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": 0.480037075730119,
+          "positive": 38,
+          "percentiles_95": [
+            0.3893499739255759,
+            0.5699235822625301
+          ]
+        },
+        "D.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": 0.03968495122759523,
+          "positive": 31,
+          "percentiles_95": [
+            0.012943134237379165,
+            0.06574245494349779
+          ]
+        },
+        "D.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": 0.022386291506915314,
+          "positive": 29,
+          "percentiles_95": [
+            0.0018230894308329942,
+            0.04345090762119695
+          ]
+        },
+        "D.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": 0.01729865972067992,
+          "positive": 29,
+          "percentiles_95": [
+            0.0046647704963579985,
+            0.030899976480142703
+          ]
+        },
+        "D.punct.direct_norm.center": {
+          "n_questions": 40,
+          "mean": 0.08889808637371363,
+          "positive": 40,
+          "percentiles_95": [
+            0.07672255555652858,
+            0.10157023371067529
+          ]
+        },
+        "D.punct.direct_norm.body": {
+          "n_questions": 40,
+          "mean": 0.05949548335192958,
+          "positive": 40,
+          "percentiles_95": [
+            0.051166563136648614,
+            0.06788042941980772
+          ]
+        },
+        "D.punct.direct_norm.difference": {
+          "n_questions": 40,
+          "mean": 0.029402603021784067,
+          "positive": 38,
+          "percentiles_95": [
+            0.023607341505109312,
+            0.03547570080989923
+          ]
+        },
+        "C-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.3110675553992822,
+          "positive": 5,
+          "percentiles_95": [
+            -0.44031541852391237,
+            -0.1947395090832199
+          ]
+        },
+        "C-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -5.529860233126757,
+          "positive": 5,
+          "percentiles_95": [
+            -8.276375214748994,
+            -3.1780317266873324
+          ]
+        },
+        "C-minus-B.next_cue.punct": {
+          "n_questions": 40,
+          "mean": -5.53383905741799,
+          "positive": 5,
+          "percentiles_95": [
+            -11.182660303942006,
+            -1.6932516379084317
+          ]
+        },
+        "C-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.34438665579890637,
+          "positive": 0,
+          "percentiles_95": [
+            -0.3980174390421909,
+            -0.29154948076259923
+          ]
+        },
+        "C-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.21355865324986767,
+          "positive": 0,
+          "percentiles_95": [
+            -0.24701841476069503,
+            -0.18096405943636826
+          ]
+        },
+        "C-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.13082800254903876,
+          "positive": 1,
+          "percentiles_95": [
+            -0.1607038923814832,
+            -0.1024351894491041
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": -0.024615826284067097,
+          "positive": 8,
+          "percentiles_95": [
+            -0.033884897196814576,
+            -0.015317589400082529
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": -0.012682886142205542,
+          "positive": 7,
+          "percentiles_95": [
+            -0.01774069012146638,
+            -0.007791494200221664
+          ]
+        },
+        "C-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": -0.011932940141861553,
+          "positive": 8,
+          "percentiles_95": [
+            -0.017360830009520215,
+            -0.006571648352409627
+          ]
+        },
+        "C-minus-B.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": -0.31494124566781545,
+          "positive": 0,
+          "percentiles_95": [
+            -0.3670053993405228,
+            -0.2644522725688579
+          ]
+        },
+        "C-minus-B.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": -0.21152489197964047,
+          "positive": 0,
+          "percentiles_95": [
+            -0.2512434750832817,
+            -0.1743554782454678
+          ]
+        },
+        "C-minus-B.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": -0.10341635368817492,
+          "positive": 2,
+          "percentiles_95": [
+            -0.1268266635176213,
+            -0.07997320221076622
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": -0.022994323948714007,
+          "positive": 7,
+          "percentiles_95": [
+            -0.030827640883767042,
+            -0.015259575274576777
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": -0.012864643899223949,
+          "positive": 7,
+          "percentiles_95": [
+            -0.0177796963780483,
+            -0.0080623947806493
+          ]
+        },
+        "C-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": -0.010129680049490058,
+          "positive": 8,
+          "percentiles_95": [
+            -0.014967979401706995,
+            -0.005633916885121314
+          ]
+        },
+        "F-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.17696001823202184,
+          "positive": 9,
+          "percentiles_95": [
+            -0.2782761430619469,
+            -0.07909875857166766
+          ]
+        },
+        "F-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -3.308766117315042,
+          "positive": 9,
+          "percentiles_95": [
+            -5.2221546732203725,
+            -1.5468572405510959
+          ]
+        },
+        "F-minus-B.next_cue.punct": {
+          "n_questions": 40,
+          "mean": -3.9838570439866805,
+          "positive": 11,
+          "percentiles_95": [
+            -9.297225374690653,
+            -0.6253718752143848
+          ]
+        },
+        "F-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "F-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.2878831977847686,
+          "positive": 0,
+          "percentiles_95": [
+            -0.3349746120652531,
+            -0.24341340400761877
+          ]
+        },
+        "F-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.1831449321595389,
+          "positive": 0,
+          "percentiles_95": [
+            -0.21370600061899123,
+            -0.15523706006292295
+          ]
+        },
+        "F-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.10473826562522967,
+          "positive": 1,
+          "percentiles_95": [
+            -0.12988447541195844,
+            -0.08137845053522554
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": -0.017083118594571147,
+          "positive": 7,
+          "percentiles_95": [
+            -0.02505686523820305,
+            -0.009800235713582453
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": -0.009493411217208737,
+          "positive": 12,
+          "percentiles_95": [
+            -0.01496112393530274,
+            -0.005029405029925865
+          ]
+        },
+        "F-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": -0.007589707377362408,
+          "positive": 9,
+          "percentiles_95": [
+            -0.011517421205376563,
+            -0.003789648250153632
+          ]
+        },
+        "F-minus-B.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": -0.2714124744273742,
+          "positive": 0,
+          "percentiles_95": [
+            -0.3199135877768148,
+            -0.22494595448748103
+          ]
+        },
+        "F-minus-B.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": -0.1821115272108405,
+          "positive": 0,
+          "percentiles_95": [
+            -0.21928914535941502,
+            -0.1484927289374767
+          ]
+        },
+        "F-minus-B.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": -0.08930094721653367,
+          "positive": 3,
+          "percentiles_95": [
+            -0.11178899698016546,
+            -0.06716020334187559
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": -0.0161394330050418,
+          "positive": 7,
+          "percentiles_95": [
+            -0.024092535793207127,
+            -0.008919600758765578
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": -0.009521528389513515,
+          "positive": 10,
+          "percentiles_95": [
+            -0.014389036880733265,
+            -0.005337025196805154
+          ]
+        },
+        "F-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": -0.006617904615528284,
+          "positive": 13,
+          "percentiles_95": [
+            -0.010965769844075884,
+            -0.002625969423143788
+          ]
+        },
+        "D-minus-B.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.3527239241520874,
+          "positive": 2,
+          "percentiles_95": [
+            -0.4753866508974347,
+            -0.2414483619648353
+          ]
+        },
+        "D-minus-B.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -6.251854081918776,
+          "positive": 2,
+          "percentiles_95": [
+            -8.97329209960757,
+            -3.993545194492538
+          ]
+        },
+        "D-minus-B.next_cue.punct": {
+          "n_questions": 40,
+          "mean": -4.816503269722121,
+          "positive": 3,
+          "percentiles_95": [
+            -7.211687919257197,
+            -2.7901676063562593
+          ]
+        },
+        "D-minus-B.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "D-minus-B.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": 0.017905730226199148,
+          "positive": 37,
+          "percentiles_95": [
+            0.010724938699384932,
+            0.02532425185080411
+          ]
+        },
+        "D-minus-B.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": 0.01363447167132826,
+          "positive": 35,
+          "percentiles_95": [
+            0.008102742782495091,
+            0.019016069482089375
+          ]
+        },
+        "D-minus-B.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": 0.004271258554870888,
+          "positive": 25,
+          "percentiles_95": [
+            0.0010242584459100672,
+            0.007699700383959962
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": -0.0007955163325733318,
+          "positive": 14,
+          "percentiles_95": [
+            -0.002259813259161568,
+            0.0007952151046099069
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": -0.0008615943144836329,
+          "positive": 12,
+          "percentiles_95": [
+            -0.0016713891359469981,
+            -2.3024300302232197e-05
+          ]
+        },
+        "D-minus-B.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": 6.607798191030121e-05,
+          "positive": 22,
+          "percentiles_95": [
+            -0.000809347870158591,
+            0.0010590024090277117
+          ]
+        },
+        "D-minus-B.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": 0.020830372628495283,
+          "positive": 35,
+          "percentiles_95": [
+            0.012386961699841454,
+            0.029929601504989026
+          ]
+        },
+        "D-minus-B.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": 0.015693110846702517,
+          "positive": 35,
+          "percentiles_95": [
+            0.009653640224673406,
+            0.021888086146730035
+          ]
+        },
+        "D-minus-B.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": 0.005137261781792768,
+          "positive": 26,
+          "percentiles_95": [
+            0.0001691336001492119,
+            0.010168001820538576
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": -0.0008811269027262366,
+          "positive": 13,
+          "percentiles_95": [
+            -0.0021806973279585875,
+            0.0005787592041510289
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": -0.0009499565498671796,
+          "positive": 12,
+          "percentiles_95": [
+            -0.0017229018227398435,
+            -0.00016342934786450642
+          ]
+        },
+        "D-minus-B.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": 6.88296471409432e-05,
+          "positive": 16,
+          "percentiles_95": [
+            -0.0007920537524715873,
+            0.0010673535244129706
+          ]
+        },
+        "C-minus-F.next_cue.all": {
+          "n_questions": 41,
+          "mean": -0.13410753716726037,
+          "positive": 7,
+          "percentiles_95": [
+            -0.19946282544945615,
+            -0.07526481219229471
+          ]
+        },
+        "C-minus-F.next_cue.boundary": {
+          "n_questions": 41,
+          "mean": -2.2210941158117152,
+          "positive": 7,
+          "percentiles_95": [
+            -3.517862719867168,
+            -1.150816582612855
+          ]
+        },
+        "C-minus-F.next_cue.punct": {
+          "n_questions": 40,
+          "mean": -1.5499820134313083,
+          "positive": 8,
+          "percentiles_95": [
+            -3.0997435192674554,
+            -0.4896152359027656
+          ]
+        },
+        "C-minus-F.next_cue.body": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-minus-F.boundary.read_five.center": {
+          "n_questions": 41,
+          "mean": -0.056503458014137836,
+          "positive": 11,
+          "percentiles_95": [
+            -0.08634595377598658,
+            -0.030195475279835467
+          ]
+        },
+        "C-minus-F.boundary.read_five.body": {
+          "n_questions": 41,
+          "mean": -0.03041372109032874,
+          "positive": 13,
+          "percentiles_95": [
+            -0.048362936486633756,
+            -0.014476980274849477
+          ]
+        },
+        "C-minus-F.boundary.read_five.difference": {
+          "n_questions": 41,
+          "mean": -0.026089736923809094,
+          "positive": 11,
+          "percentiles_95": [
+            -0.03994456743405064,
+            -0.013531418463738386
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.center": {
+          "n_questions": 41,
+          "mean": -0.0075327076894959495,
+          "positive": 9,
+          "percentiles_95": [
+            -0.012809828804335833,
+            -0.0021354158097418195
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.body": {
+          "n_questions": 41,
+          "mean": -0.003189474924996804,
+          "positive": 13,
+          "percentiles_95": [
+            -0.006473808961536684,
+            0.0003869636486393131
+          ]
+        },
+        "C-minus-F.boundary.origin_minus_token_control.difference": {
+          "n_questions": 41,
+          "mean": -0.004343232764499144,
+          "positive": 11,
+          "percentiles_95": [
+            -0.007075409840655614,
+            -0.0017030932366866244
+          ]
+        },
+        "C-minus-F.punct.read_five.center": {
+          "n_questions": 40,
+          "mean": -0.04352877124044122,
+          "positive": 10,
+          "percentiles_95": [
+            -0.06805771579922747,
+            -0.021407763380921093
+          ]
+        },
+        "C-minus-F.punct.read_five.body": {
+          "n_questions": 40,
+          "mean": -0.029413364768799966,
+          "positive": 12,
+          "percentiles_95": [
+            -0.04624096261219772,
+            -0.01404069799339427
+          ]
+        },
+        "C-minus-F.punct.read_five.difference": {
+          "n_questions": 40,
+          "mean": -0.014115406471641254,
+          "positive": 11,
+          "percentiles_95": [
+            -0.023946476812812496,
+            -0.004900298985352451
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.center": {
+          "n_questions": 40,
+          "mean": -0.0068548909436722105,
+          "positive": 9,
+          "percentiles_95": [
+            -0.011049623250422965,
+            -0.0027010565920563222
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.body": {
+          "n_questions": 40,
+          "mean": -0.0033431155097104364,
+          "positive": 11,
+          "percentiles_95": [
+            -0.006787199321903584,
+            0.00026206792662837917
+          ]
+        },
+        "C-minus-F.punct.origin_minus_token_control.difference": {
+          "n_questions": 40,
+          "mean": -0.0035117754339617753,
+          "positive": 10,
+          "percentiles_95": [
+            -0.005538682321101853,
+            -0.0016599819935370112
+          ]
+        },
+        "B.next_cue.line": {
+          "n_questions": 36,
+          "mean": 54.81244967504473,
+          "positive": 28,
+          "percentiles_95": [
+            41.15157384236011,
+            68.01782454411214
+          ]
+        },
+        "C.next_cue.line": {
+          "n_questions": 36,
+          "mean": 43.921576930141015,
+          "positive": 26,
+          "percentiles_95": [
+            31.593178565898498,
+            56.47547211536827
+          ]
+        },
+        "F.next_cue.line": {
+          "n_questions": 36,
+          "mean": 48.076446999416305,
+          "positive": 26,
+          "percentiles_95": [
+            34.92795892732425,
+            61.32824541862915
+          ]
+        },
+        "D.next_cue.line": {
+          "n_questions": 36,
+          "mean": 43.7716524021838,
+          "positive": 25,
+          "percentiles_95": [
+            31.363015400991703,
+            56.61238815932948
+          ]
+        },
+        "B.line.read_five.center": {
+          "n_questions": 36,
+          "mean": 1.8878535528731137,
+          "positive": 36,
+          "percentiles_95": [
+            1.612886622829895,
+            2.1637855148475396
+          ]
+        },
+        "B.line.read_five.body": {
+          "n_questions": 36,
+          "mean": 1.1807667881987107,
+          "positive": 36,
+          "percentiles_95": [
+            1.0277430002580308,
+            1.336134934106812
+          ]
+        },
+        "B.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": 0.7070867646744032,
+          "positive": 33,
+          "percentiles_95": [
+            0.5197395087473132,
+            0.9056149543591611
+          ]
+        },
+        "B.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.06578718162124368,
+          "positive": 27,
+          "percentiles_95": [
+            0.014230993765579658,
+            0.11811452620764691
+          ]
+        },
+        "B.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.0354607677727658,
+          "positive": 27,
+          "percentiles_95": [
+            0.001511132589979298,
+            0.06872187961944562
+          ]
+        },
+        "B.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.03032641384847787,
+          "positive": 22,
+          "percentiles_95": [
+            0.0010988661300535062,
+            0.0620917454045377
+          ]
+        },
+        "C.line.read_five.center": {
+          "n_questions": 36,
+          "mean": 1.4657297738452781,
+          "positive": 36,
+          "percentiles_95": [
+            1.258755011896929,
+            1.6776496828626257
+          ]
+        },
+        "C.line.read_five.body": {
+          "n_questions": 36,
+          "mean": 0.9540942138111556,
+          "positive": 36,
+          "percentiles_95": [
+            0.8248454172962737,
+            1.0867300862058313
+          ]
+        },
+        "C.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": 0.5116355600341228,
+          "positive": 33,
+          "percentiles_95": [
+            0.374395504801115,
+            0.6619137511873416
+          ]
+        },
+        "C.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.04032310271938225,
+          "positive": 24,
+          "percentiles_95": [
+            0.0038745358676665763,
+            0.07921917923793288
+          ]
+        },
+        "C.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.02344143789878463,
+          "positive": 26,
+          "percentiles_95": [
+            -0.004840170332847169,
+            0.051601602345889314
+          ]
+        },
+        "C.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.016881664820597615,
+          "positive": 20,
+          "percentiles_95": [
+            -0.009450439619817024,
+            0.043954132244525816
+          ]
+        },
+        "F.line.read_five.center": {
+          "n_questions": 36,
+          "mean": 1.5572647588433701,
+          "positive": 36,
+          "percentiles_95": [
+            1.3268599973048367,
+            1.792057767992808
+          ]
+        },
+        "F.line.read_five.body": {
+          "n_questions": 36,
+          "mean": 0.9924407713398337,
+          "positive": 36,
+          "percentiles_95": [
+            0.8587193728210233,
+            1.1278853660620896
+          ]
+        },
+        "F.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": 0.5648239875035366,
+          "positive": 33,
+          "percentiles_95": [
+            0.4074558113296373,
+            0.7346181492298414
+          ]
+        },
+        "F.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.04842452678707262,
+          "positive": 22,
+          "percentiles_95": [
+            0.007132530177708732,
+            0.0924265832680411
+          ]
+        },
+        "F.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.026350337484322247,
+          "positive": 27,
+          "percentiles_95": [
+            -0.0025521141582496186,
+            0.05487950183369938
+          ]
+        },
+        "F.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.022074189302750367,
+          "positive": 20,
+          "percentiles_95": [
+            -0.0052193435596997765,
+            0.050762711838505434
+          ]
+        },
+        "D.line.read_five.center": {
+          "n_questions": 36,
+          "mean": 1.899200698131541,
+          "positive": 36,
+          "percentiles_95": [
+            1.6225507289627534,
+            2.1775657163807325
+          ]
+        },
+        "D.line.read_five.body": {
+          "n_questions": 36,
+          "mean": 1.189857296319756,
+          "positive": 36,
+          "percentiles_95": [
+            1.0360941546907116,
+            1.346480472131654
+          ]
+        },
+        "D.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": 0.7093434018117848,
+          "positive": 33,
+          "percentiles_95": [
+            0.5229276618627376,
+            0.9081390896880888
+          ]
+        },
+        "D.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": 0.0649608082201359,
+          "positive": 27,
+          "percentiles_95": [
+            0.013617029300602145,
+            0.11764933817211562
+          ]
+        },
+        "D.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": 0.034517733871407365,
+          "positive": 26,
+          "percentiles_95": [
+            0.000979204985018448,
+            0.06761363875787765
+          ]
+        },
+        "D.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.030443074348728543,
+          "positive": 22,
+          "percentiles_95": [
+            0.0009633911086338814,
+            0.0623681700016457
+          ]
+        },
+        "D.line.direct_norm.center": {
+          "n_questions": 36,
+          "mean": 0.0945218080068352,
+          "positive": 36,
+          "percentiles_95": [
+            0.0813421832626099,
+            0.10750834282198747
+          ]
+        },
+        "D.line.direct_norm.body": {
+          "n_questions": 36,
+          "mean": 0.06403494215919636,
+          "positive": 36,
+          "percentiles_95": [
+            0.05647077510204528,
+            0.07155927808942376
+          ]
+        },
+        "D.line.direct_norm.difference": {
+          "n_questions": 36,
+          "mean": 0.030486865847638846,
+          "positive": 33,
+          "percentiles_95": [
+            0.022089594305483233,
+            0.03933491094945498
+          ]
+        },
+        "C-minus-B.next_cue.line": {
+          "n_questions": 36,
+          "mean": -10.890872744903728,
+          "positive": 4,
+          "percentiles_95": [
+            -17.04247513815817,
+            -5.286904129108063
+          ]
+        },
+        "C-minus-B.line.read_five.center": {
+          "n_questions": 36,
+          "mean": -0.42212377902783543,
+          "positive": 1,
+          "percentiles_95": [
+            -0.5235720001786813,
+            -0.3284327536773954
+          ]
+        },
+        "C-minus-B.line.read_five.body": {
+          "n_questions": 36,
+          "mean": -0.22667257438755495,
+          "positive": 0,
+          "percentiles_95": [
+            -0.277749898210581,
+            -0.18146706768313245
+          ]
+        },
+        "C-minus-B.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": -0.19545120464028046,
+          "positive": 4,
+          "percentiles_95": [
+            -0.2747184990289287,
+            -0.12609916589097056
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.025464078901861434,
+          "positive": 8,
+          "percentiles_95": [
+            -0.04873973115246389,
+            0.00420907421595578
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.012019329873981173,
+          "positive": 11,
+          "percentiles_95": [
+            -0.020841327700415066,
+            -0.003691357765065262
+          ]
+        },
+        "C-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": -0.01344474902788026,
+          "positive": 7,
+          "percentiles_95": [
+            -0.03123771305585174,
+            0.011259459918886994
+          ]
+        },
+        "F-minus-B.next_cue.line": {
+          "n_questions": 36,
+          "mean": -6.736002675628428,
+          "positive": 5,
+          "percentiles_95": [
+            -11.826528258408265,
+            -2.404664650013998
+          ]
+        },
+        "F-minus-B.line.read_five.center": {
+          "n_questions": 36,
+          "mean": -0.3305887940297436,
+          "positive": 1,
+          "percentiles_95": [
+            -0.4086292729732998,
+            -0.25906487438650977
+          ]
+        },
+        "F-minus-B.line.read_five.body": {
+          "n_questions": 36,
+          "mean": -0.18832601685887682,
+          "positive": 0,
+          "percentiles_95": [
+            -0.2309820323167152,
+            -0.1515001601455668
+          ]
+        },
+        "F-minus-B.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": -0.14226277717086674,
+          "positive": 4,
+          "percentiles_95": [
+            -0.20063590287693214,
+            -0.09127422311968937
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.017362654834171057,
+          "positive": 11,
+          "percentiles_95": [
+            -0.03506480907686991,
+            0.00411864397095581
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.009110430288443551,
+          "positive": 15,
+          "percentiles_95": [
+            -0.018443364186636623,
+            -0.0010400042774968937
+          ]
+        },
+        "F-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": -0.008252224545727506,
+          "positive": 7,
+          "percentiles_95": [
+            -0.019733376515380242,
+            0.0085284510420391
+          ]
+        },
+        "D-minus-B.next_cue.line": {
+          "n_questions": 36,
+          "mean": -11.040797272860935,
+          "positive": 3,
+          "percentiles_95": [
+            -16.92137391329204,
+            -5.734896234622553
+          ]
+        },
+        "D-minus-B.line.read_five.center": {
+          "n_questions": 36,
+          "mean": 0.011347145258426918,
+          "positive": 22,
+          "percentiles_95": [
+            0.003964737224738143,
+            0.019040910163110103
+          ]
+        },
+        "D-minus-B.line.read_five.body": {
+          "n_questions": 36,
+          "mean": 0.009090508121045325,
+          "positive": 29,
+          "percentiles_95": [
+            0.0018796039922495782,
+            0.015553431512924185
+          ]
+        },
+        "D-minus-B.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": 0.0022566371373815932,
+          "positive": 20,
+          "percentiles_95": [
+            -0.0032408495574735145,
+            0.007508362242097715
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.0008263734011077573,
+          "positive": 11,
+          "percentiles_95": [
+            -0.003086687029838372,
+            0.0015328652663253641
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.0009430339013584257,
+          "positive": 10,
+          "percentiles_95": [
+            -0.002175392236005437,
+            0.00027413645205168685
+          ]
+        },
+        "D-minus-B.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": 0.00011666050025066863,
+          "positive": 19,
+          "percentiles_95": [
+            -0.0012709054816668808,
+            0.0016234149787041005
+          ]
+        },
+        "C-minus-F.next_cue.line": {
+          "n_questions": 36,
+          "mean": -4.154870069275301,
+          "positive": 3,
+          "percentiles_95": [
+            -6.945675666814809,
+            -1.513006169892227
+          ]
+        },
+        "C-minus-F.line.read_five.center": {
+          "n_questions": 36,
+          "mean": -0.09153498499809183,
+          "positive": 8,
+          "percentiles_95": [
+            -0.14461936898842226,
+            -0.04578394267052014
+          ]
+        },
+        "C-minus-F.line.read_five.body": {
+          "n_questions": 36,
+          "mean": -0.03834655752867816,
+          "positive": 11,
+          "percentiles_95": [
+            -0.06231823624712315,
+            -0.017090617082418335
+          ]
+        },
+        "C-minus-F.line.read_five.difference": {
+          "n_questions": 36,
+          "mean": -0.05318842746941369,
+          "positive": 13,
+          "percentiles_95": [
+            -0.0872530794621256,
+            -0.023262540193555923
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.center": {
+          "n_questions": 36,
+          "mean": -0.008101424067690374,
+          "positive": 11,
+          "percentiles_95": [
+            -0.01879396271163323,
+            0.003016321121547639
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.body": {
+          "n_questions": 36,
+          "mean": -0.002908899585537621,
+          "positive": 12,
+          "percentiles_95": [
+            -0.007456981637931444,
+            0.0018294498933224428
+          ]
+        },
+        "C-minus-F.line.origin_minus_token_control.difference": {
+          "n_questions": 36,
+          "mean": -0.005192524482152751,
+          "positive": 12,
+          "percentiles_95": [
+            -0.01265863581514413,
+            0.003494983519845424
+          ]
+        }
+      }
+    }
+  },
+  "five_distance": {
+    "ds7.0": {
+      "first_offset": 8,
+      "last_offset": 39,
+      "eligible_questions": 36,
+      "boundary_rows": 73,
+      "mean_pct": {
+        "B": 16.02572762424609,
+        "C": 12.610151710989022,
+        "F": 14.275661486856361,
+        "D": 13.906259664455085
+      }
+    },
+    "ds7.1": {
+      "first_offset": 40,
+      "last_offset": 71,
+      "eligible_questions": 40,
+      "boundary_rows": 79,
+      "mean_pct": {
+        "B": 23.032596673816442,
+        "C": 19.488638726683952,
+        "F": 21.27362380642444,
+        "D": 21.30481044979145
+      }
+    },
+    "ds7.2": {
+      "first_offset": 72,
+      "last_offset": 103,
+      "eligible_questions": 38,
+      "boundary_rows": 82,
+      "mean_pct": {
+        "B": 21.786870033921378,
+        "C": 19.09314103669634,
+        "F": 20.93275964848305,
+        "D": 19.883086116690386
+      }
+    },
+    "ds7.3": {
+      "first_offset": 104,
+      "last_offset": 135,
+      "eligible_questions": 39,
+      "boundary_rows": 76,
+      "mean_pct": {
+        "B": 13.24809130965772,
+        "C": 13.346915650698874,
+        "F": 13.656362349915709,
+        "D": 13.00542373289792
+      }
+    },
+    "q8.0": {
+      "first_offset": 8,
+      "last_offset": 39,
+      "eligible_questions": 38,
+      "boundary_rows": 82,
+      "mean_pct": {
+        "B": 25.63137983282407,
+        "C": 15.986663155388415,
+        "F": 20.183483936023293,
+        "D": 15.242215963243915
+      }
+    },
+    "q8.1": {
+      "first_offset": 40,
+      "last_offset": 71,
+      "eligible_questions": 40,
+      "boundary_rows": 90,
+      "mean_pct": {
+        "B": 26.539913554365434,
+        "C": 23.440512913434453,
+        "F": 24.58638221134121,
+        "D": 21.65461618018647
+      }
+    },
+    "q8.2": {
+      "first_offset": 72,
+      "last_offset": 103,
+      "eligible_questions": 37,
+      "boundary_rows": 89,
+      "mean_pct": {
+        "B": 19.467595786376442,
+        "C": 14.451416526493189,
+        "F": 16.868233526343698,
+        "D": 14.876602066529763
+      }
+    },
+    "q8.3": {
+      "first_offset": 104,
+      "last_offset": 135,
+      "eligible_questions": 39,
+      "boundary_rows": 111,
+      "mean_pct": {
+        "B": 34.1879958474738,
+        "C": 30.082906327154642,
+        "F": 31.826156668492366,
+        "D": 28.09224842705278
+      }
+    }
+  },
+  "matched_banks": {
+    "ds7": {
+      "all": {
+        "rows": 5226,
+        "n": 41,
+        "means": {
+          "B": 0.9916281150611634,
+          "C": 0.839566683323944,
+          "F": 0.9149576677713956,
+          "D": 0.9004020088163979,
+          "G": 0.9540739743787916
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": -0.05367196556239378,
+          "positive": 7,
+          "percentiles_95": [
+            -0.07899186404976773,
+            -0.030969049767059234
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": -0.03755414068237187,
+          "positive": 10,
+          "percentiles_95": [
+            -0.06409408697546107,
+            -0.01378749448765828
+          ]
+        }
+      },
+      "boundary": {
+        "rows": 310,
+        "n": 41,
+        "means": {
+          "B": 18.831012066774598,
+          "C": 16.11906624150541,
+          "F": 17.58995123072721,
+          "D": 17.268436483331715,
+          "G": 18.29340699896097
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": -1.0249705156292512,
+          "positive": 7,
+          "percentiles_95": [
+            -1.517104110343885,
+            -0.583583469910132
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": -0.5376050678136277,
+          "positive": 10,
+          "percentiles_95": [
+            -0.9893889014158208,
+            -0.1150330955941048
+          ]
+        }
+      },
+      "body": {
+        "rows": 4916,
+        "n": 41,
+        "means": {
+          "B": 0.0,
+          "C": 0.0,
+          "F": 0.0,
+          "D": 0.0,
+          "G": 0.0
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "line": {
+        "rows": 141,
+        "n": 41,
+        "means": {
+          "B": 33.32983722491828,
+          "C": 28.78481913066753,
+          "F": 32.27728542481803,
+          "D": 29.80755085144468,
+          "G": 32.26642204193684
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": -2.4588711904921516,
+          "positive": 4,
+          "percentiles_95": [
+            -4.098339782606505,
+            -1.1762271614868132
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": -1.0634151829814436,
+          "positive": 8,
+          "percentiles_95": [
+            -1.9653574817509643,
+            -0.13945191679677346
+          ]
+        }
+      },
+      "punct": {
+        "rows": 169,
+        "n": 38,
+        "means": {
+          "B": 16.100816691270836,
+          "C": 14.139334809177306,
+          "F": 14.564904182727545,
+          "D": 15.79807399012276,
+          "G": 16.03003092858799
+        },
+        "D_minus_G": {
+          "n_questions": 38,
+          "mean": -0.2319569384652288,
+          "positive": 7,
+          "percentiles_95": [
+            -0.6865243955690248,
+            0.16097617832671315
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 38,
+          "mean": -0.07078576268284704,
+          "positive": 10,
+          "percentiles_95": [
+            -0.49197813998391904,
+            0.3367553907524824
+          ]
+        }
+      }
+    },
+    "q8": {
+      "all": {
+        "rows": 5248,
+        "n": 41,
+        "means": {
+          "B": 1.6685206921864868,
+          "C": 1.3574531367872047,
+          "F": 1.4915606739544651,
+          "D": 1.3157967680343994,
+          "G": 1.4252067097780727
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": -0.10940994174367316,
+          "positive": 6,
+          "percentiles_95": [
+            -0.1552943835281994,
+            -0.06766779611430915
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": -0.24331398240841426,
+          "positive": 1,
+          "percentiles_95": [
+            -0.3325347454567857,
+            -0.1652477167971949
+          ]
+        }
+      },
+      "boundary": {
+        "rows": 372,
+        "n": 41,
+        "means": {
+          "B": 27.074045598923576,
+          "C": 21.544185365796814,
+          "F": 23.76527948160853,
+          "D": 20.822191517004796,
+          "G": 22.737161203819788
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": -1.9149696868149932,
+          "positive": 6,
+          "percentiles_95": [
+            -2.7194715481064256,
+            -1.1736315101517967
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": -4.336884395103782,
+          "positive": 1,
+          "percentiles_95": [
+            -6.452947330810094,
+            -2.6989232502778218
+          ]
+        }
+      },
+      "body": {
+        "rows": 4876,
+        "n": 41,
+        "means": {
+          "B": 0.0,
+          "C": 0.0,
+          "F": 0.0,
+          "D": 0.0,
+          "G": 0.0
+        },
+        "D_minus_G": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 41,
+          "mean": 0.0,
+          "positive": 0,
+          "percentiles_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "line": {
+        "rows": 102,
+        "n": 36,
+        "means": {
+          "B": 54.81244967504473,
+          "C": 43.921576930141015,
+          "F": 48.076446999416305,
+          "D": 43.7716524021838,
+          "G": 47.116148491665996
+        },
+        "D_minus_G": {
+          "n_questions": 36,
+          "mean": -3.3444960894821967,
+          "positive": 3,
+          "percentiles_95": [
+            -5.586118315070592,
+            -1.3355252388174903
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 36,
+          "mean": -7.696301183378738,
+          "positive": 2,
+          "percentiles_95": [
+            -12.94464028290585,
+            -3.3189740126038454
+          ]
+        }
+      },
+      "punct": {
+        "rows": 270,
+        "n": 40,
+        "means": {
+          "B": 21.52702357318003,
+          "C": 15.993184515762042,
+          "F": 17.543166529193353,
+          "D": 16.710520303457912,
+          "G": 17.91146986031227
+        },
+        "D_minus_G": {
+          "n_questions": 40,
+          "mean": -1.2009495568543591,
+          "positive": 6,
+          "percentiles_95": [
+            -2.1189555754136697,
+            -0.425751577364025
+          ]
+        },
+        "G_minus_B": {
+          "n_questions": 40,
+          "mean": -3.6155537128677624,
+          "positive": 2,
+          "percentiles_95": [
+            -5.517934683270083,
+            -1.9980990522851545
+          ]
+        }
+      }
+    }
+  },
   "previous_id": {
     "ds7.aime24.B": {
       "category_totals": {
@@ -7839,6 +12230,563 @@
           }
         }
       }
+    }
+  },
+  "attention_sensitivity": {
+    "ds7": {
+      "contrasts": {
+        "all.B": {
+          "n_questions": 53,
+          "mean": 0.3866324815477256,
+          "positive": 53,
+          "percentiles_95": [
+            0.33549364983916297,
+            0.4393800317886946
+          ]
+        },
+        "all.C": {
+          "n_questions": 53,
+          "mean": 0.2961849186985168,
+          "positive": 52,
+          "percentiles_95": [
+            0.25238643899259505,
+            0.34280301578762007
+          ]
+        },
+        "all.F": {
+          "n_questions": 53,
+          "mean": 0.327366793306825,
+          "positive": 53,
+          "percentiles_95": [
+            0.2814332621313992,
+            0.37576000243944063
+          ]
+        },
+        "all.D": {
+          "n_questions": 53,
+          "mean": 0.3954337308724457,
+          "positive": 53,
+          "percentiles_95": [
+            0.3430309285249837,
+            0.44988332761851335
+          ]
+        },
+        "different_ID.B": {
+          "n_questions": 53,
+          "mean": 0.3305810590563493,
+          "positive": 52,
+          "percentiles_95": [
+            0.2799740726319582,
+            0.3829342610588778
+          ]
+        },
+        "different_ID.C": {
+          "n_questions": 53,
+          "mean": 0.2573903088073213,
+          "positive": 50,
+          "percentiles_95": [
+            0.21389547431205413,
+            0.3018554058468268
+          ]
+        },
+        "different_ID.F": {
+          "n_questions": 53,
+          "mean": 0.27994727456287244,
+          "positive": 52,
+          "percentiles_95": [
+            0.23494478851111134,
+            0.3254897879779573
+          ]
+        },
+        "different_ID.D": {
+          "n_questions": 53,
+          "mean": 0.33619114521193216,
+          "positive": 52,
+          "percentiles_95": [
+            0.2849193059310657,
+            0.38921230908840865
+          ]
+        },
+        "offset_0.B": {
+          "n_questions": 51,
+          "mean": 0.6022322855749414,
+          "positive": 48,
+          "percentiles_95": [
+            0.4824261578319426,
+            0.7322085173231431
+          ]
+        },
+        "offset_0.C": {
+          "n_questions": 51,
+          "mean": 0.4498816602723241,
+          "positive": 47,
+          "percentiles_95": [
+            0.3457542923510701,
+            0.5653069581118566
+          ]
+        },
+        "offset_0.F": {
+          "n_questions": 51,
+          "mean": 0.4973787541649216,
+          "positive": 47,
+          "percentiles_95": [
+            0.388484907661082,
+            0.6178897477217256
+          ]
+        },
+        "offset_0.D": {
+          "n_questions": 51,
+          "mean": 0.6184574943835404,
+          "positive": 48,
+          "percentiles_95": [
+            0.4926603694258953,
+            0.7542492853862903
+          ]
+        },
+        "offset_1.B": {
+          "n_questions": 53,
+          "mean": 0.38040088929275095,
+          "positive": 48,
+          "percentiles_95": [
+            0.2642357345986767,
+            0.5104182548885722
+          ]
+        },
+        "offset_1.C": {
+          "n_questions": 53,
+          "mean": 0.29647559603208584,
+          "positive": 47,
+          "percentiles_95": [
+            0.1958465747507521,
+            0.40999456146995006
+          ]
+        },
+        "offset_1.F": {
+          "n_questions": 53,
+          "mean": 0.3217309147837172,
+          "positive": 47,
+          "percentiles_95": [
+            0.21639784895873984,
+            0.442654986515112
+          ]
+        },
+        "offset_1.D": {
+          "n_questions": 53,
+          "mean": 0.38622789592642015,
+          "positive": 47,
+          "percentiles_95": [
+            0.2663297545770634,
+            0.5210995024012759
+          ]
+        },
+        "same_ID_any.B": {
+          "n_questions": 38,
+          "mean": 0.6293686911207432,
+          "positive": 38,
+          "percentiles_95": [
+            0.5001433542731513,
+            0.7750016251556265
+          ]
+        },
+        "same_ID_any.C": {
+          "n_questions": 38,
+          "mean": 0.4751484613486442,
+          "positive": 38,
+          "percentiles_95": [
+            0.36526230968213935,
+            0.5989614119103422
+          ]
+        },
+        "same_ID_any.F": {
+          "n_questions": 38,
+          "mean": 0.5391312395403745,
+          "positive": 38,
+          "percentiles_95": [
+            0.41870644120665296,
+            0.6758362771085238
+          ]
+        },
+        "same_ID_any.D": {
+          "n_questions": 38,
+          "mean": 0.653200439463471,
+          "positive": 38,
+          "percentiles_95": [
+            0.5142838632116598,
+            0.8137721159566096
+          ]
+        },
+        "offset_2.B": {
+          "n_questions": 50,
+          "mean": 0.28408657296475015,
+          "positive": 44,
+          "percentiles_95": [
+            0.2085660171538317,
+            0.36082065872197844
+          ]
+        },
+        "offset_2.C": {
+          "n_questions": 50,
+          "mean": 0.22744837974136722,
+          "positive": 44,
+          "percentiles_95": [
+            0.16141012092260407,
+            0.29626148601486824
+          ]
+        },
+        "offset_2.F": {
+          "n_questions": 50,
+          "mean": 0.24896653841319172,
+          "positive": 44,
+          "percentiles_95": [
+            0.17896533879440746,
+            0.3221711016008966
+          ]
+        },
+        "offset_2.D": {
+          "n_questions": 50,
+          "mean": 0.2885569126855343,
+          "positive": 44,
+          "percentiles_95": [
+            0.21182665767565698,
+            0.36628464826475876
+          ]
+        },
+        "offset_3.B": {
+          "n_questions": 47,
+          "mean": 0.21056814305926358,
+          "positive": 45,
+          "percentiles_95": [
+            0.15470606941534487,
+            0.2704462783358566
+          ]
+        },
+        "offset_3.C": {
+          "n_questions": 47,
+          "mean": 0.16530787717942932,
+          "positive": 44,
+          "percentiles_95": [
+            0.11765293214455759,
+            0.21498964187352224
+          ]
+        },
+        "offset_3.F": {
+          "n_questions": 47,
+          "mean": 0.184008407090452,
+          "positive": 45,
+          "percentiles_95": [
+            0.13185943035231035,
+            0.24099276130278993
+          ]
+        },
+        "offset_3.D": {
+          "n_questions": 47,
+          "mean": 0.21451392767114727,
+          "positive": 45,
+          "percentiles_95": [
+            0.15713457620857826,
+            0.2762559652980769
+          ]
+        }
+      },
+      "pairs": {
+        "all": 268,
+        "different_ID": 201,
+        "offset_0": 58,
+        "offset_1": 71,
+        "same_ID_any": 67,
+        "offset_2": 73,
+        "offset_3": 66
+      },
+      "layer_means": [
+        0.3533911691796485,
+        0.2305832469319399,
+        0.6978812712447844,
+        0.6313856494463886,
+        0.33037517897163393,
+        0.30908960878284547,
+        0.32265725086559177,
+        0.27609266008708994,
+        0.3282362984196081
+      ]
+    },
+    "q8": {
+      "contrasts": {
+        "all.B": {
+          "n_questions": 53,
+          "mean": 0.3338676233966454,
+          "positive": 52,
+          "percentiles_95": [
+            0.28440380578971847,
+            0.3858639871115109
+          ]
+        },
+        "all.C": {
+          "n_questions": 53,
+          "mean": 0.2829696537804439,
+          "positive": 52,
+          "percentiles_95": [
+            0.2385774236361253,
+            0.330548678447763
+          ]
+        },
+        "all.F": {
+          "n_questions": 53,
+          "mean": 0.2868777254675891,
+          "positive": 52,
+          "percentiles_95": [
+            0.24250322075372371,
+            0.3337346587922874
+          ]
+        },
+        "all.D": {
+          "n_questions": 53,
+          "mean": 0.3347439499935014,
+          "positive": 52,
+          "percentiles_95": [
+            0.2850667982877367,
+            0.38720430727068444
+          ]
+        },
+        "same_ID_any.B": {
+          "n_questions": 42,
+          "mean": 0.34441407670006363,
+          "positive": 38,
+          "percentiles_95": [
+            0.2540152266477217,
+            0.4351491989440115
+          ]
+        },
+        "same_ID_any.C": {
+          "n_questions": 42,
+          "mean": 0.30491611607470664,
+          "positive": 38,
+          "percentiles_95": [
+            0.22411274722985455,
+            0.3884535593921214
+          ]
+        },
+        "same_ID_any.F": {
+          "n_questions": 42,
+          "mean": 0.3144832051258986,
+          "positive": 38,
+          "percentiles_95": [
+            0.22660632190698599,
+            0.40343595478911526
+          ]
+        },
+        "same_ID_any.D": {
+          "n_questions": 42,
+          "mean": 0.34228870650777604,
+          "positive": 38,
+          "percentiles_95": [
+            0.2522298339592213,
+            0.4326662286321955
+          ]
+        },
+        "offset_0.B": {
+          "n_questions": 50,
+          "mean": 0.49566687983012037,
+          "positive": 49,
+          "percentiles_95": [
+            0.41005196384871845,
+            0.5829500490809701
+          ]
+        },
+        "offset_0.C": {
+          "n_questions": 50,
+          "mean": 0.448656289677577,
+          "positive": 49,
+          "percentiles_95": [
+            0.3722110713518608,
+            0.527911315809403
+          ]
+        },
+        "offset_0.F": {
+          "n_questions": 50,
+          "mean": 0.43220358929405245,
+          "positive": 47,
+          "percentiles_95": [
+            0.35246644750441186,
+            0.5103638302410368
+          ]
+        },
+        "offset_0.D": {
+          "n_questions": 50,
+          "mean": 0.5001040050525868,
+          "positive": 49,
+          "percentiles_95": [
+            0.41317513993518945,
+            0.5888006234461045
+          ]
+        },
+        "different_ID.B": {
+          "n_questions": 53,
+          "mean": 0.3548106193027018,
+          "positive": 50,
+          "percentiles_95": [
+            0.2912411419834004,
+            0.42082619696375273
+          ]
+        },
+        "different_ID.C": {
+          "n_questions": 53,
+          "mean": 0.28971480791362536,
+          "positive": 51,
+          "percentiles_95": [
+            0.23709695053799482,
+            0.34335657059609936
+          ]
+        },
+        "different_ID.F": {
+          "n_questions": 53,
+          "mean": 0.2972905898768162,
+          "positive": 50,
+          "percentiles_95": [
+            0.2439105554285423,
+            0.3525814979622491
+          ]
+        },
+        "different_ID.D": {
+          "n_questions": 53,
+          "mean": 0.3570322459848903,
+          "positive": 50,
+          "percentiles_95": [
+            0.29248637918558784,
+            0.42351609882553615
+          ]
+        },
+        "offset_1.B": {
+          "n_questions": 51,
+          "mean": 0.35508401211727153,
+          "positive": 48,
+          "percentiles_95": [
+            0.25849300498853334,
+            0.4652618229618842
+          ]
+        },
+        "offset_1.C": {
+          "n_questions": 51,
+          "mean": 0.2934712777994933,
+          "positive": 49,
+          "percentiles_95": [
+            0.2077283981781512,
+            0.3902780832219172
+          ]
+        },
+        "offset_1.F": {
+          "n_questions": 51,
+          "mean": 0.30093007387409565,
+          "positive": 48,
+          "percentiles_95": [
+            0.21321738465547596,
+            0.39843315159011694
+          ]
+        },
+        "offset_1.D": {
+          "n_questions": 51,
+          "mean": 0.35398094677738495,
+          "positive": 48,
+          "percentiles_95": [
+            0.2568916731745618,
+            0.4644920485543591
+          ]
+        },
+        "offset_2.B": {
+          "n_questions": 51,
+          "mean": 0.22707292615729954,
+          "positive": 45,
+          "percentiles_95": [
+            0.16375840209861758,
+            0.2949988495234286
+          ]
+        },
+        "offset_2.C": {
+          "n_questions": 51,
+          "mean": 0.18755699167972945,
+          "positive": 45,
+          "percentiles_95": [
+            0.13222395781341528,
+            0.24741196462050713
+          ]
+        },
+        "offset_2.F": {
+          "n_questions": 51,
+          "mean": 0.19712512674267793,
+          "positive": 45,
+          "percentiles_95": [
+            0.13989603450004234,
+            0.25796137852793866
+          ]
+        },
+        "offset_2.D": {
+          "n_questions": 51,
+          "mean": 0.2274175132031791,
+          "positive": 45,
+          "percentiles_95": [
+            0.16355285077423973,
+            0.29603677868601536
+          ]
+        },
+        "offset_3.B": {
+          "n_questions": 50,
+          "mean": 0.19259093320943066,
+          "positive": 43,
+          "percentiles_95": [
+            0.1338108979125764,
+            0.2560535709278762
+          ]
+        },
+        "offset_3.C": {
+          "n_questions": 50,
+          "mean": 0.15793507372912546,
+          "positive": 43,
+          "percentiles_95": [
+            0.10828889799247841,
+            0.2117270219581883
+          ]
+        },
+        "offset_3.F": {
+          "n_questions": 50,
+          "mean": 0.16661161842785074,
+          "positive": 43,
+          "percentiles_95": [
+            0.11452359619162661,
+            0.22275943463742653
+          ]
+        },
+        "offset_3.D": {
+          "n_questions": 50,
+          "mean": 0.19313261581358648,
+          "positive": 43,
+          "percentiles_95": [
+            0.13433284181321217,
+            0.25639426101718826
+          ]
+        }
+      },
+      "pairs": {
+        "all": 277,
+        "same_ID_any": 93,
+        "offset_0": 68,
+        "different_ID": 184,
+        "offset_1": 79,
+        "offset_2": 66,
+        "offset_3": 64
+      },
+      "layer_means": [
+        0.4012946335463166,
+        0.5778293322096045,
+        0.5740317444771728,
+        0.4670298765698748,
+        0.2824298961286454,
+        0.40602829642214444,
+        0.3369101387128179,
+        0.2161960262726881,
+        0.07963689364913787,
+        0.3099419122510247,
+        0.06804971875265961,
+        0.2870330117676586
+      ]
     }
   },
   "decomposition": {
