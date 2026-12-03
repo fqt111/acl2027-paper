@@ -29,6 +29,7 @@
     "cue-boundary-attention.json.gz": "39c70a3cffa93ca12f39251bfe82fc8e0a667d2e78f801b5f800dd86920a3dc0",
     "cue-boundary-five.json.gz": "9185a4353d9ef7d0c6b67ac763c065c023eaf79b0a1da48423625092660ff8cb",
     "cue-boundary-matched-bank.json.gz": "40297496aafb5bd1ef3a22f510a71b677d3c330d2c35cf5fcf15f846074b097c",
-    "cue-boundary-alignment.json.gz": "5852fbe174326dede35ef86fb20873d3a6ea7c1f5446dad5d8b97905fc444406"
+    "cue-boundary-alignment.json.gz": "5852fbe174326dede35ef86fb20873d3a6ea7c1f5446dad5d8b97905fc444406",
+    "cue-count-additional-baselines.json.gz": "15c0b319f99c391b42b37824338cb44edcd90f92e700c88fa8e66f36670b8a4d"
   }
 }
