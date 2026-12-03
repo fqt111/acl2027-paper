@@ -15,7 +15,8 @@ from figure_style import set_paper_type
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = (("math500", "MATH500", 500), ("aime24", "AIME24", 30),
          ("aime25", "AIME25", 30), ("gpqa", "GPQA-D", 198))
-MODELS = (("ds7", "DS7"), ("q8", "Q8"))
+MODELS = (("ds15", "DeepSeek-R1-Distill 1.5B"), ("ds7", "DeepSeek-R1-Distill 7B"),
+          ("q8", "Qwen3-8B"), ("qwq32", "QwQ-32B"))
 
 
 def load_draws():
@@ -24,7 +25,7 @@ def load_draws():
     with gzip.open(data / "cue-boundary-draws.json.gz", "rt") as file:
         historical = json.load(file)
     groups = defaultdict(lambda: defaultdict(list))
-    for model, _ in MODELS:
+    for model in ("ds7", "q8"):
         for task in ("math500", "aime24"):
             for values in historical["cells"][f"full.{model}.{task}.B"]:
                 row = dict(zip(historical["columns"], values))
@@ -32,14 +33,15 @@ def load_draws():
                     row["seed"], sum(row["cue_counts"]), row["all_generated_tokens"],
                     sum(row["prediction_opportunities"]), row["cues_in_first_1024_thinking_tokens"]
                 ))
-    with gzip.open(data / "cue-count-additional-baselines.json.gz", "rt") as file:
-        additional = json.load(file)
-    for values in additional["rows"]:
-        row = dict(zip(additional["columns"], values))
-        groups[row["model"], row["task"]][row["question_digest"]].append((
-            row["seed"], row["cue_count"], row["generated_tokens"],
-            row["thinking_tokens"], row["prefix_cues"]
-        ))
+    for name in ("cue-count-additional-baselines.json.gz", "cue-count-ds15-qwq32-baselines.json.gz"):
+        with gzip.open(data / name, "rt") as file:
+            extra = json.load(file)
+        for values in extra["rows"]:
+            row = dict(zip(extra["columns"], values))
+            groups[row["model"], row["task"]][row["question_digest"]].append((
+                row["seed"], row["cue_count"], row["generated_tokens"],
+                row["thinking_tokens"], row["prefix_cues"]
+            ))
     return groups
 
 
@@ -60,31 +62,34 @@ def render():
     draws = load_draws()
     # AIME years sit side by side and share a length scale.
     panels = [
-        ("math500", "MATH500", 500, [0, 4, 8]),
-        ("gpqa", "GPQA-Diamond", 198, [0, 8, 16]),
-        ("aime24", "AIME24", 30, [0, 12, 24]),
-        ("aime25", "AIME25", 30, [0, 12, 24]),
+        ("math500", "MATH500", 500, [0, 5, 10]),
+        ("gpqa", "GPQA-Diamond", 198, [0, 10, 20]),
+        ("aime24", "AIME24", 30, [0, 10, 20, 30]),
+        ("aime25", "AIME25", 30, [0, 10, 20, 30]),
     ]
-    models = [
-        ("ds7", "DS7", "#086b72", "o", "-"),
-        ("q8", "Qwen3-8B", "#a64d26", "s", (0, (3, 1.6))),
-    ]
+    # Color, dash pattern, and marker jointly identify a model at print size.
+    styles = {
+        "ds15": ("#35669a", "D", (0, (4, 1.5, 1, 1.5)), "white"),
+        "ds7": ("#00766d", "o", "-", "#00766d"),
+        "q8": ("#af4e1e", "s", (0, (4, 1.8)), "white"),
+        "qwq32": ("#76457d", "^", (0, (1, 1.3)), "#76457d"),
+    }
     ranks = np.arange(1, 9)
-    fig, axes = plt.subplots(2, 2, figsize=(3.25, 2.56), sharex=True)
-    fig.subplots_adjust(left=.153, right=.98, bottom=.17, top=.805,
-                        wspace=.30, hspace=.60)
+    fig, axes = plt.subplots(1, 4, figsize=(6.32, 1.59), sharex=True)
+    fig.subplots_adjust(left=.082, right=.99, bottom=.245, top=.69, wspace=.32)
 
     for ax, (task, title, n, ticks) in zip(axes.flat, panels):
-        for model, label, color, marker, line in models:
+        for model, label in MODELS:
+            color, marker, line, fill = styles[model]
             lengths = lengths_by_rank(draws[model, task])
             assert lengths.shape == (n, 8)
             means = lengths.mean(axis=0) / 1000
-            fill = color if model == "ds7" else "white"
-            ax.plot(ranks, means, color=color, linestyle=line, linewidth=1.35,
-                    marker=marker, markersize=2.65, markerfacecolor=fill,
+            assert max(means) <= ticks[-1]
+            ax.plot(ranks, means, color=color, linestyle=line, linewidth=1.14,
+                    marker=marker, markersize=2.6, markerfacecolor=fill,
                     markeredgewidth=.72, label=label, zorder=3)
-            ax.plot(8, means[-1], marker=marker, markersize=3.7, linestyle="none",
-                    markerfacecolor=fill, markeredgecolor=color, markeredgewidth=.95,
+            ax.plot(8, means[-1], marker=marker, markersize=3.25, linestyle="none",
+                    markerfacecolor=fill, markeredgecolor=color, markeredgewidth=.8,
                     zorder=4)
         ax.set_title(title, loc="left", fontsize=10, fontweight="bold", pad=3)
         ax.set_axisbelow(True)
@@ -100,16 +105,17 @@ def render():
         ax.spines["bottom"].set_color("#65777b")
 
     handles = []
-    for model, label, color, marker, line in models:
+    for model, label in MODELS:
+        color, marker, line, fill = styles[model]
         handles.append(Line2D([], [], color=color, linestyle=line, linewidth=1.4,
                               marker=marker, markersize=3.4, markeredgewidth=.8,
-                              markerfacecolor=color if model == "ds7" else "white", label=label))
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.545, 1.01),
-               ncol=2, frameon=False, fontsize=9.2, handlelength=2.0,
-               handletextpad=.45, columnspacing=1.5)
-    fig.text(.026, .49, "Generated tokens (thousands)", ha="center",
+                              markerfacecolor=fill, label=label))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.535, 1.04),
+               ncol=4, frameon=False, fontsize=9.2, handlelength=2.0,
+               handletextpad=.45, columnspacing=1.55)
+    fig.text(.014, .48, "Generated tokens (thousands)", ha="center",
              va="center", rotation=90, fontsize=9)
-    fig.text(.565, .045, "Cue-count rank within each problem",
+    fig.text(.535, .04, "Cue-count rank within each problem",
              ha="center", va="center", fontsize=9.1)
     fig.savefig(ROOT / "figures/cue-count-length.pdf",
                 metadata={"CreationDate": None, "ModDate": None})

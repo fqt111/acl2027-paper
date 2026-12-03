@@ -30,6 +30,7 @@
     "cue-boundary-five.json.gz": "9185a4353d9ef7d0c6b67ac763c065c023eaf79b0a1da48423625092660ff8cb",
     "cue-boundary-matched-bank.json.gz": "40297496aafb5bd1ef3a22f510a71b677d3c330d2c35cf5fcf15f846074b097c",
     "cue-boundary-alignment.json.gz": "5852fbe174326dede35ef86fb20873d3a6ea7c1f5446dad5d8b97905fc444406",
-    "cue-count-additional-baselines.json.gz": "15c0b319f99c391b42b37824338cb44edcd90f92e700c88fa8e66f36670b8a4d"
+    "cue-count-additional-baselines.json.gz": "15c0b319f99c391b42b37824338cb44edcd90f92e700c88fa8e66f36670b8a4d",
+    "cue-count-ds15-qwq32-baselines.json.gz": "5200f42052bd4e5b91991d122698e3a2ba48372d13abecdd22b6363658792b1f"
   }
 }

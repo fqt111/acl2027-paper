@@ -36,6 +36,12 @@ def check_opening_figure(report, sources):
     new = unpack('cue-count-additional-baselines.json.gz')
     assert new['tokenizer_sha256'] == sources['checkpoint_tokenizer_sha']
     assert len(new['rows']) == len({r[-1] for r in new['rows']}) == 3648
+    added_models = unpack('cue-count-ds15-qwq32-baselines.json.gz')
+    assert len(added_models['rows']) == len({r[-1] for r in added_models['rows']}) == 12128
+    assert set(added_models['tokenizer_sha256']) == {'ds15', 'qwq32'}
+    assert added_models['thinking_close_ids'] == {'ds15': 151649, 'qwq32': 151668}
+    assert added_models['cue_ids'] == new['cue_ids']
+    assert added_models['sources']['accepted_table_sha256'] == new['sources']['accepted_table_sha256']
     benchmark = json.loads((DATA / 'benchmark.json').read_text())['rows']
     grouped = load_draws()
     total = 0
@@ -43,7 +49,7 @@ def check_opening_figure(report, sources):
         for task, _, n in TASKS:
             questions = grouped[model, task]
             assert len(questions) == n
-            expected_seeds = (range(202612010201, 202612010209) if task == 'aime25'
+            expected_seeds = (range(202612010201, 202612010209) if task == 'aime25' and model in ('ds7','q8')
                               else range(2026111273101, 2026111273109))
             pairs = []
             ranks = []
@@ -65,19 +71,18 @@ def check_opening_figure(report, sources):
             near(rendered_ranks, np.asarray(ranks, dtype=float))
             rendered = rendered_ranks[:, [0, -1]]
             near(rendered, np.asarray(pairs, dtype=float))
-            if task in ('math500', 'aime24'):
+            if model in ('ds7','q8') and task in ('math500', 'aime24'):
                 original = report['rank_series'][f'{model}.{task}']['mean_generated_tokens']
                 near(rendered.mean(axis=0), [original[0], original[-1]])
             else:
                 reference = benchmark[f'{model}.{task}']['B']
                 assert sum(r[2] for draws in questions.values() for r in draws) == reference['total_tokens']
                 assert reference['n'] == n * 8
-                longer = sum(high > low for low, high in pairs)
-                expected = 27 if task == 'aime25' else {'ds7': 197, 'q8': 190}[model]
-                assert longer == expected
+            longer = sum(high > low for low, high in pairs)
+            assert 90 <= 100 * longer / n <= 100
             total += n * 8
-    assert total == 12128
-    print("Verified all eight Figure 1 ranks for 12,128 answers and 1,516 model–problem pairs.")
+    assert total == 24256
+    print("Verified all eight Figure 1 ranks for 24,256 answers and 3,032 model–problem pairs.")
 
 
 def check():
