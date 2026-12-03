@@ -21,16 +21,17 @@
     "CUE_INVENTORY.json": "775fe2e81bad2a3d54dc2b029bfc6369536963864f5b6e6b6b1f25e4e8966b93",
     "NATIVE_PROMPT_MATCH.json": "20b8f888ea43ad642e9b0e9ff43e31f896f9c7a72d94f09ae4e240666a24dc2a",
     "MATCHED_G_PROTOCOL.json": "4a1270acb03c9bb308af71d6f6dd720436f94c360099a1792a56f6c6e11db022",
-    "MATCHED_G_SUMMARY.json": "7a9046ab3690adb3870e6e263ef1a16b5a1864649c1d536c6234507ee3b9ea32"
+    "MATCHED_G_SUMMARY.json": "7a9046ab3690adb3870e6e263ef1a16b5a1864649c1d536c6234507ee3b9ea32",
+    "NATURAL.json": "7cf82233f571575586a46bd13b2b1c4e630517617c3036dcc99c85232290f658"
   },
   "export_sha": {
-    "cue-boundary-draws.json.gz": "4165585d373d0068b61f0f8fd23e12743b72ec58e5e652971637e24f85f48fd9",
+    "cue-boundary-draws.json.gz": "8b724fc24ee7f61c1aa1aebdd33a27fde5554a75756f116b52f4d85623c1696d",
     "cue-boundary-fixed.json.gz": "dbfedd70aa5b344c4d73030138c8c0c7c7d84341be12c2600a43b94706434b0b",
     "cue-boundary-attention.json.gz": "39c70a3cffa93ca12f39251bfe82fc8e0a667d2e78f801b5f800dd86920a3dc0",
     "cue-boundary-five.json.gz": "9185a4353d9ef7d0c6b67ac763c065c023eaf79b0a1da48423625092660ff8cb",
     "cue-boundary-matched-bank.json.gz": "40297496aafb5bd1ef3a22f510a71b677d3c330d2c35cf5fcf15f846074b097c",
-    "cue-boundary-alignment.json.gz": "5852fbe174326dede35ef86fb20873d3a6ea7c1f5446dad5d8b97905fc444406",
     "cue-count-additional-baselines.json.gz": "15c0b319f99c391b42b37824338cb44edcd90f92e700c88fa8e66f36670b8a4d",
-    "cue-count-ds15-qwq32-baselines.json.gz": "5200f42052bd4e5b91991d122698e3a2ba48372d13abecdd22b6363658792b1f"
+    "cue-count-ds15-qwq32-baselines.json.gz": "5200f42052bd4e5b91991d122698e3a2ba48372d13abecdd22b6363658792b1f",
+    "cue-boundary-alignment.json.gz": "5852fbe174326dede35ef86fb20873d3a6ea7c1f5446dad5d8b97905fc444406"
   }
 }

@@ -12789,6 +12789,496 @@
       ]
     }
   },
+  "free_full": {
+    "ds7.aime24": {
+      "C_REF_5": {
+        "n": 240,
+        "mean_length": 13134.158333333333,
+        "acc": 52.916666666666664,
+        "cues_per_response": 161.7875,
+        "cues_per_1k": 12.870799107274559,
+        "boundary_cues_per_response": 161.66666666666666,
+        "boundary_as_fraction_cues": 99.92531355430219,
+        "physical_boundary_as_fraction_cues": 99.93046434366066,
+        "cue_chance_boundary": 24.01257565817975,
+        "cue_chance_body": 0.0010157593308878052,
+        "cue_chance_line": 29.280787054004087,
+        "cue_chance_terminal": 7.338574558577136,
+        "cue_share_among_lexical_starts": 24.263344839661816,
+        "counts": [
+          29,
+          35953,
+          2847,
+          0
+        ],
+        "opportunities": [
+          2855007,
+          122787,
+          38795,
+          240
+        ],
+        "mean_inserts": 4.954166666666667,
+        "closed": 223,
+        "zero_cues": 0
+      },
+      "C_ORD_5": {
+        "n": 240,
+        "mean_length": 11885.079166666666,
+        "acc": 52.916666666666664,
+        "cues_per_response": 144.3125,
+        "cues_per_1k": 12.773603506019471,
+        "boundary_cues_per_response": 143.9125,
+        "boundary_as_fraction_cues": 99.72282373321784,
+        "physical_boundary_as_fraction_cues": 99.72282373321784,
+        "cue_chance_boundary": 23.654095071121855,
+        "cue_chance_body": 0.003742407007033386,
+        "cue_chance_line": 27.5659220511941,
+        "cue_chance_terminal": 8.138902115502347,
+        "cue_share_among_lexical_starts": 24.246912886898286,
+        "counts": [
+          96,
+          32146,
+          2393,
+          0
+        ],
+        "opportunities": [
+          2565194,
+          116615,
+          29402,
+          240
+        ],
+        "mean_inserts": 4.8375,
+        "closed": 226,
+        "zero_cues": 11
+      },
+      "C_NL_5": {
+        "n": 240,
+        "mean_length": 11003.908333333333,
+        "acc": 43.333333333333336,
+        "cues_per_response": 126.175,
+        "cues_per_1k": 12.339581769594313,
+        "boundary_cues_per_response": 125.59583333333333,
+        "boundary_as_fraction_cues": 99.54098144112014,
+        "physical_boundary_as_fraction_cues": 99.54098144112014,
+        "cue_chance_boundary": 20.441475654414756,
+        "cue_chance_body": 0.006026828492070168,
+        "cue_chance_line": 23.29635213085749,
+        "cue_chance_terminal": 11.820189188452417,
+        "cue_share_among_lexical_starts": 20.91666088404691,
+        "counts": [
+          139,
+          25807,
+          4336,
+          0
+        ],
+        "opportunities": [
+          2306354,
+          110777,
+          36683,
+          240
+        ],
+        "mean_inserts": 4.520833333333333,
+        "closed": 226,
+        "zero_cues": 17
+      },
+      "F_REF_5": {
+        "n": 240,
+        "mean_length": 13121.6875,
+        "acc": 53.333333333333336,
+        "cues_per_response": 158.62083333333334,
+        "cues_per_1k": 12.631423174409464,
+        "boundary_cues_per_response": 158.525,
+        "boundary_as_fraction_cues": 99.93958338805852,
+        "physical_boundary_as_fraction_cues": 99.94746381570306,
+        "cue_chance_boundary": 24.13029828311209,
+        "cue_chance_body": 0.0008053435595625093,
+        "cue_chance_line": 28.202983523220972,
+        "cue_chance_terminal": 9.604356137403697,
+        "cue_share_among_lexical_starts": 24.476010344694483,
+        "counts": [
+          23,
+          34730,
+          3316,
+          0
+        ],
+        "opportunities": [
+          2855924,
+          123143,
+          34526,
+          240
+        ],
+        "mean_inserts": 4.966666666666667,
+        "closed": 223,
+        "zero_cues": 0
+      }
+    },
+    "ds7.math500": {
+      "C_REF_5": {
+        "n": 4000,
+        "mean_length": 3503.43175,
+        "acc": 93.10000000000001,
+        "cues_per_response": 31.65975,
+        "cues_per_1k": 10.288374930061002,
+        "boundary_cues_per_response": 31.59975,
+        "boundary_as_fraction_cues": 99.81048492170659,
+        "physical_boundary_as_fraction_cues": 99.9447247688311,
+        "cue_chance_boundary": 17.576728449912185,
+        "cue_chance_body": 0.0020714988174331127,
+        "cue_chance_line": 22.80732477692936,
+        "cue_chance_terminal": 7.465310351016013,
+        "cue_share_among_lexical_starts": 17.795081817196323,
+        "counts": [
+          240,
+          108096,
+          18303,
+          0
+        ],
+        "opportunities": [
+          11585814,
+          473953,
+          245174,
+          4000
+        ],
+        "mean_inserts": 4.347,
+        "closed": 3970,
+        "zero_cues": 1
+      },
+      "C_ORD_5": {
+        "n": 4000,
+        "mean_length": 3629.72125,
+        "acc": 90.77499999999999,
+        "cues_per_response": 33.96725,
+        "cues_per_1k": 10.694309565349899,
+        "boundary_cues_per_response": 33.84175,
+        "boundary_as_fraction_cues": 99.63052646299009,
+        "physical_boundary_as_fraction_cues": 99.63052646299009,
+        "cue_chance_boundary": 17.836911907130574,
+        "cue_chance_body": 0.0042036935728456135,
+        "cue_chance_line": 22.668428979566485,
+        "cue_chance_terminal": 7.621376952844474,
+        "cue_share_among_lexical_starts": 18.15113633163801,
+        "counts": [
+          502,
+          116795,
+          18572,
+          0
+        ],
+        "opportunities": [
+          11941879,
+          515232,
+          243683,
+          4000
+        ],
+        "mean_inserts": 4.619,
+        "closed": 3966,
+        "zero_cues": 238
+      },
+      "C_NL_5": {
+        "n": 4000,
+        "mean_length": 3832.034,
+        "acc": 78.55,
+        "cues_per_response": 30.2535,
+        "cues_per_1k": 9.85057992039373,
+        "boundary_cues_per_response": 30.06075,
+        "boundary_as_fraction_cues": 99.36288363329862,
+        "physical_boundary_as_fraction_cues": 99.36288363329862,
+        "cue_chance_boundary": 13.843693585823232,
+        "cue_chance_body": 0.006755817758004329,
+        "cue_chance_line": 16.07132582804319,
+        "cue_chance_terminal": 8.10510367088816,
+        "cue_share_among_lexical_starts": 14.365091691057883,
+        "counts": [
+          771,
+          100557,
+          19686,
+          0
+        ],
+        "opportunities": [
+          11412386,
+          625692,
+          242884,
+          4000
+        ],
+        "mean_inserts": 3.9955,
+        "closed": 3928,
+        "zero_cues": 186
+      },
+      "F_REF_5": {
+        "n": 4000,
+        "mean_length": 3930.1685,
+        "acc": 92.825,
+        "cues_per_response": 39.76925,
+        "cues_per_1k": 11.374204736257262,
+        "boundary_cues_per_response": 39.7035,
+        "boundary_as_fraction_cues": 99.83467125983015,
+        "physical_boundary_as_fraction_cues": 99.9440522514254,
+        "cue_chance_boundary": 18.754561278787723,
+        "cue_chance_body": 0.002002289004608843,
+        "cue_chance_line": 24.869974220975983,
+        "cue_chance_terminal": 5.825328410244341,
+        "cue_share_among_lexical_starts": 18.92424890581488,
+        "counts": [
+          263,
+          142974,
+          15840,
+          0
+        ],
+        "opportunities": [
+          13134967,
+          574886,
+          271916,
+          4000
+        ],
+        "mean_inserts": 4.77275,
+        "closed": 3959,
+        "zero_cues": 2
+      }
+    },
+    "q8.aime24": {
+      "C_REF_5": {
+        "n": 240,
+        "mean_length": 14887.508333333333,
+        "acc": 76.25,
+        "cues_per_response": 182.25416666666666,
+        "cues_per_1k": 13.23057238914658,
+        "boundary_cues_per_response": 182.09166666666667,
+        "boundary_as_fraction_cues": 99.9108388011248,
+        "physical_boundary_as_fraction_cues": 99.91998353947098,
+        "cue_chance_boundary": 21.587844179452475,
+        "cue_chance_body": 0.0012566955287739775,
+        "cue_chance_line": 22.572968903348972,
+        "cue_chance_terminal": 21.01564147215693,
+        "cue_share_among_lexical_starts": 23.19700628997585,
+        "counts": [
+          39,
+          16790,
+          26912,
+          0
+        ],
+        "opportunities": [
+          3103377,
+          74381,
+          128057,
+          240
+        ],
+        "mean_inserts": 5.0,
+        "closed": 228,
+        "zero_cues": 0
+      },
+      "C_ORD_5": {
+        "n": 240,
+        "mean_length": 13879.329166666666,
+        "acc": 72.5,
+        "cues_per_response": 133.84583333333333,
+        "cues_per_1k": 10.670589923545654,
+        "boundary_cues_per_response": 133.71666666666667,
+        "boundary_as_fraction_cues": 99.90349593749028,
+        "physical_boundary_as_fraction_cues": 99.90349593749028,
+        "cue_chance_boundary": 17.8962982790734,
+        "cue_chance_body": 0.0010950728082117743,
+        "cue_chance_line": 20.737893728809173,
+        "cue_chance_terminal": 15.744551583568517,
+        "cue_share_among_lexical_starts": 18.965333837625728,
+        "counts": [
+          31,
+          16025,
+          16067,
+          0
+        ],
+        "opportunities": [
+          2830862,
+          77274,
+          102048,
+          240
+        ],
+        "mean_inserts": 4.875,
+        "closed": 231,
+        "zero_cues": 8
+      },
+      "C_NL_5": {
+        "n": 240,
+        "mean_length": 14212.095833333333,
+        "acc": 70.0,
+        "cues_per_response": 120.3875,
+        "cues_per_1k": 9.323107483073976,
+        "boundary_cues_per_response": 119.975,
+        "boundary_as_fraction_cues": 99.65735645312013,
+        "physical_boundary_as_fraction_cues": 99.65735645312013,
+        "cue_chance_boundary": 12.93653040044209,
+        "cue_chance_body": 0.0034419757636231837,
+        "cue_chance_line": 10.974844247759835,
+        "cue_chance_terminal": 15.56452545383831,
+        "cue_share_among_lexical_starts": 13.742119304542049,
+        "counts": [
+          99,
+          13987,
+          14807,
+          0
+        ],
+        "opportunities": [
+          2876255,
+          127446,
+          95133,
+          240
+        ],
+        "mean_inserts": 4.9125,
+        "closed": 223,
+        "zero_cues": 11
+      },
+      "F_REF_5": {
+        "n": 240,
+        "mean_length": 15097.291666666666,
+        "acc": 77.08333333333334,
+        "cues_per_response": 149.60416666666666,
+        "cues_per_1k": 10.697355558885807,
+        "boundary_cues_per_response": 149.46666666666667,
+        "boundary_as_fraction_cues": 99.90809079515388,
+        "physical_boundary_as_fraction_cues": 99.9192313048322,
+        "cue_chance_boundary": 18.918035207627966,
+        "cue_chance_body": 0.0010421341138180983,
+        "cue_chance_line": 23.426027485644234,
+        "cue_chance_terminal": 15.80228855810137,
+        "cue_share_among_lexical_starts": 19.843012739311536,
+        "counts": [
+          33,
+          18154,
+          17718,
+          0
+        ],
+        "opportunities": [
+          3166579,
+          77495,
+          112123,
+          240
+        ],
+        "mean_inserts": 5.0,
+        "closed": 230,
+        "zero_cues": 0
+      }
+    },
+    "q8.math500": {
+      "C_REF_5": {
+        "n": 4000,
+        "mean_length": 4608.3305,
+        "acc": 96.175,
+        "cues_per_response": 40.573,
+        "cues_per_1k": 10.341909682193316,
+        "boundary_cues_per_response": 40.54275,
+        "boundary_as_fraction_cues": 99.92544302861509,
+        "physical_boundary_as_fraction_cues": 99.9396150149114,
+        "cue_chance_boundary": 15.246120334271266,
+        "cue_chance_body": 0.0008273523507678582,
+        "cue_chance_line": 20.317068497445685,
+        "cue_chance_terminal": 12.16694015575279,
+        "cue_share_among_lexical_starts": 16.580053961266074,
+        "counts": [
+          121,
+          81648,
+          80523,
+          0
+        ],
+        "opportunities": [
+          14624966,
+          401869,
+          661818,
+          4000
+        ],
+        "mean_inserts": 4.60325,
+        "closed": 3991,
+        "zero_cues": 0
+      },
+      "C_ORD_5": {
+        "n": 4000,
+        "mean_length": 4696.78875,
+        "acc": 95.125,
+        "cues_per_response": 40.63425,
+        "cues_per_1k": 10.224263618009328,
+        "boundary_cues_per_response": 40.597,
+        "boundary_as_fraction_cues": 99.90832856518823,
+        "physical_boundary_as_fraction_cues": 99.90832856518823,
+        "cue_chance_boundary": 14.333972701650382,
+        "cue_chance_body": 0.0010094649192309503,
+        "cue_chance_line": 16.215070109815375,
+        "cue_chance_terminal": 12.848225556473642,
+        "cue_share_among_lexical_starts": 15.460546985827419,
+        "counts": [
+          149,
+          81064,
+          81324,
+          0
+        ],
+        "opportunities": [
+          14760295,
+          499930,
+          632959,
+          4000
+        ],
+        "mean_inserts": 4.881,
+        "closed": 3956,
+        "zero_cues": 215
+      },
+      "C_NL_5": {
+        "n": 4000,
+        "mean_length": 5024.63475,
+        "acc": 91.95,
+        "cues_per_response": 41.49525,
+        "cues_per_1k": 9.615040943039943,
+        "boundary_cues_per_response": 41.46275,
+        "boundary_as_fraction_cues": 99.92167778239678,
+        "physical_boundary_as_fraction_cues": 99.92167778239678,
+        "cue_chance_boundary": 10.978645884704061,
+        "cue_chance_body": 0.0008255031187507826,
+        "cue_chance_line": 9.064591233878167,
+        "cue_chance_terminal": 13.42135754978672,
+        "cue_share_among_lexical_starts": 11.819964180414969,
+        "counts": [
+          130,
+          76776,
+          89075,
+          0
+        ],
+        "opportunities": [
+          15747972,
+          846988,
+          663681,
+          4000
+        ],
+        "mean_inserts": 4.71,
+        "closed": 3749,
+        "zero_cues": 172
+      },
+      "F_REF_5": {
+        "n": 4000,
+        "mean_length": 5247.376,
+        "acc": 96.2,
+        "cues_per_response": 52.35875,
+        "cues_per_1k": 11.506218912579216,
+        "boundary_cues_per_response": 52.3215,
+        "boundary_as_fraction_cues": 99.92885620837014,
+        "physical_boundary_as_fraction_cues": 99.93888318571395,
+        "cue_chance_boundary": 17.102819089428476,
+        "cue_chance_body": 0.0008778026279054163,
+        "cue_chance_line": 22.35035706651427,
+        "cue_chance_terminal": 13.958979921200678,
+        "cue_share_among_lexical_starts": 18.339132789285657,
+        "counts": [
+          149,
+          102467,
+          106819,
+          0
+        ],
+        "opportunities": [
+          16974203,
+          458458,
+          765235,
+          4000
+        ],
+        "mean_inserts": 4.8855,
+        "closed": 3979,
+        "zero_cues": 0
+      }
+    }
+  },
   "decomposition": {
     "ds7.math500.D4": {
       "boundary_opportunities_B": 217.9515,
@@ -12879,6 +13369,150 @@
       "probability_term": -14.001666996408215,
       "total_count_delta": -11.2265625,
       "relative_count_reduction": 20.247992109341972
+    },
+    "ds7.aime24.C_REF_5": {
+      "boundary_opportunities_B": 670.2625,
+      "boundary_opportunities_arm": 673.2583333333333,
+      "boundary_count_delta": 5.104166666666657,
+      "number_term": 0.7095775254506261,
+      "probability_term": 4.3945891412160325,
+      "total_count_delta": 5.004166666666663,
+      "relative_count_reduction": -3.1917720846178277
+    },
+    "ds7.aime24.C_ORD_5": {
+      "boundary_opportunities_B": 670.2625,
+      "boundary_opportunities_arm": 608.4041666666667,
+      "boundary_count_delta": -12.650000000000006,
+      "number_term": -14.540568534028512,
+      "probability_term": 1.8905685340285006,
+      "total_count_delta": -12.470833333333331,
+      "relative_count_reduction": 7.954183055171682
+    },
+    "ds7.aime24.C_NL_5": {
+      "boundary_opportunities_B": 670.2625,
+      "boundary_opportunities_arm": 614.4166666666666,
+      "boundary_count_delta": -30.96666666666667,
+      "number_term": -12.230198788089186,
+      "probability_term": -18.73646787857751,
+      "total_count_delta": -30.608333333333334,
+      "relative_count_reduction": 19.522695864781547
+    },
+    "ds7.aime24.F_REF_5": {
+      "boundary_opportunities_B": 670.2625,
+      "boundary_opportunities_arm": 656.9541666666667,
+      "boundary_count_delta": 1.9625000000000057,
+      "number_term": -3.1599761805148696,
+      "probability_term": 5.122476180514848,
+      "total_count_delta": 1.8375000000000057,
+      "relative_count_reduction": -1.1719995747847323
+    },
+    "ds7.math500.C_REF_5": {
+      "boundary_opportunities_B": 217.9515,
+      "boundary_opportunities_arm": 179.78175,
+      "boundary_count_delta": -3.7462499999999963,
+      "number_term": -6.449561343605906,
+      "probability_term": 2.703311343605901,
+      "total_count_delta": -3.7600000000000016,
+      "relative_count_reduction": 10.615546411253618
+    },
+    "ds7.math500.C_ORD_5": {
+      "boundary_opportunities_B": 217.9515,
+      "boundary_opportunities_arm": 189.72875,
+      "boundary_count_delta": -1.504249999999999,
+      "number_term": -4.8055273473607985,
+      "probability_term": 3.301277347360792,
+      "total_count_delta": -1.4525000000000006,
+      "relative_count_reduction": 4.100819458070715
+    },
+    "ds7.math500.C_NL_5": {
+      "boundary_opportunities_B": 217.9515,
+      "boundary_opportunities_arm": 217.144,
+      "boundary_count_delta": -5.285249999999998,
+      "number_term": -0.12137154205008341,
+      "probability_term": -5.1638784579499175,
+      "total_count_delta": -5.166250000000002,
+      "relative_count_reduction": 14.585789001898664
+    },
+    "ds7.math500.F_REF_5": {
+      "boundary_opportunities_B": 217.9515,
+      "boundary_opportunities_arm": 211.7005,
+      "boundary_count_delta": 4.357500000000002,
+      "number_term": -1.0930476952607169,
+      "probability_term": 5.450547695260721,
+      "total_count_delta": 4.349499999999999,
+      "relative_count_reduction": -12.27987210525201
+    },
+    "q8.aime24.C_REF_5": {
+      "boundary_opportunities_B": 818.2208333333333,
+      "boundary_opportunities_arm": 843.4916666666667,
+      "boundary_count_delta": 35.10416666666666,
+      "number_term": 4.997575975995316,
+      "probability_term": 30.10659069067136,
+      "total_count_delta": 35.04583333333332,
+      "relative_count_reduction": -23.806962921030284
+    },
+    "q8.aime24.C_ORD_5": {
+      "boundary_opportunities_B": 818.2208333333333,
+      "boundary_opportunities_arm": 747.175,
+      "boundary_count_delta": -13.270833333333343,
+      "number_term": -12.738724140638393,
+      "probability_term": -0.5321091926949457,
+      "total_count_delta": -13.362500000000011,
+      "relative_count_reduction": 9.077271440701962
+    },
+    "q8.aime24.C_NL_5": {
+      "boundary_opportunities_B": 818.2208333333333,
+      "boundary_opportunities_arm": 927.4125,
+      "boundary_count_delta": -27.012500000000017,
+      "number_term": 16.870556178065,
+      "probability_term": -43.88305617806501,
+      "total_count_delta": -26.82083333333334,
+      "relative_count_reduction": 18.219643362581383
+    },
+    "q8.aime24.F_REF_5": {
+      "boundary_opportunities_B": 818.2208333333333,
+      "boundary_opportunities_arm": 790.075,
+      "boundary_count_delta": 2.479166666666657,
+      "number_term": -5.190417801780584,
+      "probability_term": 7.66958446844725,
+      "total_count_delta": 2.3958333333333144,
+      "relative_count_reduction": -1.6275120294367174
+    },
+    "q8.math500.C_REF_5": {
+      "boundary_opportunities_B": 345.35775,
+      "boundary_opportunities_arm": 265.92175,
+      "boundary_count_delta": -16.96575,
+      "number_term": -12.669241090872662,
+      "probability_term": -4.296508909127341,
+      "total_count_delta": -16.98525,
+      "relative_count_reduction": 29.509670638005847
+    },
+    "q8.math500.C_ORD_5": {
+      "boundary_opportunities_B": 345.35775,
+      "boundary_opportunities_arm": 283.22225,
+      "boundary_count_delta": -16.911499999999997,
+      "number_term": -9.626602026084543,
+      "probability_term": -7.284897973915457,
+      "total_count_delta": -16.924,
+      "relative_count_reduction": 29.403256700820467
+    },
+    "q8.math500.C_NL_5": {
+      "boundary_opportunities_B": 345.35775,
+      "boundary_opportunities_arm": 377.66725,
+      "boundary_count_delta": -16.045749999999998,
+      "number_term": 4.46363966259111,
+      "probability_term": -20.50938966259111,
+      "total_count_delta": -16.063000000000002,
+      "relative_count_reduction": 27.907380783814663
+    },
+    "q8.math500.F_REF_5": {
+      "boundary_opportunities_B": 345.35775,
+      "boundary_opportunities_arm": 305.92325,
+      "boundary_count_delta": -5.186999999999998,
+      "number_term": -6.6554950891108176,
+      "probability_term": 1.468495089110817,
+      "total_count_delta": -5.1995000000000005,
+      "relative_count_reduction": 9.033457410536283
     }
   }
 }
