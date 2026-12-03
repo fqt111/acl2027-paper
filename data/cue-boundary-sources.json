@@ -1,0 +1,21 @@
+{
+  "checkpoint_tokenizer_sha": {
+    "ds7": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+    "q8": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "inputs": {
+    "PROTOCOL.json": "43d5c1dc551291fe884f267f2da5f87307a7860be74110ad371c6ac4d6b33a54",
+    "FIXED_BASELINE_139.json.gz": "21fe980324175eb0ab18fb6b29233dfcc9eeb09bb0ea85f78764cb98de65da0f",
+    "FIXED_BASELINE_85.json.gz": "96b4fee24dc7fd64f2fac39b09e90228d7120bffd40c11bf543a4f864dd7eeae",
+    "fixed_rows.json.gz": "c8644bd540ccd8b597a2001db266576c4355bb6720ea275232293934bc7276e7",
+    "ATTENTION_PLAN_ds7.json": "c9a4f73b95f8dedc4ad97f6f078ab2564b70403025a43b625ce5d50dce0705b0",
+    "ATTENTION_PLAN_q8.json": "c7cea00abe2b803c5adc172d17d5aa6070b6270f0fbb49035ff91adb93b49eb6",
+    "ATTENTION_ds7.json.gz": "a2fe54c6f2abbb0168ce2ed77d6bfb4daf35e62a17182c773e58b6bd01be4805",
+    "ATTENTION_q8.json.gz": "9187c6cfc5fe47485ba7092bfd7e6a382130e4f9820debc0d0fc92b78c15cefa"
+  },
+  "export_sha": {
+    "cue-boundary-draws.json.gz": "4165585d373d0068b61f0f8fd23e12743b72ec58e5e652971637e24f85f48fd9",
+    "cue-boundary-fixed.json.gz": "dbfedd70aa5b344c4d73030138c8c0c7c7d84341be12c2600a43b94706434b0b",
+    "cue-boundary-attention.json.gz": "39c70a3cffa93ca12f39251bfe82fc8e0a667d2e78f801b5f800dd86920a3dc0"
+  }
+}

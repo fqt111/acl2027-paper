@@ -1,0 +1,64 @@
+\subsection{Where reflection cues occur}\label{app:boundary}
+For each checkpoint, we use eight baseline responses per problem on MATH500 and AIME24. Counts include every native ID in $\mathcal R$ before the first thinking close, or through the end if that close is absent. Complete length includes the final answer. All capped responses and draws containing zero cues enter the estimates. Our boundary label applies to a prediction position before its target is sampled. We inspect the decoded bytes of consumed token IDs. A newline followed only by whitespace is a line boundary. A final period, question mark or exclamation mark followed only by horizontal whitespace is a punctuation boundary. We count every eligible prediction, including one that emits whitespace. On DS7 the most common native predecessor of a cue was a single token encoding a period and two newlines (63.94\% of MATH500 and 73.59\% of AIME24 occurrences). On Q8 a bare period was most common (29.09\% and 37.65\%). A response-initial position has its own label.
+
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Task & $r_{\rm count}$ & $r_{\rm rate}$ & $r_{1024}$\\
+\midrule
+DS7 & MATH500 & .67 & .38 & .03\\
+DS7 & AIME24  & .83 & .30 & .04\\
+Qwen3-8B & MATH500 & .54 & .41 & .13\\
+Qwen3-8B & AIME24  & .80 & $-.43$ & $-.13$\\
+\bottomrule
+\end{tabular}
+\caption{Within-problem Pearson associations across eight baseline draws. The first two columns correlate full generated length with cue count or cues per 1,000 thinking tokens. The last correlates cues in a common 1,024-token prefix with remaining generated length, among responses that reach that prefix.}
+\label{tab:within-count}
+\end{table}
+
+For each correlation in Table~\ref{tab:within-count}, we subtract each problem's mean over its eligible draws from both variables before pooling. The fixed-prefix comparison retains 3,547 of 4,000 DS7 MATH500 draws, 3,881 of 4,000 Q8 MATH500 draws, and all AIME24 draws. A strong association over the complete response is compatible with a weak early predictor. At a smaller scale, spans beginning with a cue averaged 0.80--1.74 more subsequent tokens than spans beginning with another capitalized token in the same response, after averaging eligible draws within question. We counted spans ending at an observed next boundary and omitted the final span. Periods in mathematical notation and abbreviations make this an operational segmentation.
+
+In natural generations we count two quantities separately. The share of cues at a boundary divides boundary cues by all cues. The rate of a cue after a boundary divides the same numerator by all boundary prediction opportunities. In inserted answers, we reconstruct each original model stream from the recorded intervention positions, removing the eight forced IDs and keeping the already sampled word once. This prevents the confirmation's trailing newlines from mechanically designating the held word as a new paragraph. Those eight IDs remain part of the billed response length. On the two development models the boundary share stayed above 99.7\% after cue-position confirmation.
+
+The free-generation boundary rates in Section~\ref{sec:prelim} pool opportunities over 128 draws per model and condition. Reweighting the two treatment rates (newline and punctuation) by the corresponding baseline opportunity counts gives 14.18\% for DS7 (baseline 15.00\%) and 15.83\% for Q8 (baseline 16.00\%). For DS7 the observed rate fell within each type, whereas the share of newline opportunities rose. For Q8 the rate at newlines fell and the rate at punctuation rose. Reweighting describes these observed streams. Different responses within a stratum can have different histories.
+
+For teacher forcing we first average cue mass over the appropriate rows of each fixed suffix, then average the 53 questions. At rows following line breaks, confirmation before the cue changed DS7 from 17.97\% to 16.03\% and Q8 from 26.41\% to 23.14\%. At punctuation boundaries the changes were 6.64\% to 6.22\% and 10.78\% to 10.19\%, respectively. The baseline probability away from these boundaries is close to zero, so relative changes there are particularly sensitive to the denominator.
+
+We also checked the native ID of the consumed token for every scored row. When that ID was a period immediately followed by two newlines in the same token, confirmation changed next-cue probability from 26.12\% to 22.86\% in DS7 (53 questions) and 23.21\% to 19.78\% in Q8 (45 questions). After a bare period the changes were 6.40\% to 5.95\% and 8.67\% to 8.11\% (53 questions each). After a bare double newline DS7 showed almost identical probabilities (2.93\% and 2.94\%, 28 questions). The shared boundary effect varies with the actual token read.
+
+\paragraph{Recurrent edits in free generation.}
+Table~\ref{tab:boundary-d4} uses the full eight-draw baselines of the formal recipient ablation. Editing the predecessor with the four-ID policy reduced both the number of cues and the fraction of reached boundaries followed by a cue in every setting. At least one of the twelve lexical cues remained in 8,478 of the 8,480 edited responses. This measures the continued use of the expressions. Establishing which checks preserve a correct answer requires examining their content.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Cues/answer} & \multicolumn{2}{c}{Cue at boundary (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Task & B & D4 & B & D4\\
+\midrule
+DS7 & MATH500 & 35.4 & 19.4 & 16.22 & 12.25\\
+DS7 & AIME24 & 156.8 & 84.0 & 23.36 & 16.86\\
+Q8 & MATH500 & 57.6 & 24.5 & 16.65 & 12.04\\
+Q8 & AIME24 & 147.2 & 84.7 & 17.96 & 14.97\\
+\bottomrule
+\end{tabular}
+\caption{Realized cue use. The twelve measured IDs include the four IDs that trigger D4. The last two columns divide observed boundary cues by all reached boundary positions in the condition. Every draw enters.}
+\label{tab:boundary-d4}
+\end{table}
+
+\paragraph{Which predecessor does a boundary query read?}
+On each of the 53 reference questions per checkpoint, we located the first D4-eligible cue. At offsets 8--135 after that cue, we matched a query whose prefix ended at a boundary to two queries in the body of the same trace, one on each side at equal distance (1--8 tokens). In successive 32-position blocks we took at most one triple per boundary type. The target token and its probability played no role in matching. The resulting 268 DS7 and 277 Q8 query triples all had a common original continuation. We averaged softmax attention weights over every query head of every intervention layer, then over triples within questions, giving each question equal weight.
+
+Written confirmation and the equal-length fact insert eight tokens between the original predecessor and the held cue. In DS7, boundary attention on the original predecessor averaged 0.88\% after confirmation and 0.95\% after the fact (Q8: 0.85\% and 0.87\%). At the newly inserted token immediately before the held cue, the corresponding reads were 0.83\% and 0.55\% (Q8: 0.64\% and 0.53\%). These are different cache addresses. The original entry precedes both messages and cannot encode which message will be inserted. Later queries can still assign different weights to it.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/confirmation.pdf}
+\caption{\textbf{Where does confirmation change a continuation?} A and B give complete token savings and accuracy changes from uninterrupted decoding on 64 development questions (two draws per model and question, up to five insertions, all inserted tokens charged). C gives the relative reduction in probability mass on twelve cue IDs, comparing the same suffix after exactly five interventions on 53 eligible questions. The factual sentence matches the confirmation in length. The last row applies a direction learned at the cue to the preceding token's cached value.}
+\label{fig:confirmation}
+\end{figure*}
+
+\paragraph{Holding the first read fixed.}
+At the first D4-eligible cue in each of the 53 solutions per model, we also substituted the rotated-value attention output only at the cue row of each selected layer. Subsequent queries read the original predecessor value. This control allows the changed cue representation to propagate forward. Its immediate twelve-ID probability was numerically identical to the persistent edit on all 106 traces. At the later matched boundaries, DS7 assigned the cue set 14.17\% under B, 13.80\% under this one-read control and 12.79\% with the stored edit. Q8 assigned 16.30\%, 15.75\% and 13.57\%, respectively. A single written confirmation yielded 13.69\% and 13.23\% at those same rows. These measurements use the first qualifying cue and an early matched window. The five-insertion analysis follows a different set of later rows. The natural-generation layer-output control is documented in Appendix~\ref{app:immediate}.

@@ -26,6 +26,8 @@ Independent FP64 aggregation of the saved per-occurrence gradients reproduced al
 \paragraph{Location-matched continuations.}
 In the five-insertion experiment, the median absolute distance from the cue to the matched ordinary position was two tokens in both models. The corresponding distances to the newline were 26 and 28 tokens. Matching the downstream readout controls which predictions are scored; the comparison retains differences in boundary spacing. On the 29 problems shared by the fixed-path studies, a common post-fifth-event suffix gave reductions of 16.64\% and 36.42\% for recurrent current-value editing, versus 1.54\% and 2.14\% for five predecessor edits. Thus duration and address must be controlled separately.
 
+\paragraph{Transfer of values at the inserted text.} A separate 32-problem transfer experiment exchanged the cached values at 28 positions across four text insertions between pairs of confirmation and factual continuations. All eight directional comparisons in free response length had adjusted intervals spanning zero. This left open whether the text's effect on length is transmitted by those values.
+
 \paragraph{Probability scale of the development bridge.} On the shared suffix after five matched interventions on the 53 development problems, the twelve-cue probability masses for B, cue-position confirmation, and the predecessor cache edit were 0.7444\%, 0.6648\%, and 0.7270\% in DS7. The corresponding Q8 masses were 1.1683\%, 1.0570\%, and 1.1360\%. Figure~\ref{fig:confirmation}C reports their relative changes.
 
 \begin{table}[t]
@@ -65,6 +67,8 @@ For NoWait, a word-boundary rule maps 17 keywords to 145 vocabulary IDs per chec
 \paragraph{Benchmark-scale ablation provenance.}
 Table~\ref{tab:formal-mechanism-outcomes} reports the gains, losses and token-cap outcomes in the full recipient and direction study. Each paired baseline and treatment retains its physical device identifier. Its per-draw source records allow the paired results to be stratified by same-device and other-device execution within a host.
 \IfFileExists{tables/d4-formal-mechanism-outcomes.tex}{\input{tables/d4-formal-mechanism-outcomes}}{}
+
+\input{sections/boundary-analysis}
 
 \subsection{Direct layer-output control}\label{app:immediate}
 At an eligible cue, the control reads the actual rotated query, the complete causal key prefix and the predecessor value. At each selected layer it computes the counterfactual BF16 D4 change to that value, expands it to the query heads sharing the KV head, multiplies it by each head's attention weight, and applies the output projection. It adds the resulting vector to the current attention branch output. The control shares D4's trigger IDs, direction bank, rotation and target layers. It incurs extra work to reconstruct attention weights. The outcome comparisons measure generated tokens and accuracy. Separate BF16 rounding of the projection and addition permits small differences at the immediate read.

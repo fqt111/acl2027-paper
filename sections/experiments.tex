@@ -23,6 +23,8 @@ Across 25,536 paired answers, D4 reduces mean length from 6,884 to 4,699 tokens 
 }
 
 \IfFileExists{sections/width-global-comparisons.tex}{\input{sections/width-global-comparisons}}{\input{sections/comparison-readout}}
+Across the four full recipient-ablation settings, the recurrent D4 edit also reduced the measured number of cue tokens per answer by 42.47--57.51\% (Table~\ref{tab:boundary-d4}). In each setting, fewer of the boundaries actually reached were followed by a cue. For example, DS7 saved 989 tokens per MATH500 answer while emitting 16 fewer measured cue tokens. Most of the length difference lies in the surrounding output.
+
 \section{What Makes the Edit Work?}
 \label{sec:ablation}
 \IfFileExists{tables/cue-frequency-readout.tex}{\input{tables/cue-frequency-readout}}{\input{tables/d4-formal-mechanism-layout}}

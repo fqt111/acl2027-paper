@@ -31,4 +31,13 @@ See [the editorial reading guide](READING_GUIDE.md) for the recent ACL main-conf
 
 Formal MATH500/AIME24 eight-sample ablations: [verified four-setting totals](data/d4-formal-mechanism.json) and [paired observations](data/d4-formal-mechanism-pairs.json.gz). Run **python3 scripts/import_full_mechanism.py** to regenerate the tables.
 
-[Figure 1 (editable SVG)](figures/method-framework.svg) follows the same predecessor key through two measured attention reads. [The reference prefix and frozen head direction](data/figure1-read-example.json) reproduce the two weights and the controlled head-output changes.
+[Method framework (editable SVG)](figures/method-framework.svg) follows the same predecessor key through two measured attention reads. [The reference prefix and frozen head direction](data/figure1-read-example.json) reproduce the two weights and the controlled head-output changes.
+
+
+The opening observation and matched-boundary comparisons can be rebuilt from the included per-draw counts and fixed-suffix summaries. Run the checks and render both vector plots with Python, NumPy and Matplotlib.
+
+    python3 scripts/check_cue_boundaries.py
+    python3 scripts/cue_counts_figure.py
+    python3 scripts/boundary_probe_figure.py
+
+The eight draws in the opening plot are ranked within each problem. The main benchmark still uses its paired seed and first-grade records.

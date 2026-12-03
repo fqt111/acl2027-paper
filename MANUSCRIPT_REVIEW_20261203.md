@@ -26,3 +26,11 @@
 官方 Pubcheck 在本地报告的 1,100 个边距项与 1,083 个审稿行号、17 个页码逐页对应。用同一个工具检查官方审稿样稿，同样会报告其行号和页码。人工检查未发现正文或图表越界。姓名检查会外传 PDF，匿名稿未调用该功能。[官方 Pubcheck](https://github.com/acl-org/aclpubcheck)
 
 提交前由作者核对 OpenReview 元数据及 Responsible NLP Checklist；ARR 要求如实说明写作和代码辅助的实际范围。这次核验针对稿件和可复现的编译结果。[ARR 写作及编码辅助说明](https://aclrollingreview.org/cfp#ai-writingcoding-assistance-policy)
+
+## 本轮对前置研究的实质改写
+
+首页把同一道题的八次作答作为观察单位。正文接着区分模型何时已经用了 cue，以及处在同样的边界时下一词有多大概率取到 cue。自然生成和固定后缀报告各自的分母、问题数和剂量。方法章节才引入框架图和缓存写入的时序。
+
+Lin 的首词统计启发我们把可观察现象变成可操纵的问题；强制 To 不是强制 To/Okay 的双向试验，本文也没有用词频差直接合成方向。ReBalance 将关于置信度的观察落实为后面实际用到的控制量。对应地，本稿让“已采出的入口、共同边界上的下一词、同一个可再读地址”在前置研究和方法中各有可复查的实验对象。[Lin 等，第 2–3 节](https://arxiv.org/pdf/2507.03704#page=3) · [ReBalance，第 2–3 节](https://arxiv.org/html/2603.12372v3#S2)
+
+注意力系数、某个 Value 位移对单头读取的直接贡献、以及一句话对完整推理长度的影响，是三个不同的观测。正文保留等长度事实句、原前驱和最后一个插入 token 的区分，另用相同 cue 当步读取的短暂编辑检验后续持续效果。[Kobayashi 等，第 2–3 节](https://aclanthology.org/2020.emnlp-main.574.pdf#page=2)
