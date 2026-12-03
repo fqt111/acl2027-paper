@@ -1,0 +1,4899 @@
+{
+  "cells": {
+    "ds15.aime24": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 64,
+              "baseline_tokens": 4121378,
+              "compression": 31.0901111230273,
+              "correct": 64,
+              "delta_pp": 0.0,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2840037
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 70,
+              "baseline_tokens": 4096011,
+              "compression": 27.574510908295903,
+              "correct": 64,
+              "delta_pp": -2.5,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2966556
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 64,
+              "baseline_tokens": 4121378,
+              "compression": 35.18575583215129,
+              "correct": 68,
+              "delta_pp": 1.6666666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2671240
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 70,
+              "baseline_tokens": 4096011,
+              "compression": 32.52984428020335,
+              "correct": 77,
+              "delta_pp": 2.9166666666666665,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2763585
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 46,
+              "baseline_tokens": 2956467,
+              "compression": 31.14328690291487,
+              "correct": 53,
+              "delta_pp": 4.166666666666667,
+              "n": 168,
+              "pass_both": true,
+              "total_tokens": 2035726
+            },
+            "same_gpu": {
+              "baseline_correct": 18,
+              "baseline_tokens": 1164911,
+              "compression": 45.08018209116405,
+              "correct": 18,
+              "delta_pp": 0.0,
+              "n": 72,
+              "pass_both": true,
+              "total_tokens": 639767
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 70,
+              "baseline_tokens": 4096011,
+              "compression": 31.884387029234052,
+              "correct": 68,
+              "delta_pp": -0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2790023
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 64,
+              "baseline_tokens": 4121378,
+              "compression": 38.031139099592416,
+              "correct": 69,
+              "delta_pp": 2.0833333333333335,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2553971
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 70,
+              "baseline_tokens": 4096011,
+              "compression": 36.6674796527646,
+              "correct": 72,
+              "delta_pp": 0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2594107
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "bf8b6745b230ef708d82cbe2d5a661d1c28068aeea1e2ea48aaaf1b6594c8e61",
+        "fd22f9e42a8237b407ec6c8367c7726671eeb4344cf6441a1964c306be096ac7"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 64,
+            "baseline_tokens": 4121378,
+            "compression": 31.0901111230273,
+            "correct": 64,
+            "delta_pp": 0.0,
+            "gains": 26,
+            "losses": 26,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2840037
+          },
+          {
+            "baseline_correct": 70,
+            "baseline_tokens": 4096011,
+            "compression": 27.574510908295903,
+            "correct": 64,
+            "delta_pp": -2.5,
+            "gains": 18,
+            "losses": 24,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2966556
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 64,
+            "baseline_tokens": 4121378,
+            "compression": 35.18575583215129,
+            "correct": 68,
+            "delta_pp": 1.6666666666666667,
+            "gains": 26,
+            "losses": 22,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2671240
+          },
+          {
+            "baseline_correct": 70,
+            "baseline_tokens": 4096011,
+            "compression": 32.52984428020335,
+            "correct": 77,
+            "delta_pp": 2.9166666666666665,
+            "gains": 25,
+            "losses": 18,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2763585
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 64,
+            "baseline_tokens": 4121378,
+            "compression": 35.08256219157767,
+            "correct": 71,
+            "delta_pp": 2.9166666666666665,
+            "gains": 28,
+            "losses": 21,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2675493
+          },
+          {
+            "baseline_correct": 70,
+            "baseline_tokens": 4096011,
+            "compression": 31.884387029234052,
+            "correct": 68,
+            "delta_pp": -0.8333333333333334,
+            "gains": 27,
+            "losses": 29,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2790023
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 64,
+            "baseline_tokens": 4121378,
+            "compression": 38.031139099592416,
+            "correct": 69,
+            "delta_pp": 2.0833333333333335,
+            "gains": 27,
+            "losses": 22,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2553971
+          },
+          {
+            "baseline_correct": 70,
+            "baseline_tokens": 4096011,
+            "compression": 36.6674796527646,
+            "correct": 72,
+            "delta_pp": 0.8333333333333334,
+            "gains": 22,
+            "losses": 20,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2594107
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 1,
+        "D5": 2
+      }
+    },
+    "ds15.aime25": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 56,
+              "baseline_tokens": 3756385,
+              "compression": 32.55989468598134,
+              "correct": 55,
+              "delta_pp": -0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2533310
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 53,
+              "baseline_tokens": 3985696,
+              "compression": 34.59563900508218,
+              "correct": 52,
+              "delta_pp": -0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2606819
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 56,
+              "baseline_tokens": 3756385,
+              "compression": 33.76943524159531,
+              "correct": 54,
+              "delta_pp": -0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2487875
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 53,
+              "baseline_tokens": 3985696,
+              "compression": 38.08208152352813,
+              "correct": 56,
+              "delta_pp": 1.25,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2467860
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 39,
+              "baseline_tokens": 2447096,
+              "compression": 37.59521489961979,
+              "correct": 36,
+              "delta_pp": -1.7857142857142858,
+              "n": 168,
+              "pass_both": true,
+              "total_tokens": 1527105
+            },
+            "same_gpu": {
+              "baseline_correct": 17,
+              "baseline_tokens": 1309289,
+              "compression": 40.47731249556057,
+              "correct": 18,
+              "delta_pp": 1.3888888888888888,
+              "n": 72,
+              "pass_both": true,
+              "total_tokens": 779324
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 53,
+              "baseline_tokens": 3985696,
+              "compression": 39.859688245164705,
+              "correct": 56,
+              "delta_pp": 1.25,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2397010
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 56,
+              "baseline_tokens": 3756385,
+              "compression": 42.18193821985765,
+              "correct": 53,
+              "delta_pp": -1.25,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2171869
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 53,
+              "baseline_tokens": 3985696,
+              "compression": 40.86132008060825,
+              "correct": 52,
+              "delta_pp": -0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2357088
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "f8c1ab2c42a5f8dc7eb493be5ca35782784e5d22ddc5e15c83f4e880bd74bdc4",
+        "e2e5e7bf5c9eee08936a3a2ca66eb3df6e7d375e54b4728ed8b0d03e6ed37284"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 56,
+            "baseline_tokens": 3756385,
+            "compression": 32.55989468598134,
+            "correct": 55,
+            "delta_pp": -0.4166666666666667,
+            "gains": 15,
+            "losses": 16,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2533310
+          },
+          {
+            "baseline_correct": 53,
+            "baseline_tokens": 3985696,
+            "compression": 34.59563900508218,
+            "correct": 52,
+            "delta_pp": -0.4166666666666667,
+            "gains": 11,
+            "losses": 12,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2606819
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 56,
+            "baseline_tokens": 3756385,
+            "compression": 33.76943524159531,
+            "correct": 54,
+            "delta_pp": -0.8333333333333334,
+            "gains": 12,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2487875
+          },
+          {
+            "baseline_correct": 53,
+            "baseline_tokens": 3985696,
+            "compression": 38.08208152352813,
+            "correct": 56,
+            "delta_pp": 1.25,
+            "gains": 15,
+            "losses": 12,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2467860
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 56,
+            "baseline_tokens": 3756385,
+            "compression": 38.599770790267776,
+            "correct": 54,
+            "delta_pp": -0.8333333333333334,
+            "gains": 11,
+            "losses": 13,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2306429
+          },
+          {
+            "baseline_correct": 53,
+            "baseline_tokens": 3985696,
+            "compression": 39.859688245164705,
+            "correct": 56,
+            "delta_pp": 1.25,
+            "gains": 17,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2397010
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 56,
+            "baseline_tokens": 3756385,
+            "compression": 42.18193821985765,
+            "correct": 53,
+            "delta_pp": -1.25,
+            "gains": 12,
+            "losses": 15,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2171869
+          },
+          {
+            "baseline_correct": 53,
+            "baseline_tokens": 3985696,
+            "compression": 40.86132008060825,
+            "correct": 52,
+            "delta_pp": -0.4166666666666667,
+            "gains": 10,
+            "losses": 11,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2357088
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 2,
+        "D5": 1
+      }
+    },
+    "ds15.amc": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 233,
+              "baseline_tokens": 3159896,
+              "compression": 39.43563332464106,
+              "correct": 235,
+              "delta_pp": 0.625,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1913771
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 227,
+              "baseline_tokens": 3256136,
+              "compression": 41.54209160796724,
+              "correct": 228,
+              "delta_pp": 0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1903469
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 233,
+              "baseline_tokens": 3159896,
+              "compression": 42.19322408079253,
+              "correct": 234,
+              "delta_pp": 0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1826634
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 227,
+              "baseline_tokens": 3256136,
+              "compression": 42.68915671826975,
+              "correct": 224,
+              "delta_pp": -0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1866119
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 157,
+              "baseline_tokens": 2367655,
+              "compression": 46.743254401506974,
+              "correct": 158,
+              "delta_pp": 0.44642857142857145,
+              "n": 224,
+              "pass_both": true,
+              "total_tokens": 1260936
+            },
+            "same_gpu": {
+              "baseline_correct": 76,
+              "baseline_tokens": 792241,
+              "compression": 42.202057202290725,
+              "correct": 80,
+              "delta_pp": 4.166666666666667,
+              "n": 96,
+              "pass_both": true,
+              "total_tokens": 457899
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 227,
+              "baseline_tokens": 3256136,
+              "compression": 39.23208367218077,
+              "correct": 224,
+              "delta_pp": -0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1978686
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 233,
+              "baseline_tokens": 3159896,
+              "compression": 42.215661528100924,
+              "correct": 241,
+              "delta_pp": 2.5,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1825925
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 227,
+              "baseline_tokens": 3256136,
+              "compression": 41.85823319419091,
+              "correct": 223,
+              "delta_pp": -1.25,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1893175
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "6c32c6bc03088f049b92cd64f1c546502a3cc393b9b94aca5c252799eae2046e",
+        "82cdc491912d1752651c1208f9676aa545e0dd7cbbce7f6eb18afc4f32156175"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 233,
+            "baseline_tokens": 3159896,
+            "compression": 39.43563332464106,
+            "correct": 235,
+            "delta_pp": 0.625,
+            "gains": 38,
+            "losses": 36,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1913771
+          },
+          {
+            "baseline_correct": 227,
+            "baseline_tokens": 3256136,
+            "compression": 41.54209160796724,
+            "correct": 228,
+            "delta_pp": 0.3125,
+            "gains": 36,
+            "losses": 35,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1903469
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 233,
+            "baseline_tokens": 3159896,
+            "compression": 42.19322408079253,
+            "correct": 234,
+            "delta_pp": 0.3125,
+            "gains": 38,
+            "losses": 37,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1826634
+          },
+          {
+            "baseline_correct": 227,
+            "baseline_tokens": 3256136,
+            "compression": 42.68915671826975,
+            "correct": 224,
+            "delta_pp": -0.9375,
+            "gains": 32,
+            "losses": 35,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1866119
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 233,
+            "baseline_tokens": 3159896,
+            "compression": 45.60469711661397,
+            "correct": 238,
+            "delta_pp": 1.5625,
+            "gains": 38,
+            "losses": 33,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1718835
+          },
+          {
+            "baseline_correct": 227,
+            "baseline_tokens": 3256136,
+            "compression": 39.23208367218077,
+            "correct": 224,
+            "delta_pp": -0.9375,
+            "gains": 37,
+            "losses": 40,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1978686
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 233,
+            "baseline_tokens": 3159896,
+            "compression": 42.215661528100924,
+            "correct": 241,
+            "delta_pp": 2.5,
+            "gains": 43,
+            "losses": 35,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1825925
+          },
+          {
+            "baseline_correct": 227,
+            "baseline_tokens": 3256136,
+            "compression": 41.85823319419091,
+            "correct": 223,
+            "delta_pp": -1.25,
+            "gains": 34,
+            "losses": 38,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1893175
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "ds15.gpqa": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 492,
+              "baseline_tokens": 16088528,
+              "compression": 30.76274597651196,
+              "correct": 513,
+              "delta_pp": 1.3257575757575757,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 11139255
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 497,
+              "baseline_tokens": 16700831,
+              "compression": 33.118669364416654,
+              "correct": 524,
+              "delta_pp": 1.7045454545454546,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 11169738
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 492,
+              "baseline_tokens": 16088528,
+              "compression": 32.50172420994637,
+              "correct": 511,
+              "delta_pp": 1.1994949494949494,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 10859479
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 497,
+              "baseline_tokens": 16700831,
+              "compression": 34.59299121103615,
+              "correct": 516,
+              "delta_pp": 1.1994949494949494,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 10923514
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 333,
+              "baseline_tokens": 11639202,
+              "compression": 38.62081781895357,
+              "correct": 344,
+              "delta_pp": 0.9892086330935251,
+              "n": 1112,
+              "pass_both": true,
+              "total_tokens": 7144047
+            },
+            "same_gpu": {
+              "baseline_correct": 159,
+              "baseline_tokens": 4449326,
+              "compression": 37.06774913773457,
+              "correct": 169,
+              "delta_pp": 2.1186440677966103,
+              "n": 472,
+              "pass_both": true,
+              "total_tokens": 2800061
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 497,
+              "baseline_tokens": 16700831,
+              "compression": 40.62444557399569,
+              "correct": 511,
+              "delta_pp": 0.8838383838383839,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9916211
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 492,
+              "baseline_tokens": 16088528,
+              "compression": 41.414851625953595,
+              "correct": 484,
+              "delta_pp": -0.5050505050505051,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9425488
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 497,
+              "baseline_tokens": 16700831,
+              "compression": 42.09571966808119,
+              "correct": 489,
+              "delta_pp": -0.5050505050505051,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9670496
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "6559a64da64ab4cdea53f4c599128140fcbc3327bba65fecfeb863313939a35e",
+        "1af2a2be7e23896446df08785fd8976469c10690820ec403d15c56d8e6b53898"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 492,
+            "baseline_tokens": 16088528,
+            "compression": 30.76274597651196,
+            "correct": 513,
+            "delta_pp": 1.3257575757575757,
+            "gains": 258,
+            "losses": 237,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 11139255
+          },
+          {
+            "baseline_correct": 497,
+            "baseline_tokens": 16700831,
+            "compression": 33.118669364416654,
+            "correct": 524,
+            "delta_pp": 1.7045454545454546,
+            "gains": 265,
+            "losses": 238,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 11169738
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 492,
+            "baseline_tokens": 16088528,
+            "compression": 32.50172420994637,
+            "correct": 511,
+            "delta_pp": 1.1994949494949494,
+            "gains": 249,
+            "losses": 230,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 10859479
+          },
+          {
+            "baseline_correct": 497,
+            "baseline_tokens": 16700831,
+            "compression": 34.59299121103615,
+            "correct": 516,
+            "delta_pp": 1.1994949494949494,
+            "gains": 254,
+            "losses": 235,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 10923514
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 492,
+            "baseline_tokens": 16088528,
+            "compression": 38.19131246811393,
+            "correct": 513,
+            "delta_pp": 1.3257575757575757,
+            "gains": 252,
+            "losses": 231,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9944108
+          },
+          {
+            "baseline_correct": 497,
+            "baseline_tokens": 16700831,
+            "compression": 40.62444557399569,
+            "correct": 511,
+            "delta_pp": 0.8838383838383839,
+            "gains": 252,
+            "losses": 238,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9916211
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 492,
+            "baseline_tokens": 16088528,
+            "compression": 41.414851625953595,
+            "correct": 484,
+            "delta_pp": -0.5050505050505051,
+            "gains": 238,
+            "losses": 246,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9425488
+          },
+          {
+            "baseline_correct": 497,
+            "baseline_tokens": 16700831,
+            "compression": 42.09571966808119,
+            "correct": 489,
+            "delta_pp": -0.5050505050505051,
+            "gains": 237,
+            "losses": 245,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9670496
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 2,
+        "D4": 1,
+        "D5": 2
+      }
+    },
+    "ds15.math500": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3366,
+              "baseline_tokens": 21507641,
+              "compression": 31.519439998091837,
+              "correct": 3395,
+              "delta_pp": 0.725,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14728553
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3363,
+              "baseline_tokens": 21656619,
+              "compression": 30.912027403723542,
+              "correct": 3378,
+              "delta_pp": 0.375,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14962119
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3366,
+              "baseline_tokens": 21507641,
+              "compression": 30.552606861905495,
+              "correct": 3371,
+              "delta_pp": 0.125,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14936496
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3363,
+              "baseline_tokens": 21656619,
+              "compression": 30.46831086606825,
+              "correct": 3348,
+              "delta_pp": -0.375,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 15058213
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2384,
+              "baseline_tokens": 14950741,
+              "compression": 33.11197083810094,
+              "correct": 2363,
+              "delta_pp": -0.75,
+              "n": 2800,
+              "pass_both": true,
+              "total_tokens": 10000256
+            },
+            "same_gpu": {
+              "baseline_correct": 982,
+              "baseline_tokens": 6556900,
+              "compression": 35.73761991184858,
+              "correct": 1000,
+              "delta_pp": 1.5,
+              "n": 1200,
+              "pass_both": true,
+              "total_tokens": 4213620
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3363,
+              "baseline_tokens": 21656619,
+              "compression": 35.41224971450991,
+              "correct": 3360,
+              "delta_pp": -0.075,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 13987523
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3366,
+              "baseline_tokens": 21507641,
+              "compression": 36.14294101338218,
+              "correct": 3371,
+              "delta_pp": 0.125,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 13734147
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3363,
+              "baseline_tokens": 21656619,
+              "compression": 36.42359409841398,
+              "correct": 3362,
+              "delta_pp": -0.025,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 13768500
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "78affe187eb84ea64540d6c0898d1a39838a2567d215b986dfa4811a92900025",
+        "cf933e41eac77e77d7cb0793731bd7b130f28246841d817fcf5a7c52f92b10e8"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 3366,
+            "baseline_tokens": 21507641,
+            "compression": 31.519439998091837,
+            "correct": 3395,
+            "delta_pp": 0.725,
+            "gains": 218,
+            "losses": 189,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14728553
+          },
+          {
+            "baseline_correct": 3363,
+            "baseline_tokens": 21656619,
+            "compression": 30.912027403723542,
+            "correct": 3378,
+            "delta_pp": 0.375,
+            "gains": 219,
+            "losses": 204,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14962119
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 3366,
+            "baseline_tokens": 21507641,
+            "compression": 30.552606861905495,
+            "correct": 3371,
+            "delta_pp": 0.125,
+            "gains": 213,
+            "losses": 208,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14936496
+          },
+          {
+            "baseline_correct": 3363,
+            "baseline_tokens": 21656619,
+            "compression": 30.46831086606825,
+            "correct": 3348,
+            "delta_pp": -0.375,
+            "gains": 205,
+            "losses": 220,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 15058213
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 3366,
+            "baseline_tokens": 21507641,
+            "compression": 33.912436050053095,
+            "correct": 3363,
+            "delta_pp": -0.075,
+            "gains": 213,
+            "losses": 216,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14213876
+          },
+          {
+            "baseline_correct": 3363,
+            "baseline_tokens": 21656619,
+            "compression": 35.41224971450991,
+            "correct": 3360,
+            "delta_pp": -0.075,
+            "gains": 196,
+            "losses": 199,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 13987523
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 3366,
+            "baseline_tokens": 21507641,
+            "compression": 36.14294101338218,
+            "correct": 3371,
+            "delta_pp": 0.125,
+            "gains": 214,
+            "losses": 209,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 13734147
+          },
+          {
+            "baseline_correct": 3363,
+            "baseline_tokens": 21656619,
+            "compression": 36.42359409841398,
+            "correct": 3362,
+            "delta_pp": -0.025,
+            "gains": 220,
+            "losses": 221,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 13768500
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "ds7.aime24": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 132,
+              "baseline_tokens": 3082169,
+              "compression": 20.37798706041103,
+              "correct": 125,
+              "delta_pp": -2.9166666666666665,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2454085
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 126,
+              "baseline_tokens": 3183899,
+              "compression": 20.837878337221127,
+              "correct": 118,
+              "delta_pp": -3.3333333333333335,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2520442
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 132,
+              "baseline_tokens": 3082169,
+              "compression": 23.87909293747358,
+              "correct": 115,
+              "delta_pp": -7.083333333333333,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2346175
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 126,
+              "baseline_tokens": 3183899,
+              "compression": 30.741584453526947,
+              "correct": 138,
+              "delta_pp": 5.0,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2205118
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 89,
+              "baseline_tokens": 2021491,
+              "compression": 23.6785125434642,
+              "correct": 82,
+              "delta_pp": -4.375,
+              "n": 160,
+              "pass_both": false,
+              "total_tokens": 1542832
+            },
+            "same_gpu": {
+              "baseline_correct": 43,
+              "baseline_tokens": 1060678,
+              "compression": 24.859665232992477,
+              "correct": 46,
+              "delta_pp": 3.75,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 796997
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 126,
+              "baseline_tokens": 3183899,
+              "compression": 29.819507465532034,
+              "correct": 127,
+              "delta_pp": 0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2234476
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 89,
+              "baseline_tokens": 2021491,
+              "compression": 23.556028693672147,
+              "correct": 88,
+              "delta_pp": -0.625,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1545308
+            },
+            "same_gpu": {
+              "baseline_correct": 43,
+              "baseline_tokens": 1060678,
+              "compression": 27.373811844876585,
+              "correct": 43,
+              "delta_pp": 0.0,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 770330
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 126,
+              "baseline_tokens": 3183899,
+              "compression": 28.530082141424717,
+              "correct": 127,
+              "delta_pp": 0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2275530
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "ee10baf0b3d06df6d72a1655ff8d5e47d29a96d0378c30bb702bae07103f1627",
+        "6c3033b61d452ea7e87706165c490cc69427b2b3a928a0587b5adba6f9ee4c3a"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 132,
+            "baseline_tokens": 3082169,
+            "compression": 20.37798706041103,
+            "correct": 125,
+            "delta_pp": -2.9166666666666665,
+            "gains": 28,
+            "losses": 35,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2454085
+          },
+          {
+            "baseline_correct": 126,
+            "baseline_tokens": 3183899,
+            "compression": 20.837878337221127,
+            "correct": 118,
+            "delta_pp": -3.3333333333333335,
+            "gains": 27,
+            "losses": 35,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2520442
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 132,
+            "baseline_tokens": 3082169,
+            "compression": 23.87909293747358,
+            "correct": 115,
+            "delta_pp": -7.083333333333333,
+            "gains": 18,
+            "losses": 35,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2346175
+          },
+          {
+            "baseline_correct": 126,
+            "baseline_tokens": 3183899,
+            "compression": 30.741584453526947,
+            "correct": 138,
+            "delta_pp": 5.0,
+            "gains": 35,
+            "losses": 23,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2205118
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 132,
+            "baseline_tokens": 3082169,
+            "compression": 24.084986903703197,
+            "correct": 128,
+            "delta_pp": -1.6666666666666667,
+            "gains": 26,
+            "losses": 30,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2339829
+          },
+          {
+            "baseline_correct": 126,
+            "baseline_tokens": 3183899,
+            "compression": 29.819507465532034,
+            "correct": 127,
+            "delta_pp": 0.4166666666666667,
+            "gains": 31,
+            "losses": 30,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2234476
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 132,
+            "baseline_tokens": 3082169,
+            "compression": 24.86985626031538,
+            "correct": 131,
+            "delta_pp": -0.4166666666666667,
+            "gains": 25,
+            "losses": 26,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2315638
+          },
+          {
+            "baseline_correct": 126,
+            "baseline_tokens": 3183899,
+            "compression": 28.530082141424717,
+            "correct": 127,
+            "delta_pp": 0.4166666666666667,
+            "gains": 28,
+            "losses": 27,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2275530
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "ds7.aime25": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 94,
+              "baseline_tokens": 3459348,
+              "compression": 27.51671702297659,
+              "correct": 99,
+              "delta_pp": 2.0833333333333335,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2507449
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 97,
+              "baseline_tokens": 3389319,
+              "compression": 24.301341950993695,
+              "correct": 94,
+              "delta_pp": -1.25,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2565669
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 94,
+              "baseline_tokens": 3459348,
+              "compression": 24.96721925634542,
+              "correct": 93,
+              "delta_pp": -0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2595645
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 97,
+              "baseline_tokens": 3389319,
+              "compression": 25.199103418710365,
+              "correct": 88,
+              "delta_pp": -3.75,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2535241
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 64,
+              "baseline_tokens": 2188068,
+              "compression": 31.178647098719047,
+              "correct": 66,
+              "delta_pp": 1.25,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1505858
+            },
+            "same_gpu": {
+              "baseline_correct": 30,
+              "baseline_tokens": 1271280,
+              "compression": 33.03048895601284,
+              "correct": 30,
+              "delta_pp": 0.0,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 851370
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 97,
+              "baseline_tokens": 3389319,
+              "compression": 31.137700523320465,
+              "correct": 91,
+              "delta_pp": -2.5,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2333963
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 94,
+              "baseline_tokens": 3459348,
+              "compression": 32.75079581470266,
+              "correct": 90,
+              "delta_pp": -1.6666666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2326384
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 97,
+              "baseline_tokens": 3389319,
+              "compression": 30.7413082097023,
+              "correct": 90,
+              "delta_pp": -2.9166666666666665,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2347398
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "c7ebb5b53c02ff84f779bbdfcc647061562680830b337d1cb1db2fd9c0fa1ffc",
+        "b016bfc030bc4477ceda27a50d19411102f97e74fd99208f1451ff5ad8bce9f4"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 94,
+            "baseline_tokens": 3459348,
+            "compression": 27.51671702297659,
+            "correct": 99,
+            "delta_pp": 2.0833333333333335,
+            "gains": 23,
+            "losses": 18,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2507449
+          },
+          {
+            "baseline_correct": 97,
+            "baseline_tokens": 3389319,
+            "compression": 24.301341950993695,
+            "correct": 94,
+            "delta_pp": -1.25,
+            "gains": 19,
+            "losses": 22,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2565669
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 94,
+            "baseline_tokens": 3459348,
+            "compression": 24.96721925634542,
+            "correct": 93,
+            "delta_pp": -0.4166666666666667,
+            "gains": 18,
+            "losses": 19,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2595645
+          },
+          {
+            "baseline_correct": 97,
+            "baseline_tokens": 3389319,
+            "compression": 25.199103418710365,
+            "correct": 88,
+            "delta_pp": -3.75,
+            "gains": 17,
+            "losses": 26,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2535241
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 94,
+            "baseline_tokens": 3459348,
+            "compression": 31.859182713043033,
+            "correct": 96,
+            "delta_pp": 0.8333333333333334,
+            "gains": 23,
+            "losses": 21,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2357228
+          },
+          {
+            "baseline_correct": 97,
+            "baseline_tokens": 3389319,
+            "compression": 31.137700523320465,
+            "correct": 91,
+            "delta_pp": -2.5,
+            "gains": 19,
+            "losses": 25,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2333963
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 94,
+            "baseline_tokens": 3459348,
+            "compression": 32.75079581470266,
+            "correct": 90,
+            "delta_pp": -1.6666666666666667,
+            "gains": 23,
+            "losses": 27,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2326384
+          },
+          {
+            "baseline_correct": 97,
+            "baseline_tokens": 3389319,
+            "compression": 30.7413082097023,
+            "correct": 90,
+            "delta_pp": -2.9166666666666665,
+            "gains": 20,
+            "losses": 27,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2347398
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "ds7.amc": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 282,
+              "baseline_tokens": 2083174,
+              "compression": 27.04339627894742,
+              "correct": 281,
+              "delta_pp": -0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1519813
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 292,
+              "baseline_tokens": 1985844,
+              "compression": 24.060449864138366,
+              "correct": 289,
+              "delta_pp": -0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1508041
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 282,
+              "baseline_tokens": 2083174,
+              "compression": 29.51774551717715,
+              "correct": 285,
+              "delta_pp": 0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1468268
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 292,
+              "baseline_tokens": 1985844,
+              "compression": 22.38942233126067,
+              "correct": 282,
+              "delta_pp": -3.125,
+              "n": 320,
+              "pass_both": false,
+              "total_tokens": 1541225
+            }
+          }
+        ],
+        "D4": [
+          {
+            "same_gpu": {
+              "baseline_correct": 282,
+              "baseline_tokens": 2083174,
+              "compression": 28.52363748779506,
+              "correct": 280,
+              "delta_pp": -0.625,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1488977
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 292,
+              "baseline_tokens": 1985844,
+              "compression": 27.972036071312758,
+              "correct": 292,
+              "delta_pp": 0.0,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1430363
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 282,
+              "baseline_tokens": 2083174,
+              "compression": 29.306337348680422,
+              "correct": 283,
+              "delta_pp": 0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1472672
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 292,
+              "baseline_tokens": 1985844,
+              "compression": 28.429574528512813,
+              "correct": 285,
+              "delta_pp": -2.1875,
+              "n": 320,
+              "pass_both": false,
+              "total_tokens": 1421277
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "a416282d3d70bb86ae590b5fe160841058ba8ddbd9e3b0b681a238cc8421f636",
+        "2d88b02be998b4a7500e5192af75ee21df2bcf977040f3c87ee0635910460777"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 282,
+            "baseline_tokens": 2083174,
+            "compression": 27.04339627894742,
+            "correct": 281,
+            "delta_pp": -0.3125,
+            "gains": 15,
+            "losses": 16,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1519813
+          },
+          {
+            "baseline_correct": 292,
+            "baseline_tokens": 1985844,
+            "compression": 24.060449864138366,
+            "correct": 289,
+            "delta_pp": -0.9375,
+            "gains": 7,
+            "losses": 10,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1508041
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 282,
+            "baseline_tokens": 2083174,
+            "compression": 29.51774551717715,
+            "correct": 285,
+            "delta_pp": 0.9375,
+            "gains": 18,
+            "losses": 15,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1468268
+          },
+          {
+            "baseline_correct": 292,
+            "baseline_tokens": 1985844,
+            "compression": 22.38942233126067,
+            "correct": 282,
+            "delta_pp": -3.125,
+            "gains": 8,
+            "losses": 18,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1541225
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 282,
+            "baseline_tokens": 2083174,
+            "compression": 28.52363748779506,
+            "correct": 280,
+            "delta_pp": -0.625,
+            "gains": 14,
+            "losses": 16,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1488977
+          },
+          {
+            "baseline_correct": 292,
+            "baseline_tokens": 1985844,
+            "compression": 27.972036071312758,
+            "correct": 292,
+            "delta_pp": 0.0,
+            "gains": 10,
+            "losses": 10,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1430363
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 282,
+            "baseline_tokens": 2083174,
+            "compression": 29.306337348680422,
+            "correct": 283,
+            "delta_pp": 0.3125,
+            "gains": 15,
+            "losses": 14,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1472672
+          },
+          {
+            "baseline_correct": 292,
+            "baseline_tokens": 1985844,
+            "compression": 28.429574528512813,
+            "correct": 285,
+            "delta_pp": -2.1875,
+            "gains": 7,
+            "losses": 14,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1421277
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 1,
+        "D4": 2,
+        "D5": 2
+      }
+    },
+    "ds7.gpqa": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 746,
+              "baseline_tokens": 13929774,
+              "compression": 28.318736542315758,
+              "correct": 742,
+              "delta_pp": -0.25252525252525254,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9985038
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 733,
+              "baseline_tokens": 14056426,
+              "compression": 28.734729582043116,
+              "correct": 764,
+              "delta_pp": 1.957070707070707,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 10017350
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 746,
+              "baseline_tokens": 13929774,
+              "compression": 30.704015729185553,
+              "correct": 747,
+              "delta_pp": 0.06313131313131314,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9652774
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 733,
+              "baseline_tokens": 14056426,
+              "compression": 29.691708262114425,
+              "correct": 758,
+              "delta_pp": 1.5782828282828283,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9882833
+            }
+          }
+        ],
+        "D4": [
+          {
+            "same_gpu": {
+              "baseline_correct": 746,
+              "baseline_tokens": 13929774,
+              "compression": 35.15594007483539,
+              "correct": 758,
+              "delta_pp": 0.7575757575757576,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9032631
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 733,
+              "baseline_tokens": 14056426,
+              "compression": 35.15227839566046,
+              "correct": 754,
+              "delta_pp": 1.3257575757575757,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9115272
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 746,
+              "baseline_tokens": 13929774,
+              "compression": 36.916629085296,
+              "correct": 774,
+              "delta_pp": 1.7676767676767677,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 8787371
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 733,
+              "baseline_tokens": 14056426,
+              "compression": 36.25830634330519,
+              "correct": 732,
+              "delta_pp": -0.06313131313131314,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 8959804
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "6539a30ffafd13c907c98bb8088ba562f10b0baefb85470badef6ff459b1e4ee",
+        "8836305bc90ebb23e2f579d890436cd4f8273d5acd227d7e2940566209cd116d"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 746,
+            "baseline_tokens": 13929774,
+            "compression": 28.318736542315758,
+            "correct": 742,
+            "delta_pp": -0.25252525252525254,
+            "gains": 200,
+            "losses": 204,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9985038
+          },
+          {
+            "baseline_correct": 733,
+            "baseline_tokens": 14056426,
+            "compression": 28.734729582043116,
+            "correct": 764,
+            "delta_pp": 1.957070707070707,
+            "gains": 220,
+            "losses": 189,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 10017350
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 746,
+            "baseline_tokens": 13929774,
+            "compression": 30.704015729185553,
+            "correct": 747,
+            "delta_pp": 0.06313131313131314,
+            "gains": 186,
+            "losses": 185,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9652774
+          },
+          {
+            "baseline_correct": 733,
+            "baseline_tokens": 14056426,
+            "compression": 29.691708262114425,
+            "correct": 758,
+            "delta_pp": 1.5782828282828283,
+            "gains": 199,
+            "losses": 174,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9882833
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 746,
+            "baseline_tokens": 13929774,
+            "compression": 35.15594007483539,
+            "correct": 758,
+            "delta_pp": 0.7575757575757576,
+            "gains": 219,
+            "losses": 207,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9032631
+          },
+          {
+            "baseline_correct": 733,
+            "baseline_tokens": 14056426,
+            "compression": 35.15227839566046,
+            "correct": 754,
+            "delta_pp": 1.3257575757575757,
+            "gains": 206,
+            "losses": 185,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9115272
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 746,
+            "baseline_tokens": 13929774,
+            "compression": 36.916629085296,
+            "correct": 774,
+            "delta_pp": 1.7676767676767677,
+            "gains": 229,
+            "losses": 201,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 8787371
+          },
+          {
+            "baseline_correct": 733,
+            "baseline_tokens": 14056426,
+            "compression": 36.25830634330519,
+            "correct": 732,
+            "delta_pp": -0.06313131313131314,
+            "gains": 201,
+            "losses": 202,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 8959804
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 2,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "ds7.math500": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2493,
+              "baseline_tokens": 10755902,
+              "compression": 19.461622093618924,
+              "correct": 2462,
+              "delta_pp": -1.1636636636636637,
+              "n": 2664,
+              "pass_both": true,
+              "total_tokens": 8662629
+            },
+            "same_gpu": {
+              "baseline_correct": 1244,
+              "baseline_tokens": 5110083,
+              "compression": 17.842019395771068,
+              "correct": 1241,
+              "delta_pp": -0.2245508982035928,
+              "n": 1336,
+              "pass_both": true,
+              "total_tokens": 4198341
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3738,
+              "baseline_tokens": 16216506,
+              "compression": 22.142507146730615,
+              "correct": 3692,
+              "delta_pp": -1.15,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12625765
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2493,
+              "baseline_tokens": 10755902,
+              "compression": 21.619711670857544,
+              "correct": 2469,
+              "delta_pp": -0.9009009009009009,
+              "n": 2664,
+              "pass_both": true,
+              "total_tokens": 8430507
+            },
+            "same_gpu": {
+              "baseline_correct": 1244,
+              "baseline_tokens": 5110083,
+              "compression": 19.955938093373437,
+              "correct": 1225,
+              "delta_pp": -1.4221556886227544,
+              "n": 1336,
+              "pass_both": true,
+              "total_tokens": 4090318
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3738,
+              "baseline_tokens": 16216506,
+              "compression": 22.261762182309795,
+              "correct": 3695,
+              "delta_pp": -1.075,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12606426
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2493,
+              "baseline_tokens": 10755902,
+              "compression": 23.352007112002326,
+              "correct": 2454,
+              "delta_pp": -1.4639639639639639,
+              "n": 2664,
+              "pass_both": true,
+              "total_tokens": 8244183
+            },
+            "same_gpu": {
+              "baseline_correct": 1244,
+              "baseline_tokens": 5110083,
+              "compression": 22.277563789081313,
+              "correct": 1239,
+              "delta_pp": -0.37425149700598803,
+              "n": 1336,
+              "pass_both": true,
+              "total_tokens": 3971681
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3738,
+              "baseline_tokens": 16216506,
+              "compression": 24.756929760331847,
+              "correct": 3697,
+              "delta_pp": -1.025,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12201797
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3737,
+              "baseline_tokens": 15865985,
+              "compression": 24.015785972317506,
+              "correct": 3697,
+              "delta_pp": -1.0,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12055644
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3738,
+              "baseline_tokens": 16216506,
+              "compression": 26.47139278954418,
+              "correct": 3707,
+              "delta_pp": -0.775,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 11923771
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "cabdd19e90bcd59603b4baa27b7ea0bef12bf0e727065af986f2f47a1cf19881",
+        "f86ae984dfe958e57882d1c47febed436ef3452fa5b0fa2aceca03eb9b03dd82"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 3737,
+            "baseline_tokens": 15865985,
+            "compression": 18.939983871155807,
+            "correct": 3703,
+            "delta_pp": -0.85,
+            "gains": 75,
+            "losses": 109,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12860970
+          },
+          {
+            "baseline_correct": 3738,
+            "baseline_tokens": 16216506,
+            "compression": 22.142507146730615,
+            "correct": 3692,
+            "delta_pp": -1.15,
+            "gains": 71,
+            "losses": 117,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12625765
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 3737,
+            "baseline_tokens": 15865985,
+            "compression": 21.083846984602594,
+            "correct": 3694,
+            "delta_pp": -1.075,
+            "gains": 78,
+            "losses": 121,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12520825
+          },
+          {
+            "baseline_correct": 3738,
+            "baseline_tokens": 16216506,
+            "compression": 22.261762182309795,
+            "correct": 3695,
+            "delta_pp": -1.075,
+            "gains": 80,
+            "losses": 123,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12606426
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 3737,
+            "baseline_tokens": 15865985,
+            "compression": 23.005952671706165,
+            "correct": 3693,
+            "delta_pp": -1.1,
+            "gains": 83,
+            "losses": 127,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12215864
+          },
+          {
+            "baseline_correct": 3738,
+            "baseline_tokens": 16216506,
+            "compression": 24.756929760331847,
+            "correct": 3697,
+            "delta_pp": -1.025,
+            "gains": 84,
+            "losses": 125,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12201797
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 3737,
+            "baseline_tokens": 15865985,
+            "compression": 24.015785972317506,
+            "correct": 3697,
+            "delta_pp": -1.0,
+            "gains": 84,
+            "losses": 124,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12055644
+          },
+          {
+            "baseline_correct": 3738,
+            "baseline_tokens": 16216506,
+            "compression": 26.47139278954418,
+            "correct": 3707,
+            "delta_pp": -0.775,
+            "gains": 85,
+            "losses": 116,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 11923771
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 2,
+        "D5": 2
+      }
+    },
+    "q8.aime24": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 115,
+              "baseline_tokens": 2387197,
+              "compression": 19.409667488690708,
+              "correct": 112,
+              "delta_pp": -1.875,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1923850
+            },
+            "same_gpu": {
+              "baseline_correct": 64,
+              "baseline_tokens": 1258885,
+              "compression": 23.435103285844217,
+              "correct": 65,
+              "delta_pp": 1.25,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 963864
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 178,
+              "baseline_tokens": 3642714,
+              "compression": 22.14708593647484,
+              "correct": 180,
+              "delta_pp": 0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2835959
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 115,
+              "baseline_tokens": 2387197,
+              "compression": 22.95248360315466,
+              "correct": 114,
+              "delta_pp": -0.625,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1839276
+            },
+            "same_gpu": {
+              "baseline_correct": 64,
+              "baseline_tokens": 1258885,
+              "compression": 25.310175274151337,
+              "correct": 66,
+              "delta_pp": 2.5,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 940259
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 178,
+              "baseline_tokens": 3642714,
+              "compression": 25.042372253215596,
+              "correct": 179,
+              "delta_pp": 0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2730492
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 117,
+              "baseline_tokens": 2456150,
+              "compression": 28.248559737801028,
+              "correct": 117,
+              "delta_pp": 0.0,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1762323
+            },
+            "same_gpu": {
+              "baseline_correct": 62,
+              "baseline_tokens": 1189932,
+              "compression": 26.137796109357513,
+              "correct": 62,
+              "delta_pp": 0.0,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 878910
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 178,
+              "baseline_tokens": 3642714,
+              "compression": 28.777032728893893,
+              "correct": 179,
+              "delta_pp": 0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2594449
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 115,
+              "baseline_tokens": 2387197,
+              "compression": 29.375832828208146,
+              "correct": 114,
+              "delta_pp": -0.625,
+              "n": 160,
+              "pass_both": true,
+              "total_tokens": 1685938
+            },
+            "same_gpu": {
+              "baseline_correct": 64,
+              "baseline_tokens": 1258885,
+              "compression": 27.974040519983955,
+              "correct": 60,
+              "delta_pp": -5.0,
+              "n": 80,
+              "pass_both": false,
+              "total_tokens": 906724
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 178,
+              "baseline_tokens": 3642714,
+              "compression": 29.138356730723302,
+              "correct": 166,
+              "delta_pp": -5.0,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2581287
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "d69a6ff389bc3b9957613d6318af04c097d799ae14bff77fa685e4df46003401",
+        "0b149b5c18dcb147908c58454f9433f36186e02b8b972446cfa631fcd5dc3666"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 179,
+            "baseline_tokens": 3646082,
+            "compression": 20.79953221019165,
+            "correct": 177,
+            "delta_pp": -0.8333333333333334,
+            "gains": 14,
+            "losses": 16,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2887714
+          },
+          {
+            "baseline_correct": 178,
+            "baseline_tokens": 3642714,
+            "compression": 22.14708593647484,
+            "correct": 180,
+            "delta_pp": 0.8333333333333334,
+            "gains": 16,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2835959
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 179,
+            "baseline_tokens": 3646082,
+            "compression": 23.766525272881957,
+            "correct": 180,
+            "delta_pp": 0.4166666666666667,
+            "gains": 13,
+            "losses": 12,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2779535
+          },
+          {
+            "baseline_correct": 178,
+            "baseline_tokens": 3642714,
+            "compression": 25.042372253215596,
+            "correct": 179,
+            "delta_pp": 0.4166666666666667,
+            "gains": 14,
+            "losses": 13,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2730492
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 179,
+            "baseline_tokens": 3646082,
+            "compression": 27.559692842892723,
+            "correct": 179,
+            "delta_pp": 0.0,
+            "gains": 14,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2641233
+          },
+          {
+            "baseline_correct": 178,
+            "baseline_tokens": 3642714,
+            "compression": 28.777032728893893,
+            "correct": 179,
+            "delta_pp": 0.4166666666666667,
+            "gains": 15,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2594449
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 179,
+            "baseline_tokens": 3646082,
+            "compression": 28.891835126033914,
+            "correct": 174,
+            "delta_pp": -2.0833333333333335,
+            "gains": 17,
+            "losses": 22,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2592662
+          },
+          {
+            "baseline_correct": 178,
+            "baseline_tokens": 3642714,
+            "compression": 29.138356730723302,
+            "correct": 166,
+            "delta_pp": -5.0,
+            "gains": 12,
+            "losses": 24,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2581287
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 1,
+        "D4": 2,
+        "D5": 1
+      }
+    },
+    "q8.aime25": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 105,
+              "baseline_tokens": 2840991,
+              "compression": 20.23244705808642,
+              "correct": 96,
+              "delta_pp": -5.625,
+              "n": 160,
+              "pass_both": false,
+              "total_tokens": 2266189
+            },
+            "same_gpu": {
+              "baseline_correct": 58,
+              "baseline_tokens": 1429823,
+              "compression": 21.214863657949266,
+              "correct": 57,
+              "delta_pp": -1.25,
+              "n": 80,
+              "pass_both": true,
+              "total_tokens": 1126488
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 162,
+              "baseline_tokens": 4249188,
+              "compression": 23.53647332149107,
+              "correct": 159,
+              "delta_pp": -1.25,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 3249079
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 105,
+              "baseline_tokens": 2840991,
+              "compression": 23.919822343682185,
+              "correct": 92,
+              "delta_pp": -8.125,
+              "n": 160,
+              "pass_both": false,
+              "total_tokens": 2161431
+            },
+            "same_gpu": {
+              "baseline_correct": 58,
+              "baseline_tokens": 1429823,
+              "compression": 22.67777200394734,
+              "correct": 50,
+              "delta_pp": -10.0,
+              "n": 80,
+              "pass_both": false,
+              "total_tokens": 1105571
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 162,
+              "baseline_tokens": 4249188,
+              "compression": 20.991540030707046,
+              "correct": 143,
+              "delta_pp": -7.916666666666667,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3357218
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 163,
+              "baseline_tokens": 4270814,
+              "compression": 24.055648408008402,
+              "correct": 137,
+              "delta_pp": -10.833333333333334,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3243442
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 162,
+              "baseline_tokens": 4249188,
+              "compression": 25.049350605339182,
+              "correct": 146,
+              "delta_pp": -6.666666666666667,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3184794
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 52,
+              "baseline_tokens": 1582976,
+              "compression": 25.758950230452005,
+              "correct": 46,
+              "delta_pp": -7.5,
+              "n": 80,
+              "pass_both": false,
+              "total_tokens": 1175218
+            },
+            "same_gpu": {
+              "baseline_correct": 111,
+              "baseline_tokens": 2687838,
+              "compression": 32.164066435551554,
+              "correct": 98,
+              "delta_pp": -8.125,
+              "n": 160,
+              "pass_both": false,
+              "total_tokens": 1823320
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 162,
+              "baseline_tokens": 4249188,
+              "compression": 28.547595446471185,
+              "correct": 148,
+              "delta_pp": -5.833333333333333,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3036147
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "656327515a78b203983afde9347a06fcbbe073b0fc2b6aee79efc3c8fd089331",
+        "e592afc3d7dc03fc043aca29612d0c1fbdea092c8c11c06fb97f66aec243530d"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 163,
+            "baseline_tokens": 4270814,
+            "compression": 20.561349663085306,
+            "correct": 153,
+            "delta_pp": -4.166666666666667,
+            "gains": 10,
+            "losses": 20,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3392677
+          },
+          {
+            "baseline_correct": 162,
+            "baseline_tokens": 4249188,
+            "compression": 23.53647332149107,
+            "correct": 159,
+            "delta_pp": -1.25,
+            "gains": 14,
+            "losses": 17,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 3249079
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 163,
+            "baseline_tokens": 4270814,
+            "compression": 23.503997130289445,
+            "correct": 142,
+            "delta_pp": -8.75,
+            "gains": 11,
+            "losses": 32,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3267002
+          },
+          {
+            "baseline_correct": 162,
+            "baseline_tokens": 4249188,
+            "compression": 20.991540030707046,
+            "correct": 143,
+            "delta_pp": -7.916666666666667,
+            "gains": 11,
+            "losses": 30,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3357218
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 163,
+            "baseline_tokens": 4270814,
+            "compression": 24.055648408008402,
+            "correct": 137,
+            "delta_pp": -10.833333333333334,
+            "gains": 11,
+            "losses": 37,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3243442
+          },
+          {
+            "baseline_correct": 162,
+            "baseline_tokens": 4249188,
+            "compression": 25.049350605339182,
+            "correct": 146,
+            "delta_pp": -6.666666666666667,
+            "gains": 13,
+            "losses": 29,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3184794
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 163,
+            "baseline_tokens": 4270814,
+            "compression": 29.79001192746863,
+            "correct": 144,
+            "delta_pp": -7.916666666666667,
+            "gains": 12,
+            "losses": 31,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2998538
+          },
+          {
+            "baseline_correct": 162,
+            "baseline_tokens": 4249188,
+            "compression": 28.547595446471185,
+            "correct": 148,
+            "delta_pp": -5.833333333333333,
+            "gains": 16,
+            "losses": 30,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3036147
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 2,
+        "D4": 2,
+        "D5": 2
+      }
+    },
+    "q8.amc": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 100,
+              "baseline_tokens": 734070,
+              "compression": 21.649706431266768,
+              "correct": 98,
+              "delta_pp": -1.9230769230769231,
+              "n": 104,
+              "pass_both": true,
+              "total_tokens": 575146
+            },
+            "same_gpu": {
+              "baseline_correct": 206,
+              "baseline_tokens": 2087375,
+              "compression": 29.112593568477152,
+              "correct": 203,
+              "delta_pp": -1.3888888888888888,
+              "n": 216,
+              "pass_both": true,
+              "total_tokens": 1479686
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 303,
+              "baseline_tokens": 2795258,
+              "compression": 24.15912949716985,
+              "correct": 305,
+              "delta_pp": 0.625,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 2119948
+            }
+          }
+        ],
+        "D3": [
+          {
+            "same_gpu": {
+              "baseline_correct": 306,
+              "baseline_tokens": 2821445,
+              "compression": 28.800242428968136,
+              "correct": 297,
+              "delta_pp": -2.8125,
+              "n": 320,
+              "pass_both": false,
+              "total_tokens": 2008862
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 303,
+              "baseline_tokens": 2795258,
+              "compression": 30.550525210910763,
+              "correct": 302,
+              "delta_pp": -0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1941292
+            }
+          }
+        ],
+        "D4": [
+          {
+            "same_gpu": {
+              "baseline_correct": 306,
+              "baseline_tokens": 2821445,
+              "compression": 34.714375080853955,
+              "correct": 305,
+              "delta_pp": -0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1841998
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 303,
+              "baseline_tokens": 2795258,
+              "compression": 31.37281066720854,
+              "correct": 307,
+              "delta_pp": 1.25,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1918307
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 100,
+              "baseline_tokens": 734070,
+              "compression": 26.69786260165924,
+              "correct": 101,
+              "delta_pp": 0.9615384615384616,
+              "n": 104,
+              "pass_both": true,
+              "total_tokens": 538089
+            },
+            "same_gpu": {
+              "baseline_correct": 206,
+              "baseline_tokens": 2087375,
+              "compression": 36.75429666447093,
+              "correct": 201,
+              "delta_pp": -2.314814814814815,
+              "n": 216,
+              "pass_both": false,
+              "total_tokens": 1320175
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 303,
+              "baseline_tokens": 2795258,
+              "compression": 33.25521293562168,
+              "correct": 297,
+              "delta_pp": -1.875,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1865689
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "f23c6cd4764ba3fa8add3527d99d0eea4c5e24976f2dd3024472413a33af39c7",
+        "4c3a4aac4f11f3a6e9a232c1793f1fdffe358272099e08d9b4264c12bb619eb6"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 306,
+            "baseline_tokens": 2821445,
+            "compression": 27.1709354603758,
+            "correct": 301,
+            "delta_pp": -1.5625,
+            "gains": 10,
+            "losses": 15,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 2054832
+          },
+          {
+            "baseline_correct": 303,
+            "baseline_tokens": 2795258,
+            "compression": 24.15912949716985,
+            "correct": 305,
+            "delta_pp": 0.625,
+            "gains": 9,
+            "losses": 7,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 2119948
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 306,
+            "baseline_tokens": 2821445,
+            "compression": 28.800242428968136,
+            "correct": 297,
+            "delta_pp": -2.8125,
+            "gains": 6,
+            "losses": 15,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 2008862
+          },
+          {
+            "baseline_correct": 303,
+            "baseline_tokens": 2795258,
+            "compression": 30.550525210910763,
+            "correct": 302,
+            "delta_pp": -0.3125,
+            "gains": 9,
+            "losses": 10,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1941292
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 306,
+            "baseline_tokens": 2821445,
+            "compression": 34.714375080853955,
+            "correct": 305,
+            "delta_pp": -0.3125,
+            "gains": 10,
+            "losses": 11,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1841998
+          },
+          {
+            "baseline_correct": 303,
+            "baseline_tokens": 2795258,
+            "compression": 31.37281066720854,
+            "correct": 307,
+            "delta_pp": 1.25,
+            "gains": 13,
+            "losses": 9,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1918307
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 306,
+            "baseline_tokens": 2821445,
+            "compression": 34.137861982069474,
+            "correct": 302,
+            "delta_pp": -1.25,
+            "gains": 11,
+            "losses": 15,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1858264
+          },
+          {
+            "baseline_correct": 303,
+            "baseline_tokens": 2795258,
+            "compression": 33.25521293562168,
+            "correct": 297,
+            "delta_pp": -1.875,
+            "gains": 5,
+            "losses": 11,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1865689
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 2,
+        "D4": 2,
+        "D5": 1
+      }
+    },
+    "q8.gpqa": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 349,
+              "baseline_tokens": 5289341,
+              "compression": 22.768734328151652,
+              "correct": 335,
+              "delta_pp": -2.6515151515151514,
+              "n": 528,
+              "pass_both": false,
+              "total_tokens": 4085025
+            },
+            "same_gpu": {
+              "baseline_correct": 614,
+              "baseline_tokens": 10124595,
+              "compression": 20.793404575689202,
+              "correct": 571,
+              "delta_pp": -4.071969696969697,
+              "n": 1056,
+              "pass_both": false,
+              "total_tokens": 8019347
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 929,
+              "baseline_tokens": 15473035,
+              "compression": 21.559260998246298,
+              "correct": 926,
+              "delta_pp": -0.1893939393939394,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 12137163
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 349,
+              "baseline_tokens": 5289341,
+              "compression": 28.53141818612186,
+              "correct": 326,
+              "delta_pp": -4.356060606060606,
+              "n": 528,
+              "pass_both": false,
+              "total_tokens": 3780217
+            },
+            "same_gpu": {
+              "baseline_correct": 614,
+              "baseline_tokens": 10124595,
+              "compression": 25.749079345889882,
+              "correct": 551,
+              "delta_pp": -5.965909090909091,
+              "n": 1056,
+              "pass_both": false,
+              "total_tokens": 7517605
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 929,
+              "baseline_tokens": 15473035,
+              "compression": 27.19239632043746,
+              "correct": 951,
+              "delta_pp": 1.3888888888888888,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 11265546
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 629,
+              "baseline_tokens": 10375851,
+              "compression": 34.31461188099174,
+              "correct": 615,
+              "delta_pp": -1.3257575757575757,
+              "n": 1056,
+              "pass_both": true,
+              "total_tokens": 6815418
+            },
+            "same_gpu": {
+              "baseline_correct": 334,
+              "baseline_tokens": 5038085,
+              "compression": 33.62176303099292,
+              "correct": 317,
+              "delta_pp": -3.2196969696969697,
+              "n": 528,
+              "pass_both": false,
+              "total_tokens": 3344192
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 929,
+              "baseline_tokens": 15473035,
+              "compression": 34.00669616529659,
+              "correct": 887,
+              "delta_pp": -2.6515151515151514,
+              "n": 1584,
+              "pass_both": false,
+              "total_tokens": 10211167
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 683,
+              "baseline_tokens": 10327426,
+              "compression": 38.486327570877776,
+              "correct": 645,
+              "delta_pp": -3.5984848484848486,
+              "n": 1056,
+              "pass_both": false,
+              "total_tokens": 6352779
+            },
+            "same_gpu": {
+              "baseline_correct": 280,
+              "baseline_tokens": 5086510,
+              "compression": 38.855600401847234,
+              "correct": 267,
+              "delta_pp": -2.462121212121212,
+              "n": 528,
+              "pass_both": false,
+              "total_tokens": 3110116
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 929,
+              "baseline_tokens": 15473035,
+              "compression": 35.931179629594325,
+              "correct": 873,
+              "delta_pp": -3.5353535353535355,
+              "n": 1584,
+              "pass_both": false,
+              "total_tokens": 9913391
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "3b07ccfff5b77d8790757d3f3c6ed4bf3d64cb01e7bf16f555b09e7f9cdcbf0c",
+        "d4930db79d9bc3df218af92c12808d0499a9a4d3aeb440694d3adace7613814a"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 963,
+            "baseline_tokens": 15413936,
+            "compression": 21.471245241968052,
+            "correct": 906,
+            "delta_pp": -3.5984848484848486,
+            "gains": 116,
+            "losses": 173,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 12104372
+          },
+          {
+            "baseline_correct": 929,
+            "baseline_tokens": 15473035,
+            "compression": 21.559260998246298,
+            "correct": 926,
+            "delta_pp": -0.1893939393939394,
+            "gains": 122,
+            "losses": 125,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 12137163
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 963,
+            "baseline_tokens": 15413936,
+            "compression": 26.703847738825438,
+            "correct": 877,
+            "delta_pp": -5.429292929292929,
+            "gains": 113,
+            "losses": 199,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 11297822
+          },
+          {
+            "baseline_correct": 929,
+            "baseline_tokens": 15473035,
+            "compression": 27.19239632043746,
+            "correct": 951,
+            "delta_pp": 1.3888888888888888,
+            "gains": 153,
+            "losses": 131,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 11265546
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 963,
+            "baseline_tokens": 15413936,
+            "compression": 34.088152435562215,
+            "correct": 932,
+            "delta_pp": -1.957070707070707,
+            "gains": 130,
+            "losses": 161,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 10159610
+          },
+          {
+            "baseline_correct": 929,
+            "baseline_tokens": 15473035,
+            "compression": 34.00669616529659,
+            "correct": 887,
+            "delta_pp": -2.6515151515151514,
+            "gains": 116,
+            "losses": 158,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 10211167
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 963,
+            "baseline_tokens": 15413936,
+            "compression": 38.60818547579281,
+            "correct": 912,
+            "delta_pp": -3.2196969696969697,
+            "gains": 112,
+            "losses": 163,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 9462895
+          },
+          {
+            "baseline_correct": 929,
+            "baseline_tokens": 15473035,
+            "compression": 35.931179629594325,
+            "correct": 873,
+            "delta_pp": -3.5353535353535355,
+            "gains": 120,
+            "losses": 176,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 9913391
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 2,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "q8.math500": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3442,
+              "baseline_tokens": 19899482,
+              "compression": 24.58927322831821,
+              "correct": 3424,
+              "delta_pp": -0.5011135857461024,
+              "n": 3592,
+              "pass_both": true,
+              "total_tokens": 15006344
+            },
+            "same_gpu": {
+              "baseline_correct": 403,
+              "baseline_tokens": 1973257,
+              "compression": 26.775528985834086,
+              "correct": 401,
+              "delta_pp": -0.49019607843137253,
+              "n": 408,
+              "pass_both": true,
+              "total_tokens": 1444907
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3847,
+              "baseline_tokens": 21820577,
+              "compression": 24.219881994871173,
+              "correct": 3829,
+              "delta_pp": -0.45,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 16535659
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3442,
+              "baseline_tokens": 19899482,
+              "compression": 27.038110841277174,
+              "correct": 3430,
+              "delta_pp": -0.33407572383073497,
+              "n": 3592,
+              "pass_both": true,
+              "total_tokens": 14519038
+            },
+            "same_gpu": {
+              "baseline_correct": 403,
+              "baseline_tokens": 1973257,
+              "compression": 26.49158219127058,
+              "correct": 404,
+              "delta_pp": 0.24509803921568626,
+              "n": 408,
+              "pass_both": true,
+              "total_tokens": 1450510
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3847,
+              "baseline_tokens": 21820577,
+              "compression": 27.975868832432806,
+              "correct": 3826,
+              "delta_pp": -0.525,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 15716081
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2551,
+              "baseline_tokens": 14788069,
+              "compression": 34.01147235653282,
+              "correct": 2546,
+              "delta_pp": -0.18825301204819278,
+              "n": 2656,
+              "pass_both": true,
+              "total_tokens": 9758429
+            },
+            "same_gpu": {
+              "baseline_correct": 1294,
+              "baseline_tokens": 7084670,
+              "compression": 31.612749782276385,
+              "correct": 1294,
+              "delta_pp": 0.0,
+              "n": 1344,
+              "pass_both": true,
+              "total_tokens": 4845011
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3847,
+              "baseline_tokens": 21820577,
+              "compression": 31.660610991175897,
+              "correct": 3825,
+              "delta_pp": -0.55,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14912049
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3442,
+              "baseline_tokens": 19899482,
+              "compression": 34.55674876361103,
+              "correct": 3414,
+              "delta_pp": -0.779510022271715,
+              "n": 3592,
+              "pass_both": true,
+              "total_tokens": 13022868
+            },
+            "same_gpu": {
+              "baseline_correct": 403,
+              "baseline_tokens": 1973257,
+              "compression": 34.767138796416276,
+              "correct": 400,
+              "delta_pp": -0.7352941176470589,
+              "n": 408,
+              "pass_both": true,
+              "total_tokens": 1287212
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3847,
+              "baseline_tokens": 21820577,
+              "compression": 34.01026929764506,
+              "correct": 3812,
+              "delta_pp": -0.875,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14399340
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "26bb214ee918ef20acb592ad842d92319f8659ca6edc9ed02e30eaeae51b6162",
+        "0e3ef3dcee9ec8dadc47d1124915acb96112e89851395a0a63af2878a0384197"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 3845,
+            "baseline_tokens": 21872739,
+            "compression": 24.78650707622854,
+            "correct": 3825,
+            "delta_pp": -0.5,
+            "gains": 44,
+            "losses": 64,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 16451251
+          },
+          {
+            "baseline_correct": 3847,
+            "baseline_tokens": 21820577,
+            "compression": 24.219881994871173,
+            "correct": 3829,
+            "delta_pp": -0.45,
+            "gains": 49,
+            "losses": 67,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 16535659
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 3845,
+            "baseline_tokens": 21872739,
+            "compression": 26.988805562942986,
+            "correct": 3834,
+            "delta_pp": -0.275,
+            "gains": 47,
+            "losses": 58,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 15969548
+          },
+          {
+            "baseline_correct": 3847,
+            "baseline_tokens": 21820577,
+            "compression": 27.975868832432806,
+            "correct": 3826,
+            "delta_pp": -0.525,
+            "gains": 43,
+            "losses": 64,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 15716081
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 3845,
+            "baseline_tokens": 21872739,
+            "compression": 33.23451626245804,
+            "correct": 3840,
+            "delta_pp": -0.125,
+            "gains": 52,
+            "losses": 57,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14603440
+          },
+          {
+            "baseline_correct": 3847,
+            "baseline_tokens": 21820577,
+            "compression": 31.660610991175897,
+            "correct": 3825,
+            "delta_pp": -0.55,
+            "gains": 47,
+            "losses": 69,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14912049
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 3845,
+            "baseline_tokens": 21872739,
+            "compression": 34.57572917593905,
+            "correct": 3814,
+            "delta_pp": -0.775,
+            "gains": 39,
+            "losses": 70,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14310080
+          },
+          {
+            "baseline_correct": 3847,
+            "baseline_tokens": 21820577,
+            "compression": 34.01026929764506,
+            "correct": 3812,
+            "delta_pp": -0.875,
+            "gains": 39,
+            "losses": 74,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14399340
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "qwq32.aime24": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 189,
+              "baseline_tokens": 3258989,
+              "compression": 16.657128943976186,
+              "correct": 194,
+              "delta_pp": 2.0833333333333335,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2716135
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 186,
+              "baseline_tokens": 3288306,
+              "compression": 16.7773011392492,
+              "correct": 190,
+              "delta_pp": 1.6666666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2736617
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 189,
+              "baseline_tokens": 3258989,
+              "compression": 19.40396239447264,
+              "correct": 185,
+              "delta_pp": -1.6666666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2626616
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 186,
+              "baseline_tokens": 3288306,
+              "compression": 20.711697755622506,
+              "correct": 188,
+              "delta_pp": 0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2607242
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 130,
+              "baseline_tokens": 1887158,
+              "compression": 26.924030738284767,
+              "correct": 129,
+              "delta_pp": -0.6578947368421053,
+              "n": 152,
+              "pass_both": true,
+              "total_tokens": 1379059
+            },
+            "same_gpu": {
+              "baseline_correct": 59,
+              "baseline_tokens": 1371831,
+              "compression": 31.115786128174683,
+              "correct": 61,
+              "delta_pp": 2.272727272727273,
+              "n": 88,
+              "pass_both": true,
+              "total_tokens": 944975
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 186,
+              "baseline_tokens": 3288306,
+              "compression": 23.742832935864243,
+              "correct": 184,
+              "delta_pp": -0.8333333333333334,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2507569
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 189,
+              "baseline_tokens": 3258989,
+              "compression": 24.91751276239349,
+              "correct": 184,
+              "delta_pp": -2.0833333333333335,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2446930
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 186,
+              "baseline_tokens": 3288306,
+              "compression": 27.290556292510495,
+              "correct": 185,
+              "delta_pp": -0.4166666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 2390909
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "c3ba89810e25c4f5287a9a250996a56cc6438be7baabfa1a1a564a9413bf7a92",
+        "59f726df333bacf5f7daafc7ecdcc9ded567265e2b5ab5efcd279b23049b7296"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 189,
+            "baseline_tokens": 3258989,
+            "compression": 16.657128943976186,
+            "correct": 194,
+            "delta_pp": 2.0833333333333335,
+            "gains": 12,
+            "losses": 7,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2716135
+          },
+          {
+            "baseline_correct": 186,
+            "baseline_tokens": 3288306,
+            "compression": 16.7773011392492,
+            "correct": 190,
+            "delta_pp": 1.6666666666666667,
+            "gains": 17,
+            "losses": 13,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2736617
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 189,
+            "baseline_tokens": 3258989,
+            "compression": 19.40396239447264,
+            "correct": 185,
+            "delta_pp": -1.6666666666666667,
+            "gains": 10,
+            "losses": 14,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2626616
+          },
+          {
+            "baseline_correct": 186,
+            "baseline_tokens": 3288306,
+            "compression": 20.711697755622506,
+            "correct": 188,
+            "delta_pp": 0.8333333333333334,
+            "gains": 13,
+            "losses": 11,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2607242
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 189,
+            "baseline_tokens": 3258989,
+            "compression": 28.68849818149125,
+            "correct": 190,
+            "delta_pp": 0.4166666666666667,
+            "gains": 10,
+            "losses": 9,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2324034
+          },
+          {
+            "baseline_correct": 186,
+            "baseline_tokens": 3288306,
+            "compression": 23.742832935864243,
+            "correct": 184,
+            "delta_pp": -0.8333333333333334,
+            "gains": 16,
+            "losses": 18,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2507569
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 189,
+            "baseline_tokens": 3258989,
+            "compression": 24.91751276239349,
+            "correct": 184,
+            "delta_pp": -2.0833333333333335,
+            "gains": 8,
+            "losses": 13,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2446930
+          },
+          {
+            "baseline_correct": 186,
+            "baseline_tokens": 3288306,
+            "compression": 27.290556292510495,
+            "correct": 185,
+            "delta_pp": -0.4166666666666667,
+            "gains": 11,
+            "losses": 12,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 2390909
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 1,
+        "D5": 2
+      }
+    },
+    "qwq32.aime25": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 165,
+              "baseline_tokens": 3742650,
+              "compression": 13.328871254325147,
+              "correct": 161,
+              "delta_pp": -1.6666666666666667,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3243797
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 169,
+              "baseline_tokens": 3741759,
+              "compression": 16.756691171184457,
+              "correct": 165,
+              "delta_pp": -1.6666666666666667,
+              "n": 240,
+              "pass_both": true,
+              "total_tokens": 3114764
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 165,
+              "baseline_tokens": 3742650,
+              "compression": 20.088707199444244,
+              "correct": 155,
+              "delta_pp": -4.166666666666667,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2990800
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 169,
+              "baseline_tokens": 3741759,
+              "compression": 17.136699611065275,
+              "correct": 155,
+              "delta_pp": -5.833333333333333,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 3100545
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 107,
+              "baseline_tokens": 2457469,
+              "compression": 26.925181965672817,
+              "correct": 101,
+              "delta_pp": -3.75,
+              "n": 160,
+              "pass_both": false,
+              "total_tokens": 1795791
+            },
+            "same_gpu": {
+              "baseline_correct": 58,
+              "baseline_tokens": 1285181,
+              "compression": 19.124621356836112,
+              "correct": 56,
+              "delta_pp": -2.5,
+              "n": 80,
+              "pass_both": false,
+              "total_tokens": 1039395
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 169,
+              "baseline_tokens": 3741759,
+              "compression": 26.804318503677017,
+              "correct": 155,
+              "delta_pp": -5.833333333333333,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2738806
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 165,
+              "baseline_tokens": 3742650,
+              "compression": 26.75163320107411,
+              "correct": 159,
+              "delta_pp": -2.5,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2741430
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 169,
+              "baseline_tokens": 3741759,
+              "compression": 26.24981993762826,
+              "correct": 152,
+              "delta_pp": -7.083333333333333,
+              "n": 240,
+              "pass_both": false,
+              "total_tokens": 2759554
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "639f008e8d5d466b504eaaf705100706801519bc888a377cfaa99a2b45358130",
+        "a58d5bcbf33a811278d36f96decc40f713f1f9bcd6bb6d0a43bc0d1653788ec3"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 165,
+            "baseline_tokens": 3742650,
+            "compression": 13.328871254325147,
+            "correct": 161,
+            "delta_pp": -1.6666666666666667,
+            "gains": 21,
+            "losses": 25,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3243797
+          },
+          {
+            "baseline_correct": 169,
+            "baseline_tokens": 3741759,
+            "compression": 16.756691171184457,
+            "correct": 165,
+            "delta_pp": -1.6666666666666667,
+            "gains": 21,
+            "losses": 25,
+            "n": 240,
+            "pass_both": true,
+            "total_tokens": 3114764
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 165,
+            "baseline_tokens": 3742650,
+            "compression": 20.088707199444244,
+            "correct": 155,
+            "delta_pp": -4.166666666666667,
+            "gains": 18,
+            "losses": 28,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2990800
+          },
+          {
+            "baseline_correct": 169,
+            "baseline_tokens": 3741759,
+            "compression": 17.136699611065275,
+            "correct": 155,
+            "delta_pp": -5.833333333333333,
+            "gains": 15,
+            "losses": 29,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 3100545
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 165,
+            "baseline_tokens": 3742650,
+            "compression": 24.246563263997434,
+            "correct": 157,
+            "delta_pp": -3.3333333333333335,
+            "gains": 18,
+            "losses": 26,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2835186
+          },
+          {
+            "baseline_correct": 169,
+            "baseline_tokens": 3741759,
+            "compression": 26.804318503677017,
+            "correct": 155,
+            "delta_pp": -5.833333333333333,
+            "gains": 14,
+            "losses": 28,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2738806
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 165,
+            "baseline_tokens": 3742650,
+            "compression": 26.75163320107411,
+            "correct": 159,
+            "delta_pp": -2.5,
+            "gains": 18,
+            "losses": 24,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2741430
+          },
+          {
+            "baseline_correct": 169,
+            "baseline_tokens": 3741759,
+            "compression": 26.24981993762826,
+            "correct": 152,
+            "delta_pp": -7.083333333333333,
+            "gains": 13,
+            "losses": 30,
+            "n": 240,
+            "pass_both": false,
+            "total_tokens": 2759554
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 2,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1
+      }
+    },
+    "qwq32.amc": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 315,
+              "baseline_tokens": 2440251,
+              "compression": 22.202675052689248,
+              "correct": 308,
+              "delta_pp": -2.1875,
+              "n": 320,
+              "pass_both": false,
+              "total_tokens": 1898450
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 262,
+              "baseline_tokens": 1955019,
+              "compression": 17.395534263349866,
+              "correct": 254,
+              "delta_pp": -3.0303030303030303,
+              "n": 264,
+              "pass_both": false,
+              "total_tokens": 1614933
+            },
+            "same_gpu": {
+              "baseline_correct": 55,
+              "baseline_tokens": 408846,
+              "compression": 15.257334057322314,
+              "correct": 52,
+              "delta_pp": -5.357142857142857,
+              "n": 56,
+              "pass_both": false,
+              "total_tokens": 346467
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 315,
+              "baseline_tokens": 2440251,
+              "compression": 26.25918399377769,
+              "correct": 314,
+              "delta_pp": -0.3125,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1799461
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 262,
+              "baseline_tokens": 1955019,
+              "compression": 24.173678107476192,
+              "correct": 261,
+              "delta_pp": -0.3787878787878788,
+              "n": 264,
+              "pass_both": true,
+              "total_tokens": 1482419
+            },
+            "same_gpu": {
+              "baseline_correct": 55,
+              "baseline_tokens": 408846,
+              "compression": 15.953195090572002,
+              "correct": 54,
+              "delta_pp": -1.7857142857142858,
+              "n": 56,
+              "pass_both": true,
+              "total_tokens": 343622
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 223,
+              "baseline_tokens": 1558268,
+              "compression": 26.41541763034343,
+              "correct": 216,
+              "delta_pp": -3.125,
+              "n": 224,
+              "pass_both": false,
+              "total_tokens": 1146645
+            },
+            "same_gpu": {
+              "baseline_correct": 92,
+              "baseline_tokens": 881983,
+              "compression": 38.33384543693019,
+              "correct": 91,
+              "delta_pp": -1.0416666666666667,
+              "n": 96,
+              "pass_both": true,
+              "total_tokens": 543885
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 317,
+              "baseline_tokens": 2363865,
+              "compression": 27.663720220909404,
+              "correct": 314,
+              "delta_pp": -0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1709932
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 315,
+              "baseline_tokens": 2440251,
+              "compression": 30.335690877700692,
+              "correct": 312,
+              "delta_pp": -0.9375,
+              "n": 320,
+              "pass_both": true,
+              "total_tokens": 1699984
+            }
+          },
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 262,
+              "baseline_tokens": 1955019,
+              "compression": 28.35732031248801,
+              "correct": 257,
+              "delta_pp": -1.893939393939394,
+              "n": 264,
+              "pass_both": true,
+              "total_tokens": 1400628
+            },
+            "same_gpu": {
+              "baseline_correct": 55,
+              "baseline_tokens": 408846,
+              "compression": 28.984996795859562,
+              "correct": 53,
+              "delta_pp": -3.5714285714285716,
+              "n": 56,
+              "pass_both": false,
+              "total_tokens": 290342
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "61fc6bf0e983dbc303693702c402187bf5d9a5ef34833ffeb02aebc28d829dad",
+        "a49a1c1b9d75e0c4614d89ee1330a232a341ac4b1f1216ca711318baa4c41bbf"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 315,
+            "baseline_tokens": 2440251,
+            "compression": 22.202675052689248,
+            "correct": 308,
+            "delta_pp": -2.1875,
+            "gains": 4,
+            "losses": 11,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1898450
+          },
+          {
+            "baseline_correct": 317,
+            "baseline_tokens": 2363865,
+            "compression": 17.025718473770713,
+            "correct": 306,
+            "delta_pp": -3.4375,
+            "gains": 2,
+            "losses": 13,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1961400
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 315,
+            "baseline_tokens": 2440251,
+            "compression": 26.25918399377769,
+            "correct": 314,
+            "delta_pp": -0.3125,
+            "gains": 5,
+            "losses": 6,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1799461
+          },
+          {
+            "baseline_correct": 317,
+            "baseline_tokens": 2363865,
+            "compression": 22.751891499726085,
+            "correct": 315,
+            "delta_pp": -0.625,
+            "gains": 3,
+            "losses": 5,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1826041
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 315,
+            "baseline_tokens": 2440251,
+            "compression": 30.723110040729416,
+            "correct": 307,
+            "delta_pp": -2.5,
+            "gains": 5,
+            "losses": 13,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1690530
+          },
+          {
+            "baseline_correct": 317,
+            "baseline_tokens": 2363865,
+            "compression": 27.663720220909404,
+            "correct": 314,
+            "delta_pp": -0.9375,
+            "gains": 3,
+            "losses": 6,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1709932
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 315,
+            "baseline_tokens": 2440251,
+            "compression": 30.335690877700692,
+            "correct": 312,
+            "delta_pp": -0.9375,
+            "gains": 5,
+            "losses": 8,
+            "n": 320,
+            "pass_both": true,
+            "total_tokens": 1699984
+          },
+          {
+            "baseline_correct": 317,
+            "baseline_tokens": 2363865,
+            "compression": 28.465881088810065,
+            "correct": 310,
+            "delta_pp": -2.1875,
+            "gains": 1,
+            "losses": 8,
+            "n": 320,
+            "pass_both": false,
+            "total_tokens": 1690970
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 2,
+        "D5": 1
+      }
+    },
+    "qwq32.gpqa": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 1006,
+              "baseline_tokens": 14159786,
+              "compression": 14.126265750061473,
+              "correct": 1012,
+              "delta_pp": 0.3787878787878788,
+              "n": 1584,
+              "pass_both": false,
+              "total_tokens": 12159537
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 1008,
+              "baseline_tokens": 14095925,
+              "compression": 13.791773154298138,
+              "correct": 1003,
+              "delta_pp": -0.31565656565656564,
+              "n": 1584,
+              "pass_both": false,
+              "total_tokens": 12151847
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 1006,
+              "baseline_tokens": 14159786,
+              "compression": 19.115408947564603,
+              "correct": 993,
+              "delta_pp": -0.8207070707070707,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 11453085
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 1008,
+              "baseline_tokens": 14095925,
+              "compression": 19.038112078490766,
+              "correct": 995,
+              "delta_pp": -0.8207070707070707,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 11412327
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 654,
+              "baseline_tokens": 9682825,
+              "compression": 32.90267044999781,
+              "correct": 638,
+              "delta_pp": -1.5267175572519085,
+              "n": 1048,
+              "pass_both": true,
+              "total_tokens": 6496917
+            },
+            "same_gpu": {
+              "baseline_correct": 352,
+              "baseline_tokens": 4476961,
+              "compression": 29.543120880436526,
+              "correct": 348,
+              "delta_pp": -0.746268656716418,
+              "n": 536,
+              "pass_both": true,
+              "total_tokens": 3154327
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 1008,
+              "baseline_tokens": 14095925,
+              "compression": 31.268270794573606,
+              "correct": 1003,
+              "delta_pp": -0.31565656565656564,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9688373
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 1006,
+              "baseline_tokens": 14159786,
+              "compression": 33.59696255296514,
+              "correct": 984,
+              "delta_pp": -1.3888888888888888,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9402528
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 1008,
+              "baseline_tokens": 14095925,
+              "compression": 33.092932886632134,
+              "correct": 983,
+              "delta_pp": -1.5782828282828283,
+              "n": 1584,
+              "pass_both": true,
+              "total_tokens": 9431170
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "b3eb11c2f3a3c2a941df3d9455439e8e5bc37e15c824699491755a2cc771c0fe",
+        "c72b2343ac8213eb4cccb10c7f7eff2680c2143f6adf9434e315be8b94fd6a69"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 1006,
+            "baseline_tokens": 14159786,
+            "compression": 14.126265750061473,
+            "correct": 1012,
+            "delta_pp": 0.3787878787878788,
+            "gains": 144,
+            "losses": 138,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 12159537
+          },
+          {
+            "baseline_correct": 1008,
+            "baseline_tokens": 14095925,
+            "compression": 13.791773154298138,
+            "correct": 1003,
+            "delta_pp": -0.31565656565656564,
+            "gains": 139,
+            "losses": 144,
+            "n": 1584,
+            "pass_both": false,
+            "total_tokens": 12151847
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 1006,
+            "baseline_tokens": 14159786,
+            "compression": 19.115408947564603,
+            "correct": 993,
+            "delta_pp": -0.8207070707070707,
+            "gains": 126,
+            "losses": 139,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 11453085
+          },
+          {
+            "baseline_correct": 1008,
+            "baseline_tokens": 14095925,
+            "compression": 19.038112078490766,
+            "correct": 995,
+            "delta_pp": -0.8207070707070707,
+            "gains": 120,
+            "losses": 133,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 11412327
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 1006,
+            "baseline_tokens": 14159786,
+            "compression": 31.84046708050531,
+            "correct": 986,
+            "delta_pp": -1.2626262626262625,
+            "gains": 114,
+            "losses": 134,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9651244
+          },
+          {
+            "baseline_correct": 1008,
+            "baseline_tokens": 14095925,
+            "compression": 31.268270794573606,
+            "correct": 1003,
+            "delta_pp": -0.31565656565656564,
+            "gains": 135,
+            "losses": 140,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9688373
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 1006,
+            "baseline_tokens": 14159786,
+            "compression": 33.59696255296514,
+            "correct": 984,
+            "delta_pp": -1.3888888888888888,
+            "gains": 125,
+            "losses": 147,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9402528
+          },
+          {
+            "baseline_correct": 1008,
+            "baseline_tokens": 14095925,
+            "compression": 33.092932886632134,
+            "correct": 983,
+            "delta_pp": -1.5782828282828283,
+            "gains": 122,
+            "losses": 147,
+            "n": 1584,
+            "pass_both": true,
+            "total_tokens": 9431170
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 2,
+        "D4": 2,
+        "D5": 1
+      }
+    },
+    "qwq32.math500": {
+      "device_rounds": {
+        "D2": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3884,
+              "baseline_tokens": 17211493,
+              "compression": 16.245069500943355,
+              "correct": 3858,
+              "delta_pp": -0.65,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14415474
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3867,
+              "baseline_tokens": 17325957,
+              "compression": 17.286398667617608,
+              "correct": 3852,
+              "delta_pp": -0.375,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 14330923
+            }
+          }
+        ],
+        "D3": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3884,
+              "baseline_tokens": 17211493,
+              "compression": 20.03752376391752,
+              "correct": 3865,
+              "delta_pp": -0.475,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 13762736
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3867,
+              "baseline_tokens": 17325957,
+              "compression": 20.415853508120797,
+              "correct": 3861,
+              "delta_pp": -0.15,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 13788715
+            }
+          }
+        ],
+        "D4": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 2592,
+              "baseline_tokens": 11929348,
+              "compression": 25.19089894938097,
+              "correct": 2572,
+              "delta_pp": -0.746268656716418,
+              "n": 2680,
+              "pass_both": true,
+              "total_tokens": 8924238
+            },
+            "same_gpu": {
+              "baseline_correct": 1292,
+              "baseline_tokens": 5282145,
+              "compression": 27.653936043027972,
+              "correct": 1278,
+              "delta_pp": -1.0606060606060606,
+              "n": 1320,
+              "pass_both": true,
+              "total_tokens": 3821424
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3867,
+              "baseline_tokens": 17325957,
+              "compression": 27.402544055719403,
+              "correct": 3843,
+              "delta_pp": -0.6,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12578204
+            }
+          }
+        ],
+        "D5": [
+          {
+            "other_gpu_same_host": {
+              "baseline_correct": 3884,
+              "baseline_tokens": 17211493,
+              "compression": 26.815471499189524,
+              "correct": 3837,
+              "delta_pp": -1.175,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12596150
+            }
+          },
+          {
+            "same_gpu": {
+              "baseline_correct": 3867,
+              "baseline_tokens": 17325957,
+              "compression": 27.342304958969944,
+              "correct": 3847,
+              "delta_pp": -0.5,
+              "n": 4000,
+              "pass_both": true,
+              "total_tokens": 12588641
+            }
+          }
+        ]
+      },
+      "round_source_sha": [
+        "2ef74ac36f8a183cee5763b0cb6fba49be7f65d0ba400d9de3f52c6bfacde4bc",
+        "24e0a910d026dfdf62ea004002f8d248ae402b9818d1316ac657939e4b8d0f7e"
+      ],
+      "rounds": {
+        "D2": [
+          {
+            "baseline_correct": 3884,
+            "baseline_tokens": 17211493,
+            "compression": 16.245069500943355,
+            "correct": 3858,
+            "delta_pp": -0.65,
+            "gains": 23,
+            "losses": 49,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14415474
+          },
+          {
+            "baseline_correct": 3867,
+            "baseline_tokens": 17325957,
+            "compression": 17.286398667617608,
+            "correct": 3852,
+            "delta_pp": -0.375,
+            "gains": 42,
+            "losses": 57,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 14330923
+          }
+        ],
+        "D3": [
+          {
+            "baseline_correct": 3884,
+            "baseline_tokens": 17211493,
+            "compression": 20.03752376391752,
+            "correct": 3865,
+            "delta_pp": -0.475,
+            "gains": 25,
+            "losses": 44,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 13762736
+          },
+          {
+            "baseline_correct": 3867,
+            "baseline_tokens": 17325957,
+            "compression": 20.415853508120797,
+            "correct": 3861,
+            "delta_pp": -0.15,
+            "gains": 33,
+            "losses": 39,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 13788715
+          }
+        ],
+        "D4": [
+          {
+            "baseline_correct": 3884,
+            "baseline_tokens": 17211493,
+            "compression": 25.94679613209615,
+            "correct": 3850,
+            "delta_pp": -0.85,
+            "gains": 24,
+            "losses": 58,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12745662
+          },
+          {
+            "baseline_correct": 3867,
+            "baseline_tokens": 17325957,
+            "compression": 27.402544055719403,
+            "correct": 3843,
+            "delta_pp": -0.6,
+            "gains": 32,
+            "losses": 56,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12578204
+          }
+        ],
+        "D5": [
+          {
+            "baseline_correct": 3884,
+            "baseline_tokens": 17211493,
+            "compression": 26.815471499189524,
+            "correct": 3837,
+            "delta_pp": -1.175,
+            "gains": 23,
+            "losses": 70,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12596150
+          },
+          {
+            "baseline_correct": 3867,
+            "baseline_tokens": 17325957,
+            "compression": 27.342304958969944,
+            "correct": 3847,
+            "delta_pp": -0.5,
+            "gains": 35,
+            "losses": 55,
+            "n": 4000,
+            "pass_both": true,
+            "total_tokens": 12588641
+          }
+        ]
+      },
+      "selected_round": {
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 2
+      }
+    }
+  },
+  "endpoint_file_count": 732,
+  "evidence_sha": "b0166c196feaad8229b9918da06c9307aebaa623e10c2f99674d49ad89136c13",
+  "fresh": 183536,
+  "logical": 255360,
+  "model_identity": {
+    "ds15": {
+      "bytes": 3561250212,
+      "files": 5,
+      "sha": "0e85fa8750f5d349bb46261153d38f8ffa6322fef07a6fd50dd0768956512bd5"
+    },
+    "ds7": {
+      "bytes": 15238335532,
+      "files": 7,
+      "sha": "d22bc1225372f4538206f3c65eb8c9fe421fdfb5d3d5132008f3cd43e0f04f9b"
+    },
+    "q8": {
+      "bytes": 16392983007,
+      "files": 10,
+      "sha": "91fb191014a6e8bc69f826adfabd33bd605407138203df3be8a8556b14b399b0"
+    },
+    "qwq32": {
+      "bytes": 65534947144,
+      "files": 20,
+      "sha": "d0392724096c10fcfd7617e50e0781703afab3adb43c8ae07fc2210d080a9f4b"
+    }
+  },
+  "rank": {
+    "2": [
+      "17",
+      "-53/960",
+      "1083480041135043802434137671893050262946071912901001004578561806109561233644083764377275473542293522323523468752721517473/44317440173625790803151171275384805163392480851620957665087934669348899737384920209903232777915751014816959876022306088",
+      "-2"
+    ],
+    "3": [
+      "18",
+      "-97/240",
+      "7846280436489979577947656309266819436266290766187602621774157996606411465859149199176675482150998893000719682882529/286753843876988521592823119196527403972744753765832135565247006612685695880198445001317056719935997267042549089880",
+      "-3"
+    ],
+    "4": [
+      "18",
+      "-3/10",
+      "40957140319380596158582807864731573374257337793450587692304707211362354604208706306726543536344991010805801797049/1306832439132520586688667414322640683211188222089924051037224673886168580490327647622079230846918434638582782256",
+      "-4"
+    ],
+    "5": [
+      "15",
+      "-205/704",
+      "437197968306989859012531492975373887325092773381608133234822889569886109935319646652643099064350585154122761870403/13272145358619842440937838721932911515852547330177861398379940107537661550987316683151504908240039061258876870448",
+      "-5"
+    ]
+  },
+  "reused": 71824,
+  "source_sha": "8b6aad925cc2a357f6b21fc451b76fbabe2facdda8d0958018d9050cb93e927d",
+  "winner": 4
+}

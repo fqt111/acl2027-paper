@@ -43,3 +43,5 @@ The opening observation and matched-boundary comparisons can be rebuilt from the
 The four curves in each Figure 1 panel give mean complete response length at eight within-problem cue-count ranks for R1-Distill 1.5B, R1-Distill 7B, Qwen3-8B and QwQ-32B. The four panels cover MATH500, AIME24, AIME25 and GPQA-Diamond. The main benchmark still uses its paired seed and first-grade records.
 
 [中文前置研究与完整分母说明](PRELIMINARY_BOUNDARY_STUDY_ZH.md) 包含同题八答观察图、插句位置图、注意力对照和五个相同入口的确认与前驱 D4 比较。
+
+The complete [two-draw width matrix](data/width-matrix.json) selects **D4** as the common width. [Fixed shared-first-draw comparisons](tables/width-common-draw.tex) accompany the selected-draw table. The existing four-cue mechanism evidence is attributed to D4.

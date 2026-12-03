@@ -1,0 +1,35 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+ &  & \multicolumn{2}{c}{D2} & \multicolumn{2}{c}{D3} & \multicolumn{2}{c}{D4} & \multicolumn{2}{c}{D5}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Checkpoint & Task & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$ & $\Delta A$ & $C$\\\midrule
+R1-Distill 1.5B & AIME24 & $+0.00$ & $31.09$ & $+2.92$ & $32.53^{*}$ & $+2.92$ & $35.08$ & $+0.83$ & $36.67^{*}$\\
+ & AIME25 & $-0.42$ & $32.56$ & $+1.25$ & $38.08^{*}$ & $+1.25$ & $39.86^{*}$ & $-1.25$ & $42.18$\\
+ & AMC23 & $+0.62$ & $39.44$ & $+0.31$ & $42.19$ & $+1.56$ & $45.60$ & $+2.50$ & $42.22$\\
+ & MATH500 & $+0.72$ & $31.52$ & $+0.12$ & $30.55$ & $-0.07$ & $33.91$ & $+0.12$ & $36.14$\\
+ & GPQA-D & $+1.70$ & $33.12^{*}$ & $+1.20$ & $34.59^{*}$ & $+1.33$ & $38.19$ & $-0.51$ & $42.10^{*}$\\
+\addlinespace[3pt]
+R1-Distill 7B & AIME24 & $-2.92$ & $20.38$ & $+5.00$ & $30.74^{*}$ & $-1.67$ & $24.08$ & $-0.42$ & $24.87$\\
+ & AIME25 & $+2.08$ & $27.52$ & $-0.42$ & $24.97$ & $+0.83$ & $31.86$ & $-1.67$ & $32.75$\\
+ & AMC23 & $-0.94$ & $24.06^{*}$ & $+0.94$ & $29.52$ & $+0.00$ & $27.97^{*}$ & $-2.19$ & $28.43^{*}$\\
+ & MATH500 & $-0.85$ & $18.94$ & $-1.07$ & $22.26^{*}$ & $-1.02$ & $24.76^{*}$ & $-0.78$ & $26.47^{*}$\\
+ & GPQA-D & $+1.96$ & $28.73^{*}$ & $+1.58$ & $29.69^{*}$ & $+0.76$ & $35.16$ & $+1.77$ & $36.92$\\
+\addlinespace[3pt]
+Qwen3-8B & AIME24 & $+0.83$ & $22.15^{*}$ & $+0.42$ & $23.77$ & $+0.42$ & $28.78^{*}$ & $-2.08$ & $28.89$\\
+ & AIME25 & $-1.25$ & $23.54^{*}$ & $-7.92$ & $20.99^{*}$ & $-6.67$ & $25.05^{*}$ & $-5.83$ & $28.55^{*}$\\
+ & AMC23 & $+0.62$ & $24.16^{*}$ & $-0.31$ & $30.55^{*}$ & $+1.25$ & $31.37^{*}$ & $-1.25$ & $34.14$\\
+ & MATH500 & $-0.45$ & $24.22^{*}$ & $-0.28$ & $26.99$ & $-0.12$ & $33.23$ & $-0.78$ & $34.58$\\
+ & GPQA-D & $-0.19$ & $21.56^{*}$ & $+1.39$ & $27.19^{*}$ & $-1.96$ & $34.09$ & $-3.22$ & $38.61$\\
+\addlinespace[3pt]
+QwQ-32B & AIME24 & $+2.08$ & $16.66$ & $+0.83$ & $20.71^{*}$ & $+0.42$ & $28.69$ & $-0.42$ & $27.29^{*}$\\
+ & AIME25 & $-1.67$ & $16.76^{*}$ & $-4.17$ & $20.09$ & $-3.33$ & $24.25$ & $-2.50$ & $26.75$\\
+ & AMC23 & $-2.19$ & $22.20$ & $-0.62$ & $22.75^{*}$ & $-0.94$ & $27.66^{*}$ & $-0.94$ & $30.34$\\
+ & MATH500 & $-0.65$ & $16.25$ & $-0.47$ & $20.04$ & $-0.85$ & $25.95$ & $-0.50$ & $27.34^{*}$\\
+ & GPQA-D & $+0.38$ & $14.13$ & $-0.82$ & $19.04^{*}$ & $-0.32$ & $31.27^{*}$ & $-1.39$ & $33.60$\\
+\midrule
+\multicolumn{2}{l}{Round 1 cell means} & $-0.63$ & $24.25$ & $-1.47$ & $26.95$ & $-0.88$ & $31.46$ & $-1.07$ & $32.81$\\
+\multicolumn{2}{l}{Round 2 cell means} & $-0.49$ & $24.25$ & $-0.54$ & $27.02$ & $-0.91$ & $31.18$ & $-1.79$ & $32.58$\\
+\multicolumn{2}{l}{Selected cell means} & $-0.02$ & $24.45$ & $-0.01$ & $27.36$ & $-0.31$ & $31.34$ & $-1.02$ & $32.94$\\
+\multicolumn{2}{l}{Settings meeting both targets} & \multicolumn{2}{c}{17/20} & \multicolumn{2}{c}{18/20} & \multicolumn{2}{c}{18/20} & \multicolumn{2}{c}{15/20}\\
+\bottomrule\end{tabular}
+\caption{Trigger width across twenty settings. Each width uses the same ranked list of cue IDs. $\Delta A$ is the accuracy change in percentage points and $C$ is token compression in percent. Both numbers for each width come from one paired eight-sample-per-question round. A star on $C$ identifies round 2 for the pair. Unmarked pairs use round 1. We choose the round with more correct edited answers, breaking ties by higher paired compression and then round 1. The three mean rows weight all settings equally. The last row counts selected settings with $\Delta A\geq -2$ and $C\geq 15$. D4 ranks first across all twenty settings.}\label{tab:width-matrix}\end{table*}
