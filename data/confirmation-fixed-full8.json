@@ -1,0 +1,793 @@
+{
+  "source_sha": "8fd97cb27b3180abee3f17031adb8d7cbbf025b2e847e1fb9a28e713b402d434",
+  "stratified_sha": "c04705c036a687cd6db7eeefb0ce51fc6408b0e5ad69638ca299d8f27d56b55d",
+  "cohort_sha": "503b2c5540da055d0297cfcd4dbbc887e2e811bc543fcc2106cbb9e1c44e2a52",
+  "shard_digests": {
+    "139/ds7_0.json.gz": "3f01ab2749d886c4943aba194bb976db2783f1c4a39a2797ac2810e6096363f7",
+    "139/ds7_1.json.gz": "d45921e21be1f0fb4e91ef078207440f328fd18eb23c17ddf070792b03011995",
+    "139/ds7_2.json.gz": "d05996e11386551a89715f5716f59fbbd78dd88c10fe4382f537e0b3994b78a7",
+    "139/q8_4.json.gz": "4998365c881bce13729164759dd074506896ebef3f3201487a74b3e0b0db3658",
+    "139/q8_5.json.gz": "1f014331ddcd2e4e3a6417d6a2395560d6c563c261c70e9e3f97601168e1b8ee",
+    "139/q8_6.json.gz": "d831ffa79d4e657f88781a8880e4143e822540c1bc7275bd1e868c19e763c085",
+    "139/q8_7.json.gz": "7f46eede623459c53a79cfe2ed1c3ce8542edfd3834f0a5ee59e16868ac744c1",
+    "85/ds7_2.json.gz": "7d9bd609087de9d7ab46d89624937ef5584a8d16511815fcd171c9b906d8e364",
+    "85/ds7_3.json.gz": "56e80b23607352bd7bef1f340ba2faa9c8fcfb49b98e3692b76d5fb7c03d51d1",
+    "85/ds7_4.json.gz": "f29f56325d9bbbc84b62e433f7d13bdd48af61d65ee277ea6b7dbe51dabfd247",
+    "85/q8_1.json.gz": "530b66245e4f13c8596c90146b74ba9b661df0bec061c8d701ddef584b9ebc77",
+    "85/q8_5.json.gz": "3c5997d546148ab3f1f91e266a2cf4fbdf1bd0770935f667430e08289d0f2cbb",
+    "85/q8_6.json.gz": "83d463531f18c4b2c6fad02e2d002684c2cbca2b5b3fccc775b68e217236fc2c",
+    "85/q8_7.json.gz": "ab2344d70e1f30c0af4922578ec9b2a26d88132005f33f00db714c27e9ba29b7"
+  },
+  "conditions": 40440,
+  "traces": 6740,
+  "per_cell": {
+    "ds7.math500": {
+      "all": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6804513602064746
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6721698747511052
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6612472796637072
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6630628093879781
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6062774363968528
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 9232185,
+          "mean_percent": 0.6515371539122833
+        }
+      },
+      "body": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0009784705563868372
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0007717744083138749
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0009688632662015651
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0008742315333956275
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0007647111354078218
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 8687294,
+          "mean_percent": 0.0008255850008507816
+        }
+      },
+      "boundary": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 11.592572210694513
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 11.453370710482446
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 11.298242544319494
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 11.335138649133885
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 10.42897665648092
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 544891,
+          "mean_percent": 11.144936802086242
+        }
+      },
+      "line": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 16.4895325364387
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 16.514304425752908
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 15.992853715693242
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 16.168438008767353
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 14.59734990032803
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 331829,
+          "mean_percent": 15.851987665097568
+        }
+      },
+      "punct": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 6.382721741417326
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 6.032442519797048
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 6.299331559756499
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 6.210946087348859
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 5.876809229746209
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3132,
+          "rows": 213062,
+          "mean_percent": 6.176685303006656
+        }
+      }
+    },
+    "ds7.aime24": {
+      "all": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.091554753859386
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.0850909623313376
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.087385125045103
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.082693411457526
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.065511538917004
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2190318,
+          "mean_percent": 1.069603486300672
+        }
+      },
+      "body": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.0020666626190824484
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.0019829520694051024
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.002065092185190286
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.001999175662511994
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.0019331132708729074
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2075382,
+          "mean_percent": 0.0019890176771461964
+        }
+      },
+      "boundary": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 21.194134179590343
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 21.07459786223517
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 21.12517513580336
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 21.083507749494686
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 20.757005225611465
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 114936,
+          "mean_percent": 20.840031794832107
+        }
+      },
+      "line": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 26.003330761525596
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 25.90131924338056
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 25.887380310436576
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 25.84845450917986
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 25.416586449703676
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 83213,
+          "mean_percent": 25.48675692702213
+        }
+      },
+      "punct": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.401038993520192
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.085841629861404
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.380024628552574
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.283086937142585
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.043658895505
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 31723,
+          "mean_percent": 10.21286228770591
+        }
+      }
+    },
+    "q8.math500": {
+      "all": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.9859565726091588
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.8991953299641179
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.9366115642004789
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.8896725486446263
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.8438510040090854
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12990359,
+          "mean_percent": 0.891701707968901
+        }
+      },
+      "body": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.0008674341183415126
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.0008088160501531029
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.000814408871969116
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.0008365761616449304
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.0007658886391823768
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 12078627,
+          "mean_percent": 0.0008391554153896992
+        }
+      },
+      "boundary": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 13.500139074586887
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 12.415377592642022
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 12.900036688980792
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 12.303676117614353
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 11.71857370961873
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 911732,
+          "mean_percent": 12.322502947138204
+        }
+      },
+      "line": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 23.206409732485255
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 20.693817963418628
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 21.71707607134595
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 19.93728042832546
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 18.710906476309237
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3155,
+          "rows": 319550,
+          "mean_percent": 20.23837786129297
+        }
+      },
+      "punct": {
+        "B": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 9.506166910955296
+        },
+        "F_REF5": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 9.07002473634605
+        },
+        "G_PREV5": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 9.35389855314816
+        },
+        "C_NL5": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 9.250137752252348
+        },
+        "C_REF5": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 8.94213815163816
+        },
+        "C_ORD5": {
+          "questions": 490,
+          "eligible_draws": 3148,
+          "rows": 592182,
+          "mean_percent": 9.143678419843376
+        }
+      }
+    },
+    "q8.aime24": {
+      "all": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.0467075314519996
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.032415846517581
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.0425682384116333
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.030073585232301
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.020436458648123
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2458550,
+          "mean_percent": 1.024768691281475
+        }
+      },
+      "body": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.0013241038942226073
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.001243035875923742
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.0012921283819866338
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.0012234416830059656
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.0012196954603856044
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 2312984,
+          "mean_percent": 0.0012625689726671787
+        }
+      },
+      "boundary": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.748358417181446
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.521108927163695
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.681389712776628
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.483883280300887
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.321357101194952
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 145566,
+          "mean_percent": 17.3910487688741
+        }
+      },
+      "line": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.942153633377785
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.807832331888342
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.823793893317095
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.537327700636748
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.475224655205007
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 53691,
+          "mean_percent": 23.44136865631996
+        }
+      },
+      "punct": {
+        "B": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.977980793581953
+        },
+        "F_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.68054947101582
+        },
+        "G_PREV5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.94357077625492
+        },
+        "C_NL5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.766412551749012
+        },
+        "C_REF5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.536955705429778
+        },
+        "C_ORD5": {
+          "questions": 30,
+          "eligible_draws": 215,
+          "rows": 91875,
+          "mean_percent": 14.669407544167292
+        }
+      }
+    }
+  }
+}

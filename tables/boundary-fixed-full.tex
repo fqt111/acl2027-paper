@@ -1,0 +1,9 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Model & Dataset & Problems & Draws & B & Confirm/cue & Confirm/word & Confirm/newline & Fact/cue & Value G\\\midrule
+DS7 & MATH500 & 490 & 3155 & 11.59 & 10.43 & 11.14 & 11.34 & 11.45 & 11.30\\
+DS7 & AIME24 & 30 & 215 & 21.19 & 20.76 & 20.84 & 21.08 & 21.07 & 21.13\\
+Qwen3-8B & MATH500 & 490 & 3155 & 13.50 & 11.72 & 12.32 & 12.30 & 12.42 & 12.90\\
+Qwen3-8B & AIME24 & 30 & 215 & 17.75 & 17.32 & 17.39 & 17.48 & 17.52 & 17.68\\
+\bottomrule\end{tabular}
+\caption{Full reference-suffix comparison. Entries give mean next-token cue probability (\%) at original boundary rows after exactly five matched interventions. We average rows per draw, eligible draws per question and questions per dataset. A draw must expose at least one boundary in the scored suffix. The Value arm applies the cue-profiled G direction to its predecessor.}\label{tab:boundary-fixed-full}\end{table*}

@@ -11,7 +11,7 @@ We counted twelve cue IDs in 24,256 baseline answers across four checkpoints and
 
 Suppressing reflection words before sampling shortens answers \citep{wang2025nowait}. In our evaluation, NoWait saves 38.17\% of tokens at a cost of 3.15 accuracy points (Table~\ref{tab:method-summary}). Can the model keep its cue and still produce a shorter response? We let it read \emph{I am confident about my answer.} just before releasing the sampled word. Ordinary-word and newline placements, plus an equally long factual sentence, test what depends on the message and its timing.
 
-Free generations reach different boundaries, so we compared the same later predictions on fixed continuations. After five confirmations before cues, the chance of another cue after a line break or sentence-final punctuation fell from 12.53\% to 11.28\% in DS7 and from 15.32\% to 13.88\% in Q8. Other placements gave smaller reductions.
+Free generations reach different boundaries, so we compared the same later predictions on fixed continuations. Across 6,740 eligible traces, five confirmations before cues reduced the probability of another cue at a later boundary by 1.16 and 1.78 percentage points on MATH500 (DS7 and Q8), and by 0.44 and 0.43 on AIME24. Both other placements gave smaller mean reductions (Table~\ref{tab:boundary-fixed-full}).
 
 Can the model change these predictions without inserting words? When a cue is sampled, its predecessor's value is already cached. A development edit at this address lowered later cue probability in both models. We learn how to edit that value from gradients on completed solutions. During decoding, the sampled cue selects the rotation.
 
